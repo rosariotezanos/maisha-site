@@ -27,6 +27,15 @@ PAGES = [  # (archivo, nombre, url en wix)
 
 CSS = open(os.path.join(SITE, 'assets', 'site.css'), encoding='utf-8').read()
 JS = open(os.path.join(SITE, 'assets', 'site.js'), encoding='utf-8').read()
+NO_CHROME_CSS = '''
+html{background:#fff}
+.phero,.dona-top,.mk-hero{padding-top:56px!important}
+.hero-in{padding-top:110px!important}
+@media (max-width:760px){.hero-in{padding-top:0!important}}
+.subnav{top:12px!important}
+.sec[id]{scroll-margin-top:72px!important}
+main > section:last-child{padding-bottom:72px}
+'''
 CSS = re.sub(r'url\((?:\.\./)?(img/[^)]+)\)', lambda m: f'url({BASE}{m.group(1)})', CSS)
 
 
@@ -37,6 +46,11 @@ def page_code(name):
     doc = doc.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     doc = re.sub(r'src="((?:img|memorias)/[^"]+)"', lambda m: f'src="{BASE}{m.group(1)}"', doc)
     doc = re.sub(r'url\((img/[^)]+)\)', lambda m: f'url({BASE}{m.group(1)})', doc)
+    # Sin menú, pie de página ni botón de WhatsApp: en Wix se usan los del editor
+    doc = re.sub(r'<header class="site">.*?</header>', '', doc, count=1, flags=re.S)
+    doc = re.sub(r'<footer class="site".*?</footer>', '', doc, count=1, flags=re.S)
+    doc = re.sub(r'<a class="wa".*?</a>', '', doc, count=1, flags=re.S)
+    doc = doc.replace('</body>', '<style>' + NO_CHROME_CSS + '</style></body>', 1)
     return doc
 
 
@@ -65,7 +79,7 @@ button.ok{{background:#2E9E5B;color:#fff}}
 textarea{{width:100%;height:70px;margin-top:12px;border:1px solid #E3E7EE;border-radius:10px;font:12px monospace;color:#5D6578;box-sizing:border-box}}
 </style></head><body><main>
 <h1>Código del sitio para Wix</h1>
-<p class="lead">Una página de Wix por cada bloque. Copia el código y pégalo en el Elemento HTML.</p>
+<p class="lead">Una página de Wix por cada bloque. Copia el código y pégalo en el Elemento HTML. El código no incluye menú, pie de página ni botón de WhatsApp: se usan los de Wix.</p>
 <ol>
 <li>En Wix, crea la página y ponle la <b>URL</b> indicada (Configuración de la página → SEO).</li>
 <li>Agrega <b>Incrusta código</b> (Elemento HTML). En <b>Elige qué incrustar</b> deja <b>Código</b>.</li>
