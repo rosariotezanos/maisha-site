@@ -54,13 +54,50 @@ def page_code(name):
     return doc
 
 
+# ---------------------------------------------------------------- Inicio dividido
+CARD_CSS = """
+html,body{background:#fff!important;margin:0;overflow:hidden}
+main{padding:0}
+.card-wrap{padding:6px 4px 10px}
+.card-wrap .prog{height:calc(100vh - 16px);box-sizing:border-box;cursor:pointer;overflow:hidden}
+.card-wrap .prog p{display:none!important}
+.card-wrap .prog .body{padding:14px 16px 18px!important}
+.card-wrap .prog .go{margin-top:auto}
+"""
+
+
+def inicio_partes():
+    doc = page_code('index')
+    i = doc.index('<main>') + len('<main>'); j = doc.index('</main>')
+    main = doc[i:j]
+    k = main.index('<div style="padding-top:30px"><ol class="prog-grid">')
+    k2 = main.index('</ol></div>', k) + len('</ol></div>')
+    grid = main[k:k2]
+    sec_end = main.index('</section>', k2) + len('</section>')
+    parte1 = main[:k] + main[k2:sec_end]
+    parte2 = main[sec_end:]
+    cards = re.findall(r'<li data-reveal[^>]*>(<a class="prog".*?</a>)</li>', grid, flags=re.S)
+    def wrap(inner, extra_css=''):
+        return doc[:i] + inner + doc[j:].replace('</body>', ('<style>' + extra_css + '</style>' if extra_css else '') + '</body>', 1)
+    out = [('inicio-1', 'Inicio · parte 1 (banner, intro y título de programas)', wrap(parte1 + '\n'))]
+    for c in cards:
+        slug = re.search(r'href="programa-([\w-]+)\.html"', c).group(1)
+        name = re.search(r'<h3>(.*?)</h3>', c).group(1)
+        card = re.sub(r'<a class="prog" href="[^"]+">', '<div class="prog">', c, count=1)[:-4] + '</div>'
+        out.append((f'inicio-prog-{slug}', f'Inicio · tarjeta {name}  →  botón a /programa-{slug}',
+                    wrap(f'<div class="card-wrap">{card}</div>', CARD_CSS)))
+    out.append(('inicio-2', 'Inicio · parte 2 (cifras, video, testimonio, involúcrate y alianzas)', wrap(parte2)))
+    return out
+
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     items = []
-    for name, label, url in PAGES:
-        code = page_code(name)
+    blocks = [(n, l, u, page_code(n)) for n, l, u in PAGES]
+    split = [(n, l, 'bloques de la página de inicio', c) for n, l, c in inicio_partes()]
+    for name, label, url, code in split + blocks:
         items.append(f'''<section class="it">
-  <div class="top"><div><h2>{html.escape(label)}</h2><p>URL de la página en Wix: <code>{html.escape(url)}</code> · {len(code)//1024} KB</p></div>
+  <div class="top"><div><h2>{html.escape(label)}</h2><p>{'URL de la página en Wix: ' if not url.startswith('bloques') else ''}<code>{html.escape(url)}</code> · {len(code)//1024} KB</p></div>
   <button type="button" data-i="{name}">Copiar código</button></div>
   <textarea id="c-{name}" readonly spellcheck="false">{html.escape(code)}</textarea>
 </section>''')
