@@ -705,7 +705,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -713,10 +714,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -726,15 +730,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
@@ -1449,7 +1448,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -1457,10 +1457,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -1470,22 +1473,17 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
 
 &lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 41 KB</p></div>
+  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 42 KB</p></div>
   <button type="button" data-i="voluntariado">Copiar código</button></div>
   <textarea id="c-voluntariado" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Voluntariado · Fundación Maisha&lt;/title&gt;
@@ -2048,7 +2046,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -2056,10 +2055,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -2069,22 +2071,17 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
 
 &lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 44 KB</p></div>
+  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 45 KB</p></div>
   <button type="button" data-i="dona">Copiar código</button></div>
   <textarea id="c-dona" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Dona · Fundación Maisha&lt;/title&gt;
@@ -2670,7 +2667,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -2678,10 +2676,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -2691,15 +2692,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
@@ -3338,7 +3334,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -3346,10 +3343,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -3359,15 +3359,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
@@ -3953,7 +3948,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -3961,10 +3957,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -3974,15 +3973,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
@@ -4547,7 +4541,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -4555,10 +4550,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -4568,15 +4566,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
@@ -5144,7 +5137,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -5152,10 +5146,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -5165,22 +5162,17 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
 
 &lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 44 KB</p></div>
+  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 45 KB</p></div>
   <button type="button" data-i="programa-sustentabilidad">Copiar código</button></div>
   <textarea id="c-programa-sustentabilidad" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Sustentabilidad · Fundación Maisha&lt;/title&gt;
@@ -5738,7 +5730,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -5746,10 +5739,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -5759,22 +5755,17 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
 
 &lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 43 KB</p></div>
+  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 44 KB</p></div>
   <button type="button" data-i="programa-derechos">Copiar código</button></div>
   <textarea id="c-programa-derechos" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Derechos Humanos · Fundación Maisha&lt;/title&gt;
@@ -6329,7 +6320,8 @@ html{background:var(--navy)}
   });
 })();
 
-// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente (cada una con su propia dirección)
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
   if (window.self === window.top) return;
   var ao = location.ancestorOrigins, top = &#x27;&#x27;;
@@ -6337,10 +6329,13 @@ html{background:var(--navy)}
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
   if (/claude\.(ai|site)|anthropic/.test(top)) return;
   var VERCEL = &#x27;https://maisha-site.vercel.app/&#x27;;
-  // Sitio de Wix publicado: dirección base de sus páginas
-  var WIX_PATHS = {};
-  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage/.test(top.replace(/^https?:\/\//,&#x27;&#x27;));
+  var WIX_PATHS = { &#x27;https://rosariotezanos.wixsite.com&#x27;: &#x27;/my-site-9&#x27; };
+  var host = top.replace(/^https?:\/\//, &#x27;&#x27;);
+  var published = top &amp;&amp; !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
   var base = published ? top + (WIX_PATHS[top] || &#x27;&#x27;) : &#x27;&#x27;;
+  var velo = false;
+  window.addEventListener(&#x27;message&#x27;, function(e){ if (e.data &amp;&amp; e.data.type === &#x27;maisha-velo&#x27;) velo = true; });
+  try { window.parent.postMessage({ type: &#x27;maisha-hello&#x27; }, &#x27;*&#x27;); } catch(e){}
   document.addEventListener(&#x27;click&#x27;, function(ev){
     var a = ev.target.closest &amp;&amp; ev.target.closest(&#x27;a[href]&#x27;);
     if (!a || a.target === &#x27;_blank&#x27; || a.hasAttribute(&#x27;data-video&#x27;)) return;
@@ -6350,15 +6345,10 @@ html{background:var(--navy)}
     if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
     ev.preventDefault();
     var page = m[1] === &#x27;index&#x27; ? &#x27;&#x27; : m[1];
-    if (base) {
-      // Wix bloquea que el recuadro cambie la página: se le pide a Wix (código Velo de la página)
-      window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;);
-      // Respaldo: si Wix no tiene el código Velo, se abre dentro del mismo recuadro
-      setTimeout(function(){ location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;); }, 900);
-    } else {
-      // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
-      location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
-    }
+    if (velo) { window.parent.postMessage({ type: &#x27;maisha-goto&#x27;, path: &#x27;/&#x27; + page }, &#x27;*&#x27;); return; }
+    if (base) { window.open(base + (page ? &#x27;/&#x27; + page : &#x27;&#x27;), &#x27;_blank&#x27;, &#x27;noopener&#x27;); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || &#x27;&#x27;) + (m[2] || &#x27;&#x27;);
   }, true);
 })();
 &lt;/script&gt;
