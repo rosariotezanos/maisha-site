@@ -1,0 +1,235 @@
+﻿handleId,fieldType,name,description,productImageUrl,collection,sku,ribbon,price,surcharge,visible,discountMode,discountValue,inventory,weight,cost,productOptionName1,productOptionType1,productOptionDescription1,productOptionName2,productOptionType2,productOptionDescription2,productOptionName3,productOptionType3,productOptionDescription3,productOptionName4,productOptionType4,productOptionDescription4,productOptionName5,productOptionType5,productOptionDescription5,productOptionName6,productOptionType6,productOptionDescription6,additionalInfoTitle1,additionalInfoDescription1,additionalInfoTitle2,additionalInfoDescription2,additionalInfoTitle3,additionalInfoDescription3,additionalInfoTitle4,additionalInfoDescription4,additionalInfoTitle5,additionalInfoDescription5,additionalInfoTitle6,additionalInfoDescription6,customTextField1,customTextCharLimit1,customTextMandatory1,customTextField2,customTextCharLimit2,customTextMandatory2,brand
+product_f01ea26b-578c-d0ec-bc7f-f76c9677d13a,Product,Necessaire,<p>Coloridos necessaire hechos en Kenia con telas kenianas y con tela waterproof en su interior para transportar tus cosas de una forma segura.</p>,aba775_c767b87a50f34334818af1cf41189717~mv2.jpg;aba775_93e1ac5f0700401a904ba81ea2015fd1~mv2.jpg;aba775_0d2a7e5b24bc417da97ee776c76bdd0e~mv2.jpg;aba775_f8084d5c9dc44d3586dcd1e152957a5d~mv2.jpg,,,,12000.0,,true,PERCENT,0.0,49,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+product_c9255195-c845-a333-9020-c42d04ecbbf7,Product,Joyero,<p>Producto hecho en Kenia por mujeres Maisha. ¡Perfecto para llevar tus joyas!</p>,aba775_d901dd8ad0cd4813841b8c1baced834b~mv2.jpg;aba775_fdd1028e533243359019ec7fce8a9126~mv2.jpg,,,,14000.0,,true,PERCENT,0.0,6,,5000.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+product_9d89a5ec-f4b6-d074-1076-c6361c9b61be,Product,Simio,<p>Hecho de kitenge con estampado autóctono por muejres Maisha en Kenia.</p>,aba775_9e71c9a8241a4a45957c65b3a9c752c3~mv2.jpg;aba775_128011f15f60440295a531b6976382bb~mv2.jpg;aba775_a7b0bbacc7b54408ba5aebdbf49037f0~mv2.jpg,,,,15000.0,,true,PERCENT,0.0,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+product_7b31ee0e-8785-7b6e-ba16-a5944556bff0,Product,Estrellita Nyota,"<p>Hecho de kitenge con estampado autóctono.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados</p><p>&nbsp;</p><p>Medidas aproximadas: 9 cm de alto</p>",aba775_b04dccbd861042e3983d9f8eacd222ad~mv2.jpg;aba775_6b1b1fe4822e49c391c139baf77ed6da~mv2.png,Deco;Navidad,,,5500.0,,true,PERCENT,0.0,16,,3000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu estrellita?,500,false,,,,
+product_38031799-aa09-2487-dd22-56ca44e9a4fa,Product,Lanyard Mini Masai Mini,"<p>Hecho de kitenge con estampado autóctono.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p><p>&nbsp;</p><p>Medidas aproximadas: 25 cm de largo</p>",aba775_5bac695832ba42aca05f687490247ed3~mv2.png,Accesorios,,Recién llegados,5000.0,,false,PERCENT,0.0,18,,1000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu lanyard?,500,false,,,,
+product_48408610-0780-5615-4e6d-36087846133d,Product,Lanyard Masai Mara,"<p>Hecho de kitenge con estampado autóctono.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p><p>&nbsp;</p><p>Medidas aproximadas: 54 cm de largo</p>",aba775_2c0afd224b6a450c9c7231506ebb638a~mv2.jpg;aba775_1b9c65fe623240948211dfa9333bff54~mv2.jpg;aba775_0b9fb6a2abcb4985a4a189310e8c8aad~mv2.png,Accesorios,,,8000.0,,true,PERCENT,0.0,68,,3000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu lanyard?,500,false,,,,
+product_c540201f-8542-4094-3565-d5565da6e83f,Product,Kesi Big,"<p>Hecho de kitenge con toques dorados. Fabricado por nuestras mamás Maisha en Nairobi.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_6bad0619659c45af8aade22801f500ed~mv2.jpg;aba775_574b41b5277d4d7f980b980507bc7fff~mv2.jpg,Accesorios,,,8000.0,,true,PERCENT,0.0,102,,1000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu estuche?,500,false,,,,
+product_359c5a04-83db-644b-1ea1-efc9d4128fa4,Product,Kesi Medium,"<p>Hecho de kitenge con toques dorados. Fabricado por nuestras mamás Maisha en Nairobi.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_6bad0619659c45af8aade22801f500ed~mv2.jpg;aba775_574b41b5277d4d7f980b980507bc7fff~mv2.jpg,Accesorios,,,5500.0,,true,PERCENT,0.0,106,,1000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu estuche?,500,false,,,,
+product_94efca45-8321-1aef-8408-b524a086e13c,Product,Kesi Petite,"<p>Hecho de kitenge con toques dorados. Fabricado por nuestras mamás Maisha en Nairobi.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_6bad0619659c45af8aade22801f500ed~mv2.jpg;aba775_574b41b5277d4d7f980b980507bc7fff~mv2.jpg,Accesorios,,,4000.0,,true,PERCENT,0.0,113,,1000.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu estuche?,500,false,,,,
+product_09fa26b8-80bf-b8cf-2faa-0df768bcf649,Product,Jirafa L,"<p>Este producto está hecho a mano con tela 100% algodón, por mujeres Maisha en Kenia.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_a1d10b6cab57421c895781f8e1930473~mv2.jpg;aba775_73420ca37a61432faa0756a522631580~mv2.jpg;aba775_152632b4028d4c669147f9f5a42f6d27~mv2.jpg,Infantil,,,12000.0,,true,PERCENT,0.0,22,,3700.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 20cm de alto</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu peluche?,500,false,,,,
+product_b0bcfd7a-3e9f-7035-8cf3-d49707da87e2,Product,Rinoceronte S,"<p>Este producto está hecho a mano con tela 100% algodón por mujeres Maisha en Kenia.</p><p>&nbsp;</p><p>Diseños y colores surtidos, según estampados.</p>",aba775_5c35b07eac2d44ab9da93ac1fed89c0e~mv2.jpg;aba775_152632b4028d4c669147f9f5a42f6d27~mv2.jpg,Infantil,,,6000.0,,true,PERCENT,0.0,21,,2733.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 10cm de alto</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu peluche?,500,false,,,,
+product_6e680ca3-8d57-d510-e23c-da043ba2fe48,Product,Elefante S,"<p>Este producto está hecho a mano con tela 100% algodón por mujeres Maisha en Kenia.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_d088c1029dad41978f3aacea086629db~mv2.jpg;aba775_5252a578c7964c9ea31098021216194e~mv2.jpg;aba775_412f59ae6c8d4c84957cb8c884e4819a~mv2.jpg;aba775_e41a6f419db848a69616e141babca890~mv2.jpg;aba775_128157c36b7f48948c9669af563ce91b~mv2.jpg;aba775_7a8b819461f947b2af1a4de5b0cd29db~mv2.jpg;aba775_34083e23253e446a9b60d319f4b45ef6~mv2.jpg;aba775_f69e28e88111448b92b70b119f274582~mv2.jpg;aba775_4401b3acaf2f44fc985d82fab208217f~mv2.jpg;aba775_152632b4028d4c669147f9f5a42f6d27~mv2.jpg,Infantil,,,6000.0,,true,PERCENT,0.0,15,,2733.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 10cm de alto</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu peluche?,500,false,,,,
+product_3fa82193-f66c-6ea2-7b00-df0205e370c5,Product,Elefante M,"<p>Este producto está hecho a mano con tela 100% algodón por mujeres Maisha en Kenia, promoviendo así el empoderamiento económico de ellas mismas y sus familias.</p><p>&nbsp;</p><p>Diseños y colores surtidos, según estampados.</p>",aba775_4401b3acaf2f44fc985d82fab208217f~mv2.jpg;aba775_f69e28e88111448b92b70b119f274582~mv2.jpg;aba775_34083e23253e446a9b60d319f4b45ef6~mv2.jpg;aba775_7a8b819461f947b2af1a4de5b0cd29db~mv2.jpg;aba775_128157c36b7f48948c9669af563ce91b~mv2.jpg;aba775_e41a6f419db848a69616e141babca890~mv2.jpg;aba775_412f59ae6c8d4c84957cb8c884e4819a~mv2.jpg;aba775_5252a578c7964c9ea31098021216194e~mv2.jpg;aba775_d088c1029dad41978f3aacea086629db~mv2.jpg;aba775_152632b4028d4c669147f9f5a42f6d27~mv2.jpg,Infantil,,,8000.0,,true,PERCENT,0.0,13,,3200.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 15cm de alto</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu peluche?,500,false,,,,
+product_06c27c0a-02e1-f4d9-f433-58ba2e1f7777,Product,Elefante L,"<p>Este producto está hecho a mano con tela 100% algodón por mujeres Maisha en Kenia.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_34083e23253e446a9b60d319f4b45ef6~mv2.jpg;aba775_f69e28e88111448b92b70b119f274582~mv2.jpg;aba775_7a8b819461f947b2af1a4de5b0cd29db~mv2.jpg;aba775_128157c36b7f48948c9669af563ce91b~mv2.jpg;aba775_e41a6f419db848a69616e141babca890~mv2.jpg;aba775_412f59ae6c8d4c84957cb8c884e4819a~mv2.jpg;aba775_5252a578c7964c9ea31098021216194e~mv2.jpg;aba775_d088c1029dad41978f3aacea086629db~mv2.jpg;aba775_152632b4028d4c669147f9f5a42f6d27~mv2.jpg,Infantil,,,12000.0,,true,PERCENT,0.0,22,,3700.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 20cm de alto</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu peluche?,500,false,,,,
+product_df93dc97-990c-0e19-406b-cbdfe8abeaa9,Product,Babero Big,"<p>Este producto está hecho a mano con tela 100% algodón.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_7cfb7b83dc674d03914d4ee3cff7be57~mv2.png,Infantil,,,9500.0,,true,PERCENT,0.0,8,,1800.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: bebé de 4 a 6 meses</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu babero?,500,false,,,,
+product_f115e647-0d22-011e-3471-f969f4153aae,Product,Babero Baby,"<p>¡También tenemos una versión más pequeñita para los primeros meses de vida!</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_abba8a3a6e5f4a00b023b31f3984809d~mv2.jpg,Infantil,,,8500.0,,true,PERCENT,0.0,12,,1774.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: bebé de 0 a 3 meses</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu babero?,500,false,,,,
+product_3b132f01-9e30-ba3e-7b1e-392b9ef7c24c,Product,Porta chupetes Baby,"<p>Para darle un toque de color al atuendo de tu bebé.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_6404e990ed3f48768f288106571f90d0~mv2.jpg;aba775_6d85b392cfa94ebfb1c6134bf2750919~mv2.jpg,Infantil,,,9500.0,,true,PERCENT,0.0,5,,3041.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 19 cm de largo x 2,5 cm de ancho.</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu porta chupetes?,500,false,,,,
+product_d567de9f-33b9-daf3-199a-831968ba3e65,Product,Corazón Sagrado Llavero,"<p>Un detalle con mucho cariño y sentido para regalar a alguien especial.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_167b8e459f7d4221b5d66532c188a439~mv2.jpg,Corazón Sagrado,,,4000.0,,true,PERCENT,0.0,69,,1954.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 3x3 cm.</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu corazón?,500,false,,,,
+product_94ba15e0-354f-ec59-5b64-e2850d565dfd,Product,Corazón Sagrado Big,"<p>Un lindo accesorio para recordar siempre el amor de mamá</p><p>&nbsp;</p><p>¡Un perfecto cojín para los alfileres!</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_b0a6247d161f40e48e5767a35db14c45~mv2.png;aba775_58fa7549ef73403e807608ebc3a07e28~mv2.jpg;aba775_eae4db2c01d441e684fb784ead4dcb5a~mv2.jpg,Corazón Sagrado,,,8000.0,,true,PERCENT,0.0,48,,2788.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 8x9 cm.</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu corazón?,500,false,,,,
+product_ff972258-9209-d010-dce9-05b32483ec25,Product,Corazón Sagrado Baby,"<p>Hecho de kitenge africano para lucirlo como llavero, colgante, adorno navideño o como lo que tu imaginación sueñe.</p><p>&nbsp;</p><p>Diseños surtidos, según estampados.</p>",aba775_c2e6460c28f64ce194796c4287e39f0e~mv2.png;aba775_58fa7549ef73403e807608ebc3a07e28~mv2.jpg;aba775_07cd4d9b91634516b1a90f52537ede1e~mv2.jpg;aba775_eae4db2c01d441e684fb784ead4dcb5a~mv2.jpg,Corazón Sagrado,,,5500.0,,true,PERCENT,0.0,115,,2498.0,,,,,,,,,,,,,,,,,,,DESCRIPCIÓN DEL PRODUCTO,"<p>Medidas aproximadas: 6x8 cm.</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu corazón?,500,false,,,,
+product_5557cc5a-4e86-071e-b51e-2742725bc5a2,Product,Estuche Wambui,<p>Así es como nuestras #madresmaisha se preparan para la lactancia. Un producto 100% solidario&nbsp;¡Son el regalo y accesorio perfecto!</p>,aba775_4b0652efc6524563afd861f430542264~mv2.png;aba775_d60905342e844be1b417f5aafdafa9d6~mv2.jpg,Ilustrar Amor,,,12000.0,,true,PERCENT,0.0,14,,6480.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu scrunchie?,500,false,,,,
+product_d340b149-1a65-0846-28d1-d4c8bd1bb7a5,Product,Tote Bag Wambui,"<p>Lleva a Maisha contigo siempre y de paso cuidas al planeta. Es lavable, reutilizable y 100% biodegradable.</p>",aba775_053f3d0a2710458cbc16fa22f5b8cbb6~mv2.png;aba775_32296981077949c7bf2acf4e006f6a5c~mv2.jpg;aba775_c3ea99bc9d1f47a490ced5252a0a6788~mv2.jpg;aba775_b769867513fa4a77ad3a9f3ab96e558d~mv2.jpg,Ilustrar Amor,,,10000.0,,true,PERCENT,0.0,5,,6480.0,,,,,,,,,,,,,,,,,,,INFORMACIÓN DE PRODUCTO,"<p>Al comprar productos de Maisha, aportas a que podamos acoger y dar trabajo a más madres Maisha en Kenia</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,,,,,,,Maisha
+product_df19c1f7-07d8-a265-42f8-e8dfa824cc6e,Product,Collet Watamu,"<p>Nuestros collets Watamu&nbsp;son&nbsp;confeccionados&nbsp;a mano por madres Maisha&nbsp;de diferentes localidades de Kenia.&nbsp;</p><p>&nbsp;</p><p>A&nbsp;través de la confección estos productos promovemos el emprendimiento, el empoderamiento, el desarrollo local y el comercio justo.</p><p>&nbsp;</p><p>Hechos 100% con telas nacionales de Kenia y producido por nuestras mujeres Maisha,&nbsp;haciendo que sea&nbsp;un producto 100% solidario&nbsp;¡Son el regalo y accesorio perfecto!</p>",aba775_276f13c8a0a9499592633dd644e353fa~mv2.jpg;aba775_3c94ef53842d48cb944f5146d295d93c~mv2.jpg,Accesorios,364215376135191,,6000.0,,true,PERCENT,0.0,196,,1417.0,,,,,,,,,,,,,,,,,,,CUIDADOS,"<p>Lavar a mano con agua fría / No aplicar exceso de fuerza al elástico / Evitar tirar de los vuelos</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,¿Qué colores te gustaría que predominaran en tu scrunchie?,500,false,,,,
+product_cd59cd36-b6d2-2cf3-9d48-81793a7bdbbd,Product,Tote Bag Nairobi,"<p>La&nbsp;<strong>Tote Bag Kenia,</strong>&nbsp;es una bolsa de algodón confeccionada por nuestras madres Maisha en Kenia, es de kitenge 100%. Es lavable, reutilizable y 100% biodegradable.</p>",aba775_c9be6cefcc5542bcb040f2fe75450cb3~mv2.png;aba775_bab8017065b84665a5f0d4c9e8928882~mv2.jpg;aba775_f590a1f32d124cceb5e38a180e5a45ed~mv2.jpg,Accesorios,364215375135191,,8500.0,,true,PERCENT,0.0,155,,2440.0,,,,,,,,,,,,,,,,,,,INFORMACIÓN DE PRODUCTO,"<p>Al comprar productos de Maisha, aportas a que podamos acoger y dar trabajo a más madres Maisha en Kenia</p>
+",POLÍTICA DE DEVOLUCIÓN Y REEMBOLSO,"<p>Aceptamos&nbsp;cambios&nbsp;y&nbsp;devoluciones&nbsp;en&nbsp;un&nbsp;plazo&nbsp;de&nbsp;30 días&nbsp;desde&nbsp;la&nbsp;compra,&nbsp;con boleta&nbsp;y&nbsp;número&nbsp;de&nbsp;pedido.</p>
+",INFORMACIÓN DEL ENVÍO,"<p>¡Hacemos&nbsp;envíos&nbsp;a&nbsp;todo&nbsp;Chile!</p>
+
+<ul>
+	<li>Despacho&nbsp;Express&nbsp;en Santiago sujeto&nbsp;a&nbsp;dirección&nbsp;de&nbsp;envío</li>
+	<li>Despacho&nbsp;tradicional&nbsp;en&nbsp;1&nbsp;a&nbsp;3 días&nbsp;hábiles&nbsp;en&nbsp;Santiago&nbsp;y hasta&nbsp;6&nbsp;días&nbsp;hábiles&nbsp;a regiones</li>
+	<li>Envío&nbsp;GRATIS&nbsp;a&nbsp;todo&nbsp;Chile en compras&nbsp;sobre&nbsp;$80.000</li>
+	<li>Punto&nbsp;de&nbsp;retiro&nbsp;en&nbsp;Santiago: Las Condes</li>
+</ul>
+",,,,,,,,,,,,,Maisha
