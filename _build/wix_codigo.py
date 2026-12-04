@@ -39,13 +39,15 @@ main > section:last-child{padding-bottom:72px}
 CSS = re.sub(r'url\((?:\.\./)?(img/[^)]+)\)', lambda m: f'url({BASE}{m.group(1)})', CSS)
 
 
-def page_code(name):
+def page_code(name, chrome=False):
     doc = open(os.path.join(SITE, name + '.html'), encoding='utf-8').read()
     doc = doc.replace('<link rel="stylesheet" href="assets/site.css">', '<style>' + CSS + '</style>')
     doc = doc.replace('<script src="assets/site.js"></script>', '<script>' + JS + '</script>')
     doc = doc.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     doc = re.sub(r'src="((?:img|memorias)/[^"]+)"', lambda m: f'src="{BASE}{m.group(1)}"', doc)
     doc = re.sub(r'url\((img/[^)]+)\)', lambda m: f'url({BASE}{m.group(1)})', doc)
+    if chrome:
+        return doc
     # Sin menú, pie de página ni botón de WhatsApp: en Wix se usan los del editor
     doc = re.sub(r'<header class="site">.*?</header>', '', doc, count=1, flags=re.S)
     doc = re.sub(r'<footer class="site".*?</footer>', '', doc, count=1, flags=re.S)
@@ -90,12 +92,12 @@ def inicio_partes():
     return out
 
 
-def build():
-    os.makedirs(OUT, exist_ok=True)
+def build(chrome=False):
+    out_dir = OUT + ('-con-menu' if chrome else '')
+    os.makedirs(out_dir, exist_ok=True)
     items = []
-    blocks = [(n, l, u, page_code(n)) for n, l, u in PAGES]
-    split = [(n, l, 'bloques de la página de inicio', c) for n, l, c in inicio_partes()]
-    for name, label, url, code in split + blocks:
+    blocks = [(n, l, u, page_code(n, chrome)) for n, l, u in PAGES]
+    for name, label, url, code in blocks:
         items.append(f'''<section class="it">
   <div class="top"><div><h2>{html.escape(label)}</h2><p>{'URL de la página en Wix: ' if not url.startswith('bloques') else ''}<code>{html.escape(url)}</code> · {len(code)//1024} KB</p></div>
   <button type="button" data-i="{name}">Copiar código</button></div>
@@ -133,10 +135,13 @@ document.querySelectorAll('button[data-i]').forEach(function(b){{
   }};
 }});
 </script></body></html>'''
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    return [(n, len(page_code(n))) for n, _, _ in PAGES]
+    if chrome:
+        page = page.replace('El código no incluye menú, pie de página ni botón de WhatsApp: se usan los de Wix.', 'Esta versión <b>incluye</b> el menú, el pie de página y el botón de WhatsApp del diseño.')
+    open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(page)
+    return [(n, len(page_code(n, chrome))) for n, _, _ in PAGES]
 
 
 if __name__ == '__main__':
+    build(chrome=True)
     for n, s in build():
         print(n, s // 1024, 'KB')
