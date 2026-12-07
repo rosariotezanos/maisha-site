@@ -73,7 +73,7 @@
 // Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
 // Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
 (function(){
-  if (window.self === window.top) return;
+  if (window.self === window.top || window.MAISHA_INFRAME) return;
   var ao = location.ancestorOrigins, top = '';
   if (ao && ao.length) top = ao[ao.length - 1];
   else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
