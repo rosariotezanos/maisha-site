@@ -123,6 +123,13 @@
       this.style.display = 'block';
       this.style.width = '100%';
       this.innerHTML = '<style>' + CSS + '</style><div class="mw">' + HTML + '</div>';
+      // Links internos: en sitios Wix sin dominio propio las páginas cuelgan de /nombre-del-sitio/
+      var seg = location.pathname.split('/')[1] || '';
+      var base = (/\.(wixsite\.com|wixstudio\.com|wixstudio\.io)$/.test(location.hostname) && seg) ? '/' + seg : '';
+      this.querySelectorAll('a[href^="/"]').forEach(function(a){
+        var h = a.getAttribute('href'); if (h.indexOf('//') === 0) return;
+        a.setAttribute('href', base + (h === '/' ? '' : h) || '/');
+      });
       try { run(); } catch (e) { console.error('Maisha', e); }
       // Ajusta la altura del elemento al contenido (Wix le da una altura fija)
       var self = this, mw = this.querySelector('.mw');
