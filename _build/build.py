@@ -133,7 +133,6 @@ def header(active):
             <ul class="drop">
               <li><a href="nosotros.html#somos">Quiénes somos</a></li>
               <li><a href="nosotros.html#historia">Nuestra historia</a></li>
-              <li><a href="nosotros.html#kibera">Kenia y Kibera</a></li>
               <li><a href="nosotros.html#equipo">Equipo</a></li>
             </ul>
           </li>
@@ -154,7 +153,7 @@ def header(active):
       </div>
     </div>
     <div class="mobile" id="mobile-menu" hidden>
-      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a></div></details>
+      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#equipo">Equipo</a></div></details>
       <details><summary>Programas</summary><div>{prog_mobile}</div></details>
       <a href="voluntariado.html">Voluntariado</a>
       <a href="market.html">Maisha Market</a>
