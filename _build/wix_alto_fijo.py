@@ -377,11 +377,40 @@ SPA_JS = '''<script>(function(){
     try{topA.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});}catch(err){topA.scrollIntoView(true);}
     try{topA.focus({preventScroll:false});}catch(err){}
   }
+  /* Safari no deja que el recuadro mueva la página de Wix. Si después de intentarlo
+     el comienzo no quedó a la vista, la página nueva se dibuja justo donde se está mirando
+     (con un espacio arriba que se recorre de forma natural y desaparece solo). */
+  var shift=0;
+  function clearShift(){ if(!shift) return; document.body.style.marginTop=''; document.documentElement.style.background=''; shift=0; }
+  function visibleTop(cb){
+    if(!('IntersectionObserver' in window)) return cb(null);
+    var io=new IntersectionObserver(function(es){ io.disconnect(); var e=es[0]; cb(e.isIntersecting? e.intersectionRect.top : null); });
+    io.observe(document.body);
+  }
+  function checkTop(){
+    if(!('IntersectionObserver' in window)) return;
+    var io=new IntersectionObserver(function(es){ io.disconnect();
+      if(es[0].isIntersecting) return;               /* el comienzo ya está a la vista */
+      visibleTop(function(v){
+        if(v==null || v<40) return;
+        v=Math.round(v + (window.scrollY||0));
+        shift=v;
+        document.documentElement.style.background='#F3F5F9';
+        document.body.style.marginTop=v+'px';
+        try{ window.scrollTo(0,0); }catch(err){}
+      });
+    },{threshold:[0]});
+    io.observe(topA);
+  }
+  window.addEventListener('scroll',function(){
+    if(shift && (window.scrollY||0) >= shift){ var y=window.scrollY-shift; clearShift(); window.scrollTo(0,y); }
+  },{passive:true});
   function show(page, anchor, init){
     var v=document.querySelector('main.fijo > .view[data-page="'+page+'"]'); if(!v) return;
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
-    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350);}
+    clearShift();
+    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350); setTimeout(checkTop,700);}
     var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');}
     if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector('.menu'); if(menu){menu.classList.add('nav-lock');setTimeout(function(){menu.classList.remove('nav-lock');},700);}

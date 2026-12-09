@@ -12,7 +12,7 @@ button{font:600 .95rem system-ui;border:0;border-radius:999px;padding:.75em 1.3e
 button.ok{background:#2E9E5B;color:#fff}
 textarea{width:100%;height:70px;margin-top:12px;border:1px solid #E3E7EE;border-radius:10px;font:12px monospace;color:#5D6578;box-sizing:border-box}
 </style></head><body><main>
-<h1>Maisha · un solo código para Wix</h1><p class="lead">Todo el sitio en un código. con menú. pie de página y botones. Cada botón muestra su página dentro del mismo código. Altura del elemento: <b>4.450 px</b> en computador. <b>6.350 px</b> en tablet y <b>7.300 px</b> en celular.</p><section class="it"><div class="top"><div><h2>Sitio completo</h2><p>Pégalo en la página de inicio de Wix · 205 KB</p></div>
+<h1>Maisha · un solo código para Wix</h1><p class="lead">Todo el sitio en un código. con menú. pie de página y botones. Cada botón muestra su página dentro del mismo código. Altura del elemento: <b>4.450 px</b> en computador. <b>6.350 px</b> en tablet y <b>7.300 px</b> en celular.</p><section class="it"><div class="top"><div><h2>Sitio completo</h2><p>Pégalo en la página de inicio de Wix · 206 KB</p></div>
   <button type="button" data-i="maisha">Copiar código</button></div>
   <textarea id="c-maisha" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -1552,11 +1552,40 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
     try{topA.scrollIntoView({block:&#x27;start&#x27;,inline:&#x27;nearest&#x27;,behavior:&#x27;instant&#x27;});}catch(err){topA.scrollIntoView(true);}
     try{topA.focus({preventScroll:false});}catch(err){}
   }
+  /* Safari no deja que el recuadro mueva la página de Wix. Si después de intentarlo
+     el comienzo no quedó a la vista, la página nueva se dibuja justo donde se está mirando
+     (con un espacio arriba que se recorre de forma natural y desaparece solo). */
+  var shift=0;
+  function clearShift(){ if(!shift) return; document.body.style.marginTop=&#x27;&#x27;; document.documentElement.style.background=&#x27;&#x27;; shift=0; }
+  function visibleTop(cb){
+    if(!(&#x27;IntersectionObserver&#x27; in window)) return cb(null);
+    var io=new IntersectionObserver(function(es){ io.disconnect(); var e=es[0]; cb(e.isIntersecting? e.intersectionRect.top : null); });
+    io.observe(document.body);
+  }
+  function checkTop(){
+    if(!(&#x27;IntersectionObserver&#x27; in window)) return;
+    var io=new IntersectionObserver(function(es){ io.disconnect();
+      if(es[0].isIntersecting) return;               /* el comienzo ya está a la vista */
+      visibleTop(function(v){
+        if(v==null || v&lt;40) return;
+        v=Math.round(v + (window.scrollY||0));
+        shift=v;
+        document.documentElement.style.background=&#x27;#F3F5F9&#x27;;
+        document.body.style.marginTop=v+&#x27;px&#x27;;
+        try{ window.scrollTo(0,0); }catch(err){}
+      });
+    },{threshold:[0]});
+    io.observe(topA);
+  }
+  window.addEventListener(&#x27;scroll&#x27;,function(){
+    if(shift &amp;&amp; (window.scrollY||0) &gt;= shift){ var y=window.scrollY-shift; clearShift(); window.scrollTo(0,y); }
+  },{passive:true});
   function show(page, anchor, init){
     var v=document.querySelector(&#x27;main.fijo &gt; .view[data-page=&quot;&#x27;+page+&#x27;&quot;]&#x27;); if(!v) return;
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
-    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350);}
+    clearShift();
+    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350); setTimeout(checkTop,700);}
     var mm=document.getElementById(&#x27;mobile-menu&#x27;); if(mm){mm.hidden=true;var b=document.getElementById(&#x27;burger&#x27;);if(b)b.setAttribute(&#x27;aria-expanded&#x27;,&#x27;false&#x27;);}
     if(document.activeElement&amp;&amp;document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector(&#x27;.menu&#x27;); if(menu){menu.classList.add(&#x27;nav-lock&#x27;);setTimeout(function(){menu.classList.remove(&#x27;nav-lock&#x27;);},700);}
