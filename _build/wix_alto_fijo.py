@@ -44,6 +44,7 @@ def with_buttons(doc):
         m = re.match(r'^([\w-]+)\.html(#[\w-]*)?$', h)
         if m:
             a['href'] = wix_url(m.group(1), m.group(2)); a['data-wix'] = '1'
+            if m.group(2) and len(m.group(2)) > 1: a['data-anchor'] = m.group(2)[1:]
             a.attrs.pop('target', None)
         elif h.startswith('#'):
             # anclas dentro de la misma página: no hacen nada en un recuadro de altura completa
@@ -148,10 +149,21 @@ FIT_JS = '''<script>(function(){
   var base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});
   function fit(){
     secs.forEach(function(s,i){s.style.paddingBottom=base[i]+'px';});
+    var fills=[].slice.call(v.querySelectorAll(':scope > .relleno'));
+    fills.forEach(function(f){f.hidden=true;});
     var natural=0;
     secs.forEach(function(s){natural+=s.offsetHeight;});
     var extra=m.clientHeight-natural;
+    fills.sort(function(a,b){return (+a.dataset.o)-(+b.dataset.o);}).forEach(function(f){
+      if(extra<160) return; f.hidden=false; var h=f.offsetHeight; if(h<=extra-40){extra-=h;}else{f.hidden=true;}
+    });
     if(extra>0){var per=Math.floor(extra/secs.length);secs.forEach(function(s,i){s.style.paddingBottom=(base[i]+per)+'px';});}
+    // seguridad: si algo quedó más alto de lo medido, se sacan rellenos hasta que quepa
+    var shown=fills.filter(function(f){return !f.hidden;});
+    while(m.scrollHeight>m.clientHeight+1){
+      secs.forEach(function(s,i){s.style.paddingBottom=base[i]+'px';});
+      if(!shown.length) break; shown.pop().hidden=true;
+    }
   }
   fit(); window.addEventListener('load',fit); window.addEventListener('resize',fit);
   if(window.ResizeObserver){var t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(fit,60);});ro.observe(document.body);secs.forEach(function(s){ro.observe(s.firstElementChild||s);});}
@@ -266,6 +278,83 @@ if __name__ == '__main__':
     build(); print('ok')
 
 
+# ---------------------------------------------------------------- RELLENOS (contenido de la Memoria 2025)
+from icons import icon as _icon
+FR_QUOTES = [
+  ("Creemos que vamos a hacer algo por ellas, pero finalmente ellas hacen mucho más por nosotros.", "Magdalena Soto", "Voluntaria Maisha"),
+  ("Aprendí a tejer y tejí gorritos para mi hija. Planeo volver al colegio el año que viene. ¡Seguiré en contacto!", "Barbara Atero", "Madre Maisha"),
+  ("Maisha, Vida. Una palabra tan potente en sí misma, pero que cobra aún más significado cuando uno la enfrenta en un contexto de extrema dificultad.", "Verónica Córdova", "Coordinadora de Operaciones en Kenia"),
+  ("Aprendí a convivir con otras personas. Eso fue muy importante. También me encantó cómo Domtila nos cuidó.", "Cynthia Nabwire", "Madre Maisha"),
+  ("Trabajar con las mamás Maisha fue un regalo inmenso: acompañarlas, escuchar sus historias y ver su resiliencia.", "Margarita Pollock", "Voluntaria de Salud y Educación"),
+  ("Puedo enseñar a otras personas lo que aprendí en las charlas de salud sobre cómo cuidar a sus hijos.", "Blessings Achebe", "Madre Maisha"),
+  ("Nuestro trabajo de acompañamiento va mucho más allá de facilitar actividades: es escuchar con respeto y estar presente.", "Raquel Montero", "Voluntaria de Acogida"),
+  ("Estos meses me enseñaron a apreciar lo que tengo, a valorar la vida y a amar sin condiciones.", "Francisca Palma", "Voluntaria Maisha"),
+]
+FR_STATS = [
+  ("12.000", "Toallas reutilizables", "entregadas en 2025 a niñas y jóvenes con Menstruación Sin Reglas.", "toalla"),
+  ("4.000", "Jóvenes", "y 100 educadores formados en educación sexual y afectiva durante 2025.", "grupo"),
+  ("50", "Mujeres", "capacitadas en costura y finanzas en Nairobi gracias al Fondo Chile.", "hilo"),
+  ("2025", "IF Social Impact Prize", "ganado con EmpowerHER, nuestro proyecto de empoderamiento económico.", "bandera"),
+  ("278", "Jóvenes", "formados en Derechos Humanos junto a la Universidad de Strathmore.", "birrete"),
+]
+FR_PHOTOS = [("acogida-1", "salud-2", "educacion-4"), ("comunidad", "voluntariado-4", "kibera"),
+             ("salud-equipo", "educacion-5", "acogida-4"), ("derechos-grupo", "sustentabilidad-4", "historia-2019")]
+FR_KANGA = [("Karibu", "Bienvenida a la familia Maisha"), ("Asante sana", "Gracias por acompañarnos"), ("Maisha", "significa vida")]
+
+
+def filler_block(kind, n):
+    if kind == 'q':
+        t, w, r = FR_QUOTES[n % len(FR_QUOTES)]
+        return f'<div class="wrap rq"><blockquote><p>{html.escape(t)}</p><cite><strong>{html.escape(w)}</strong>{html.escape(r)} · Memoria 2025</cite></blockquote></div>'
+    if kind == 's':
+        num, lab, d, ic = FR_STATS[n % len(FR_STATS)]
+        return f'<div class="wrap"><div class="rs">{_icon(ic, "ico rs-ico")}<b>{num}</b><div><strong>{html.escape(lab)}</strong><p>{html.escape(d)}</p></div></div></div>'
+    if kind == 'p':
+        imgs = FR_PHOTOS[n % len(FR_PHOTOS)]
+        return '<div class="wrap rp">' + ''.join(f'<img src="{W.BASE}img/{i}.jpg" alt="" loading="lazy">' for i in imgs) + '</div>'
+    k, sub = FR_KANGA[n % len(FR_KANGA)]
+    return f'<div class="rk"><div class="kanga" aria-hidden="true"></div><div class="wrap rk-in"><span class="hand">{k}</span><p>{html.escape(sub)}</p></div><div class="kanga" aria-hidden="true"></div></div>'
+
+
+def add_fillers(view_html, page_index):
+    soup = BeautifulSoup(view_html, 'html.parser')
+    secs = [c for c in soup.children if getattr(c, 'name', None) == 'section']
+    kinds = ['q', 's', 'p', 'k', 'q', 's', 'p', 'q']
+    for j, sct in enumerate(secs):
+        if j == 0 and 'hero' in (sct.get('class') or []):
+            continue
+        n = page_index * 3 + j
+        kind = kinds[(page_index + j) % len(kinds)]
+        kind2 = kinds[(page_index + j + 3) % len(kinds)]
+        o = abs(j - len(secs) // 2)
+        sct.insert_after(BeautifulSoup(f'<div class="relleno" hidden data-o="{o}">{filler_block(kind, n)}</div>'
+                                       f'<div class="relleno" hidden data-o="{o + 10}">{filler_block(kind2, n + 5)}</div>', 'html.parser'))
+    return str(soup)
+
+
+FILL_CSS = """
+.relleno{padding-block:8px 48px}
+.rq{max-width:860px}
+.rq blockquote{margin:0;text-align:center}
+.rq p{font:500 clamp(1.15rem,1.9vw,1.45rem)/1.45 var(--display);color:var(--ink);text-wrap:pretty}
+.rq p::before{content:"\\201C";display:block;font:700 3.4rem/.7 var(--display);color:var(--orange);margin-bottom:10px}
+.rq cite{display:block;margin-top:14px;font-style:normal;font-size:.92rem;color:var(--muted)}
+.rq cite strong{display:block;color:var(--ink)}
+.rs{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(135deg,var(--orange-soft),var(--sand) 60%);border-radius:var(--r);padding:26px 30px}
+.rs b{font:700 clamp(2.4rem,4.5vw,3.4rem)/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.rs strong{display:block;font:600 .8rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink)}
+.rs p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.rs-ico{width:40px;height:40px;padding:12px;box-sizing:content-box;border-radius:50%;background:#fff;color:#3E4659;flex:none}
+.rp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rp img{width:100%;height:clamp(110px,16vw,240px);object-fit:cover;object-position:50% 30%;border-radius:18px}
+.rk{background:var(--sand)}
+.rk-in{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-block:30px;text-align:center}
+.rk-in .hand{font-size:2.2rem}
+.rk-in p{margin:0;font:500 1.1rem var(--display);color:var(--muted)}
+@media (max-width:750px){.rp{gap:8px}.rp img{border-radius:12px}.rs{padding:20px}.relleno{padding-block:4px 36px}}
+.menu.nav-lock .drop{opacity:0!important;visibility:hidden!important;pointer-events:none}
+"""
+
 # ---------------------------------------------------------------- UN SOLO CÓDIGO (todas las páginas adentro)
 SPA_OUT = os.path.join(W.SITE, 'wix-un-codigo')
 SPA_PAGES = list(PAGES.keys())
@@ -277,11 +366,13 @@ SPA_JS = '''<script>(function(){
   function show(page, anchor){
     var v=document.querySelector('main.fijo > .view[data-page="'+page+'"]'); if(!v) return;
     views.forEach(function(x){x.hidden=(x!==v);});
-    document.querySelectorAll('.menu a').forEach(function(a){a.removeAttribute('aria-current');});
     if(window.maishaFit) window.maishaFit();
     var t=anchor && v.querySelector('#'+anchor);
     (t||document.body).scrollIntoView({block:'start'});
-    var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;}
+    var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');}
+    if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+    var menu=document.querySelector('.menu'); if(menu){menu.classList.add('nav-lock');setTimeout(function(){menu.classList.remove('nav-lock');},700);}
+    document.querySelectorAll('.menu > li > a').forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('data-go')===page||(page==='historia'||page==='equipo')&&a.getAttribute('data-go')==='nosotros'||page.indexOf('programa-')===0&&a.textContent.trim().indexOf('Programas')===0);});
   }
   document.addEventListener('click',function(e){
     var st=e.target.closest&&e.target.closest('[data-store]');
@@ -322,9 +413,9 @@ def build_spa():
     for st in base.find_all('style'):
         st.decompose()
     main = base.find('main'); main.clear(); main['class'] = 'fijo'
-    for name in SPA_PAGES:
-        parts = PAGES[name][2]() if name in PAGES else [sec('market', i) for i in range(len([c for c in src('market').find('main').children if getattr(c, 'name', None)]))]
-        v = BeautifulSoup(f'<div class="view" data-page="{name}">' + '\n'.join(parts) + '</div>', 'html.parser')
+    for pi, name in enumerate(SPA_PAGES):
+        parts = PAGES[name][2]()
+        v = BeautifulSoup(f'<div class="view" data-page="{name}">' + add_fillers('\n'.join(parts), pi) + '</div>', 'html.parser')
         main.append(v)
     # el carrito de la tienda (fuera de main en la página original)
 
@@ -338,17 +429,17 @@ def build_spa():
         else:
             a['href'] = '#'; a['data-go'] = page
     # anclas internas originales de Nosotros (kibera, memorias, somos)
-    for a in base.select('a[data-go="nosotros"]'):
+    for a in base.select('a[data-go="nosotros"]:not([data-anchor])'):
         txt = a.get_text(' ', strip=True).lower()
         for key, anc in (('kenia', 'kibera'), ('memoria', 'memorias'), ('quiénes', 'somos')):
             if key in txt: a['data-anchor'] = anc
-    css = '\n'.join(styles) + FIX_CSS.replace('__BASE__', W.BASE) + heights_css() + '\n.view[hidden]{display:none!important}main.fijo>.view{display:contents}'
+    css = '\n'.join(styles) + FIX_CSS.replace('__BASE__', W.BASE) + heights_css() + FILL_CSS + '\n.view[hidden]{display:none!important}main.fijo>.view{display:contents}'
     st = base.new_tag('style'); st.string = css
     (base.find('head') or base).append(st)
     js = NAV_JS.replace("window.MAISHA_INFRAME=true;", "window.MAISHA_INFRAME=true;").replace("a[data-wix]", "a[data-nolink]")
     fit = FIT_JS.replace("var secs=[].slice.call(m.children);", "var secs=[];").replace(
         "  var base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});\n  function fit(){",
-        "  var base=[];\n  function fit(){\n    var v=m.querySelector('.view:not([hidden])'); if(!v) return;\n    if(v._secs){secs=v._secs;base=v._base;}else{secs=[].slice.call(v.children);base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});v._secs=secs;v._base=base;}"
+        "  var base=[];\n  function fit(){\n    var v=m.querySelector('.view:not([hidden])'); if(!v) return;\n    if(v._secs){secs=v._secs;base=v._base;}else{secs=[].slice.call(v.children).filter(function(x){return x.tagName==='SECTION';});base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});v._secs=secs;v._base=base;}"
     ).replace("  fit(); window.addEventListener", "  window.maishaFit=fit; fit(); window.addEventListener").replace(
         "secs.forEach(function(s){ro.observe(s.firstElementChild||s);});", "[].forEach.call(m.querySelectorAll('.view > section'),function(s){ro.observe(s.firstElementChild||s);});")
     extra = ''.join('<script>' + t + '</script>' for t in scripts)
