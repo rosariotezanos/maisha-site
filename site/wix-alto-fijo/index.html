@@ -13,7 +13,7 @@ button.ok{background:#2E9E5B;color:#fff}
 textarea{width:100%;height:70px;margin-top:12px;border:1px solid #E3E7EE;border-radius:10px;font:12px monospace;color:#5D6578;box-sizing:border-box}
 </style></head><body><main>
 <h1>Código para Wix · misma altura. con menú. pie de página y botones</h1><p class="lead">Con menú. pie de página y botones que llevan a tus páginas de Wix. Altura del elemento y de la sección en <b>todas</b> las páginas: <b>4.450 px</b> en computador. <b>6.350 px</b> en tablet y <b>7.300 px</b> en celular.</p><section class="it">
-  <div class="top"><div><h2>Inicio</h2><p>URL de la página en Wix: <code>(página de inicio)</code> · 72 KB</p></div>
+  <div class="top"><div><h2>Inicio</h2><p>URL de la página en Wix: <code>(página de inicio)</code> · 75 KB</p></div>
   <button type="button" data-i="index">Copiar código</button></div>
   <textarea id="c-index" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -359,6 +359,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -440,7 +473,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -450,7 +483,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -462,9 +495,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -593,8 +628,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -638,7 +679,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -660,8 +701,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -681,7 +720,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -940,7 +979,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Nosotros</h2><p>URL de la página en Wix: <code>nosotros</code> · 73 KB</p></div>
+  <div class="top"><div><h2>Nosotros</h2><p>URL de la página en Wix: <code>nosotros</code> · 76 KB</p></div>
   <button type="button" data-i="nosotros">Copiar código</button></div>
   <textarea id="c-nosotros" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -1286,6 +1325,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -1367,7 +1439,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -1377,7 +1449,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -1389,9 +1461,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -1520,8 +1594,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -1565,7 +1645,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -1587,8 +1667,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -1608,7 +1686,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -1864,7 +1942,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Historia</h2><p>URL de la página en Wix: <code>historia</code> · 66 KB</p></div>
+  <div class="top"><div><h2>Historia</h2><p>URL de la página en Wix: <code>historia</code> · 69 KB</p></div>
   <button type="button" data-i="historia">Copiar código</button></div>
   <textarea id="c-historia" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -2210,6 +2288,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -2291,7 +2402,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -2301,7 +2412,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -2313,9 +2424,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -2444,8 +2557,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -2489,7 +2608,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -2511,8 +2630,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -2532,7 +2649,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -2540,7 +2657,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-wide&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;&lt;p class=&quot;eyebrow&quot; style=&quot;margin-bottom:14px&quot;&gt;Nuestra historia&lt;/p&gt;&lt;h1 class=&quot;h1&quot;&gt;Maisha nació en el corazón de &lt;em&gt;Kibera&lt;/em&gt;&lt;/h1&gt;&lt;p class=&quot;lead&quot;&gt;Desde 2009, cuando Mama Domitila empezó a acompañar a mujeres embarazadas en su población, hasta hoy.&lt;/p&gt;&lt;/div&gt;
 &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://maisha-site.vercel.app/img/historia-2009.jpg&quot;/&gt;&lt;span class=&quot;hand&quot;&gt;Desde 2009&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
@@ -2722,7 +2839,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Equipo</h2><p>URL de la página en Wix: <code>equipo</code> · 72 KB</p></div>
+  <div class="top"><div><h2>Equipo</h2><p>URL de la página en Wix: <code>equipo</code> · 75 KB</p></div>
   <button type="button" data-i="equipo">Copiar código</button></div>
   <textarea id="c-equipo" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -3068,6 +3185,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -3149,7 +3299,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -3159,7 +3309,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -3171,9 +3321,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -3302,8 +3454,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -3347,7 +3505,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -3369,8 +3527,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -3390,7 +3546,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -3398,7 +3554,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-rev&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;&lt;p class=&quot;eyebrow&quot; style=&quot;margin-bottom:14px&quot;&gt;Equipo&lt;/p&gt;&lt;h1 class=&quot;h1&quot;&gt;Las personas detrás de &lt;em&gt;Maisha&lt;/em&gt;&lt;/h1&gt;&lt;p class=&quot;lead&quot;&gt;Un equipo entre Chile y Kenia: directorio, coordinación en terreno y asesores de cada programa.&lt;/p&gt;&lt;/div&gt;
 &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://maisha-site.vercel.app/img/historia-equipo.jpg&quot;/&gt;&lt;span class=&quot;hand&quot;&gt;Chile ♥ Kenia&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
@@ -3580,7 +3736,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 66 KB</p></div>
+  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 69 KB</p></div>
   <button type="button" data-i="voluntariado">Copiar código</button></div>
   <textarea id="c-voluntariado" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -3926,6 +4082,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -4007,7 +4196,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -4017,7 +4206,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -4029,9 +4218,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -4160,8 +4351,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -4205,7 +4402,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -4227,8 +4424,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -4248,7 +4443,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -4256,7 +4451,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-compact&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;
 &lt;h1 class=&quot;h1&quot;&gt;Involúcrate y sé &lt;em&gt;voluntario&lt;/em&gt;&lt;/h1&gt;
 &lt;p class=&quot;lead&quot;&gt;En Maisha trabajamos por el bienestar de mujeres embarazadas en contextos vulnerables en Kenia. Junto a voluntarios y socios entregamos herramientas, cuidado y espacios seguros para proteger la dignidad de cada mujer.&lt;/p&gt;
@@ -4285,7 +4480,10 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;img alt=&quot;Dominga Acosta&quot; height=&quot;569&quot; loading=&quot;lazy&quot; src=&quot;https://maisha-site.vercel.app/img/testimonios/dominga-acosta.jpg&quot; width=&quot;487&quot;/&gt;
 &lt;blockquote&gt;&lt;p&gt;Maisha no solo acompaña embarazos; acompaña vidas. Ser parte de este proceso, aunque sea por unos meses, es algo que llevaré siempre conmigo. Asante sana, Maisha, por enseñarme tanto durante este tiempo.&lt;/p&gt;&lt;cite&gt;&lt;strong&gt;Dominga Acosta&lt;/strong&gt;Voluntaria de Sustentabilidad · Memoria 2025&lt;/cite&gt;&lt;/blockquote&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap qsolo&quot;&gt;&lt;blockquote&gt;&lt;p&gt;Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.&lt;/p&gt;&lt;cite&gt;&lt;strong&gt;Antonia Robert&lt;/strong&gt;Voluntaria Maisha · Memoria 2025&lt;/cite&gt;&lt;/blockquote&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap quote&quot;&gt;
+&lt;img alt=&quot;Antonia Robert&quot; loading=&quot;lazy&quot; src=&quot;https://maisha-site.vercel.app/img/testimonios/antonia-robert.jpg&quot;/&gt;
+&lt;blockquote&gt;&lt;p&gt;Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.&lt;/p&gt;&lt;cite&gt;&lt;strong&gt;Antonia Robert&lt;/strong&gt;Voluntaria Maisha · Memoria 2025&lt;/cite&gt;&lt;/blockquote&gt;
+&lt;/div&gt;&lt;/section&gt;
 &lt;section class=&quot;sec&quot; id=&quot;postular&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
 &lt;div class=&quot;panel vform&quot;&gt;
 &lt;img alt=&quot;Grupo de voluntarios Maisha con la bandera de la fundación&quot; height=&quot;933&quot; src=&quot;https://maisha-site.vercel.app/img/voluntariado-3.jpg&quot; width=&quot;1400&quot;/&gt;
@@ -4471,7 +4669,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 69 KB</p></div>
+  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 72 KB</p></div>
   <button type="button" data-i="dona">Copiar código</button></div>
   <textarea id="c-dona" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -4817,6 +5015,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -4898,7 +5129,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -4908,7 +5139,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -4920,9 +5151,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -5051,8 +5284,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -5096,7 +5335,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -5118,8 +5357,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -5139,7 +5376,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -5401,7 +5638,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Acogida</h2><p>URL de la página en Wix: <code>programa-acogida</code> · 70 KB</p></div>
+  <div class="top"><div><h2>Acogida</h2><p>URL de la página en Wix: <code>programa-acogida</code> · 73 KB</p></div>
   <button type="button" data-i="programa-acogida">Copiar código</button></div>
   <textarea id="c-programa-acogida" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -5747,6 +5984,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -5828,7 +6098,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -5838,7 +6108,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -5850,9 +6120,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -5981,8 +6253,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -6026,7 +6304,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -6048,8 +6326,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -6069,7 +6345,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -6077,7 +6353,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-wide&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;
 &lt;p class=&quot;prog-tag&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Programa Acogida · Al llegar&lt;/span&gt;&lt;/p&gt;
 &lt;h1 class=&quot;h1&quot;&gt;Nadie debería vivir su embarazo sola&lt;/h1&gt;
@@ -6090,7 +6366,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
 &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Acompañamiento 24/7&lt;/h3&gt;&lt;p&gt;Apoyo telefónico permanente, visitas domiciliarias y un hogar temporal para madres que no cuentan con una red de apoyo.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Necesidades básicas&lt;/h3&gt;&lt;p&gt;Entregamos insumos, alimentación y cuidado a cada mujer y a su recién nacido.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Comunidad&lt;/h3&gt;&lt;p&gt;Organizamos encuentros de madres con la comunidad local y con la red de voluntarios Maisha en terreno.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;navy-panel pimpact&quot;&gt;
+&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Acogida en cifras&lt;/h2&gt;
 &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;22&quot; cy=&quot;7.5&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;435&lt;/b&gt;&lt;strong&gt;Mujeres&lt;/strong&gt;&lt;p&gt;han recibido acompañamiento durante su embarazo y postparto.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M15 7h-4a3 3 0 0 0-3 3.3C9.4 27 21 38.6 37.7 40a3 3 0 0 0 3.3-3v-4l-8-3.2-3.6 3.6A24 24 0 0 1 18.6 22.6l3.6-3.6L19 11z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M29 6.5A12.5 12.5 0 0 1 41.5 19M29 13a6 6 0 0 1 6 6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;232&lt;/b&gt;&lt;strong&gt;Con apoyo telefónico&lt;/strong&gt;&lt;p&gt;han recibido asistencia de nuestro equipo local en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;133&lt;/b&gt;&lt;strong&gt;Madres indoor&lt;/strong&gt;&lt;p&gt;han vivido temporalmente en el centro de acogida Maisha.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M5 26 18 15l13 11v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M18 37c-3.6-2.4-5.6-4.3-5.6-6.5a2.8 2.8 0 0 1 5.6-.9 2.8 2.8 0 0 1 5.6.9c0 2.2-2 4.1-5.6 6.5z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M37 5a6.5 6.5 0 0 0-6.5 6.5c0 5 6.5 11.5 6.5 11.5s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 37 5z&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;37&quot; cy=&quot;11.5&quot; fill=&quot;#fff&quot; r=&quot;2.4&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;48&lt;/b&gt;&lt;strong&gt;Madres outdoor&lt;/strong&gt;&lt;p&gt;acompañadas y visitadas regularmente en su casa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M7 19h34v7H7zM10 26h28v16H10zM24 19v23&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M24 19c-2.7-6.3-11.5-8-11-2.3.3 3 6 2.3 11 2.3zM24 19c2.7-6.3 11.5-8 11-2.3-.3 3-6 2.3-11 2.3z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;136&lt;/b&gt;&lt;strong&gt;Toto Care Box&lt;/strong&gt;&lt;p&gt;donadas, con un ajuar completo para los primeros meses.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M12 25h6.5l3-5 4 9 3-4H36&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;100%&lt;/b&gt;&lt;strong&gt;Continuó su embarazo&lt;/strong&gt;&lt;p&gt;de las madres acompañadas por el programa.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
@@ -6277,7 +6553,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Salud</h2><p>URL de la página en Wix: <code>programa-salud</code> · 70 KB</p></div>
+  <div class="top"><div><h2>Salud</h2><p>URL de la página en Wix: <code>programa-salud</code> · 73 KB</p></div>
   <button type="button" data-i="programa-salud">Copiar código</button></div>
   <textarea id="c-programa-salud" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -6623,6 +6899,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -6704,7 +7013,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -6714,7 +7023,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -6726,9 +7035,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -6857,8 +7168,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -6902,7 +7219,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -6924,8 +7241,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -6945,7 +7260,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -6966,7 +7281,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
 &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Control y parto&lt;/h3&gt;&lt;p&gt;Ofrecemos controles prenatales, atención del parto y consejería en lactancia materna.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Seguimiento en casa&lt;/h3&gt;&lt;p&gt;Acompañamos a madres y recién nacidos con visitas domiciliarias continuas.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Capacidades locales&lt;/h3&gt;&lt;p&gt;Educamos y capacitamos al personal de salud local para potenciar habilidades en la propia comunidad.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;navy-panel pimpact&quot;&gt;
+&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Salud en cifras&lt;/h2&gt;
 &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;f&quot; d=&quot;M24 5s-12 13.5-12 22a12 12 0 0 0 24 0C36 18.5 24 5 24 5z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M18.5 28a5.5 5.5 0 0 0 5.5 5.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;100%&lt;/b&gt;&lt;strong&gt;Lactancia materna&lt;/strong&gt;&lt;p&gt;exclusiva durante los primeros meses.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;39&quot; cy=&quot;21&quot; r=&quot;5&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;895&lt;/b&gt;&lt;strong&gt;Controles prenatales&lt;/strong&gt;&lt;p&gt;a Madres Maisha, y 5.244 a madres de otras comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;24&quot; cy=&quot;14&quot; r=&quot;7&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;f&quot; d=&quot;M14 30a10 10 0 0 1 20 0v6a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M21 13.5h.01M27 13.5h.01M22 17.5c1.2.8 2.8.8 4 0&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;463&lt;/b&gt;&lt;strong&gt;Partos atendidos&lt;/strong&gt;&lt;p&gt;120 de Madres Maisha y 343 de madres de otras comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;rect class=&quot;l&quot; height=&quot;27&quot; rx=&quot;3&quot; width=&quot;38&quot; x=&quot;5&quot; y=&quot;6&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;l&quot; d=&quot;M18 42h12M24 33v9&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M20 14a6 6 0 1 1 1.5 11.8c-2.8.6-5-1.4-5-4 0-1.7 1-2.6 1-4.3 0-1.6.9-3 2.5-3.5z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;276&lt;/b&gt;&lt;strong&gt;Ecografías&lt;/strong&gt;&lt;p&gt;obstétricas realizadas a Madres Maisha.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;123&lt;/b&gt;&lt;strong&gt;Madres capacitadas&lt;/strong&gt;&lt;p&gt;en prevención y cuidado de ellas y sus recién nacidos.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;327&lt;/b&gt;&lt;strong&gt;Personal de salud&lt;/strong&gt;&lt;p&gt;local capacitado.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
@@ -7153,7 +7468,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Educación Sexual</h2><p>URL de la página en Wix: <code>programa-educacion</code> · 70 KB</p></div>
+  <div class="top"><div><h2>Educación Sexual</h2><p>URL de la página en Wix: <code>programa-educacion</code> · 73 KB</p></div>
   <button type="button" data-i="programa-educacion">Copiar código</button></div>
   <textarea id="c-programa-educacion" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -7499,6 +7814,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -7580,7 +7928,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -7590,7 +7938,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -7602,9 +7950,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -7733,8 +8083,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -7778,7 +8134,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -7800,8 +8156,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -7821,7 +8175,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -7829,7 +8183,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-rev&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;
 &lt;p class=&quot;prog-tag&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;f&quot; d=&quot;M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Programa Educación Sexual · Crianza&lt;/span&gt;&lt;/p&gt;
 &lt;h1 class=&quot;h1&quot;&gt;Decidir con libertad y responsabilidad&lt;/h1&gt;
@@ -7838,11 +8192,11 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img alt=&quot;Programa Educación Sexual de Fundación Maisha&quot; height=&quot;1050&quot; src=&quot;https://maisha-site.vercel.app/img/educacion-hero.jpg&quot; width=&quot;1400&quot;/&gt;&lt;span class=&quot;hand&quot;&gt;Menstruación sin reglas&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;section class=&quot;sec tinted&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
 &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
 &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Junto a Teen STAR&lt;/h3&gt;&lt;p&gt;El programa internacional capacita a nuestros voluntarios en cambios corporales, ciclo menstrual, cerebro adolescente, planificación familiar, autoestima, emociones y relaciones.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Toma de decisiones&lt;/h3&gt;&lt;p&gt;Desarrollamos habilidades para decidir desde la libertad y la responsabilidad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Monitores locales&lt;/h3&gt;&lt;p&gt;Capacitamos a monitores de la comunidad de Kibera para que el programa se replique de forma continua en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;navy-panel pimpact&quot;&gt;
+&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Educación Sexual en cifras&lt;/h2&gt;
 &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;3.640&lt;/b&gt;&lt;strong&gt;Beneficiarios&lt;/strong&gt;&lt;p&gt;directos del programa educativo en colegios y comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;22&quot; cy=&quot;7.5&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;108&lt;/b&gt;&lt;strong&gt;Madres Maisha&lt;/strong&gt;&lt;p&gt;se han beneficiado del programa en sexualidad y afectividad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M6 42V22l18-10 18 10v20M6 42h36M20 42v-9h8v9&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M24 12V4&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M24 4h9l-2.5 3 2.5 3h-9z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;74&lt;/b&gt;&lt;strong&gt;Comunidades y escuelas&lt;/strong&gt;&lt;p&gt;donde se ha implementado el programa en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;63&lt;/b&gt;&lt;strong&gt;Voluntarios y monitores&lt;/strong&gt;&lt;p&gt;capacitados para aplicar el programa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;f&quot; d=&quot;M18 6h12a6 6 0 0 1 6 6v3.5l5 2.5v12l-5 2.5V36a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6v-3.5L7 30V18l5-2.5V12a6 6 0 0 1 6-6z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M20 16h.01M28 16h.01M24 22h.01M20 28h.01M28 28h.01M24 34h.01&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;14.899&lt;/b&gt;&lt;strong&gt;Toallas reutilizables&lt;/strong&gt;&lt;p&gt;entregadas a niñas y adolescentes por Menstruación Sin Reglas.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;3.916&lt;/b&gt;&lt;strong&gt;Beneficiarias&lt;/strong&gt;&lt;p&gt;de la campaña educativa: 3.841 en Kenia y 75 en Chile.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
@@ -8029,7 +8383,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 69 KB</p></div>
+  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 72 KB</p></div>
   <button type="button" data-i="programa-sustentabilidad">Copiar código</button></div>
   <textarea id="c-programa-sustentabilidad" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -8375,6 +8729,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -8456,7 +8843,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -8466,7 +8853,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -8478,9 +8865,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -8609,8 +8998,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -8654,7 +9049,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -8676,8 +9071,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -8697,7 +9090,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -8705,7 +9098,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-wide&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;
 &lt;p class=&quot;prog-tag&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;rect class=&quot;f&quot; height=&quot;11&quot; rx=&quot;1.5&quot; width=&quot;8&quot; x=&quot;7&quot; y=&quot;31&quot;&gt;&lt;/rect&gt;&lt;rect class=&quot;f&quot; height=&quot;18&quot; rx=&quot;1.5&quot; width=&quot;8&quot; x=&quot;20&quot; y=&quot;24&quot;&gt;&lt;/rect&gt;&lt;rect class=&quot;f&quot; height=&quot;26&quot; rx=&quot;1.5&quot; width=&quot;8&quot; x=&quot;33&quot; y=&quot;16&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;l&quot; d=&quot;M6 22 31 7M23.5 6.5H31V14&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span&gt;Programa Sustentabilidad · Autonomía&lt;/span&gt;&lt;/p&gt;
 &lt;h1 class=&quot;h1&quot;&gt;Herramientas para salir adelante&lt;/h1&gt;
@@ -8718,7 +9111,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
 &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Oficios&lt;/h3&gt;&lt;p&gt;Capacitaciones en costura, computación, y finanzas y emprendimiento.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Ingresos propios&lt;/h3&gt;&lt;p&gt;Estrategias de ahorro y actividades generadoras de ingresos, como la confección para The Maisha Market.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Desarrollo personal&lt;/h3&gt;&lt;p&gt;Instancias recreativas y de aprendizaje que amplían horizontes y fortalecen la confianza.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;navy-panel pimpact&quot;&gt;
+&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Sustentabilidad en cifras&lt;/h2&gt;
 &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;&gt;&lt;/circle&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;144&lt;/b&gt;&lt;strong&gt;Beneficiarias directas&lt;/strong&gt;&lt;p&gt;han participado de nuestros programas de sustentabilidad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;rect class=&quot;l&quot; height=&quot;33&quot; rx=&quot;3&quot; width=&quot;36&quot; x=&quot;6&quot; y=&quot;9&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;l&quot; d=&quot;M6 18h36M15 5v8M33 5v8&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M14 29l3 3 5-6M27 29l3 3 5-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;803&lt;/b&gt;&lt;strong&gt;Sesiones&lt;/strong&gt;&lt;p&gt;impartidas para fortalecer el aprendizaje.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M14 6h20M14 42h20&quot;&gt;&lt;/path&gt;&lt;rect class=&quot;f&quot; height=&quot;30&quot; rx=&quot;3&quot; width=&quot;14&quot; x=&quot;17&quot; y=&quot;9&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M17 15l14 5M17 22l14 5M17 29l14 5&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M31 13c6 0 10 3 10 8s-5 7-5 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;50&lt;/b&gt;&lt;strong&gt;Mujeres&lt;/strong&gt;&lt;p&gt;capacitadas en costura y finanzas con el Fondo Chile en 2025.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
@@ -8905,7 +9298,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 68 KB</p></div>
+  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 71 KB</p></div>
   <button type="button" data-i="programa-derechos">Copiar código</button></div>
   <textarea id="c-programa-derechos" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -9251,6 +9644,39 @@ footer.site{margin-top:40px}
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
 
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid &gt; :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid &gt; :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid &gt; :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid &gt; :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}
+
 
 .hero{padding-top:0;position:relative}
 .hero &gt; .wrap{max-width:none;padding-left:0;padding-right:0}
@@ -9332,7 +9758,7 @@ html{background:var(--navy)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -9342,7 +9768,7 @@ html{background:var(--navy)}
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -9354,9 +9780,11 @@ html{background:var(--navy)}
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:&quot;&quot;;position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap &gt; .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap &gt; .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -9485,8 +9913,14 @@ html{background:var(--navy)}
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -9530,7 +9964,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:&quot;C&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:&quot;“&quot;;display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -9552,8 +9986,6 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;li&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li class=&quot;has-drop&quot;&gt;&lt;a data-anchor=&quot;programas&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9&quot;&gt;Programas&lt;/a&gt;
@@ -9573,7 +10005,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;mobile&quot; hidden=&quot;&quot; id=&quot;mobile-menu&quot;&gt;
-&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;a data-anchor=&quot;medios&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;En los medios&lt;/a&gt;&lt;a data-anchor=&quot;memorias&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Memorias&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Nosotros&lt;/summary&gt;&lt;div&gt;&lt;a data-anchor=&quot;somos&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Quiénes somos&lt;/a&gt;&lt;a data-anchor=&quot;historia&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/historia&quot;&gt;Nuestra historia&lt;/a&gt;&lt;a data-anchor=&quot;kibera&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/nosotros&quot;&gt;Kenia y Kibera&lt;/a&gt;&lt;a data-anchor=&quot;equipo&quot; data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/equipo&quot;&gt;Equipo&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;details&gt;&lt;summary&gt;Programas&lt;/summary&gt;&lt;div&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-acogida&quot;&gt;Acogida&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-salud&quot;&gt;Salud&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-educacion&quot;&gt;Educación Sexual&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-sustentabilidad&quot;&gt;Sustentabilidad&lt;/a&gt;&lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/programa-derechos&quot;&gt;Derechos Humanos&lt;/a&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/voluntariado&quot;&gt;Voluntariado&lt;/a&gt;
 &lt;a data-wix=&quot;1&quot; href=&quot;https://rosariotezanos.wixsite.com/my-site-9/market&quot;&gt;Maisha Market&lt;/a&gt;
@@ -9581,7 +10013,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
+&lt;main class=&quot;fijo&quot;&gt;&lt;section class=&quot;phero ph-rev&quot;&gt;&lt;div class=&quot;wrap phero-grid&quot;&gt;
 &lt;div&gt;
 &lt;p class=&quot;prog-tag&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;g transform=&quot;translate(12 22) scale(0.9)&quot;&gt;&lt;rect class=&quot;l&quot; height=&quot;13&quot; rx=&quot;5&quot; width=&quot;14&quot; x=&quot;-7&quot; y=&quot;0&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;l&quot; d=&quot;M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;g transform=&quot;translate(36 22) scale(0.9)&quot;&gt;&lt;rect class=&quot;l&quot; height=&quot;13&quot; rx=&quot;5&quot; width=&quot;14&quot; x=&quot;-7&quot; y=&quot;0&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;l&quot; d=&quot;M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;g transform=&quot;translate(24 20) scale(1.15)&quot;&gt;&lt;rect class=&quot;f&quot; height=&quot;13&quot; rx=&quot;5&quot; width=&quot;14&quot; x=&quot;-7&quot; y=&quot;0&quot;&gt;&lt;/rect&gt;&lt;path class=&quot;fs&quot; d=&quot;M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;&lt;span&gt;Programa Derechos Humanos · En todo el camino&lt;/span&gt;&lt;/p&gt;
 &lt;h1 class=&quot;h1&quot;&gt;Conocer y defender los propios derechos&lt;/h1&gt;
@@ -9590,11 +10022,11 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
 &lt;/div&gt;
 &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img alt=&quot;Programa Derechos Humanos de Fundación Maisha&quot; height=&quot;1050&quot; src=&quot;https://maisha-site.vercel.app/img/derechos-hero.jpg&quot; width=&quot;1400&quot;/&gt;&lt;span class=&quot;hand&quot;&gt;Dignidad&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;section class=&quot;sec tinted&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
 &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
 &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Derechos Humanos y Ciudadanía&lt;/h3&gt;&lt;p&gt;En 2025, con el fondo PAEE de la Cancillería de Chile, ejecutamos el primer proyecto del programa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Junto a Strathmore&lt;/h3&gt;&lt;p&gt;Formamos a jóvenes en Derechos Humanos y Educación Cívica con la Escuela de Derecho de la Universidad de Strathmore.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Graduación&lt;/h3&gt;&lt;p&gt;El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;navy-panel pimpact&quot;&gt;
+&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Derechos Humanos en cifras&lt;/h2&gt;
 &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;&gt;&lt;/path&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;&gt;&lt;/path&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;&gt;&lt;/path&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;b&gt;278&lt;/b&gt;&lt;strong&gt;Jóvenes&lt;/strong&gt;&lt;p&gt;de slums de Nairobi capacitados en Derechos Humanos y Educación Cívica.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;ico stat-ico&quot; viewbox=&quot;-4 -4 56 56&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M10 44V5&quot;&gt;&lt;/path&gt;&lt;path class=&quot;f&quot; d=&quot;M10 6h26l-5 7 5 7H10z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;b&gt;2025&lt;/b&gt;&lt;strong&gt;Primer proyecto&lt;/strong&gt;&lt;p&gt;del nuevo y quinto programa Maisha.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;

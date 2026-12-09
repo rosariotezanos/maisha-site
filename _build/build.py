@@ -135,8 +135,6 @@ def header(active):
               <li><a href="nosotros.html#historia">Nuestra historia</a></li>
               <li><a href="nosotros.html#kibera">Kenia y Kibera</a></li>
               <li><a href="nosotros.html#equipo">Equipo</a></li>
-              <li><a href="nosotros.html#medios">En los medios</a></li>
-              <li><a href="nosotros.html#memorias">Memorias</a></li>
             </ul>
           </li>
           <li class="has-drop"><a href="index.html#programas"{cur("programas")}>Programas</a>
@@ -156,7 +154,7 @@ def header(active):
       </div>
     </div>
     <div class="mobile" id="mobile-menu" hidden>
-      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a><a href="nosotros.html#medios">En los medios</a><a href="nosotros.html#memorias">Memorias</a></div></details>
+      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a></div></details>
       <details><summary>Programas</summary><div>{prog_mobile}</div></details>
       <a href="voluntariado.html">Voluntariado</a>
       <a href="market.html">Maisha Market</a>
@@ -451,7 +449,7 @@ def build_nosotros():
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -461,7 +459,7 @@ def build_nosotros():
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -473,9 +471,11 @@ def build_nosotros():
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap > .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap > .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -698,8 +698,14 @@ PROG_CSS = '''
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -720,7 +726,7 @@ def build_program(p):
     st, note = stats_html(p.get("stats", []), p.get("stats_note"))
     impact = ''
     if p.get("stats"):
-        impact = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+        impact = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="pimpact">
   <p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">{e(p["name"])} en cifras</h2>
   <div class="stats">{st}</div>{note}
 </div></div></section>'''
@@ -736,8 +742,10 @@ def build_program(p):
     gallery = ''.join(f'<img src="img/{g}.jpg" alt="" loading="lazy">' for g in p["gallery"])
     others = ''.join(f'<a class="other" href="programa-{o["slug"]}.html"><span class="oico">{icon(o["slug"])}</span><div><b>{e(o["name"])}</b><span>{e(o["stage"])}</span></div></a>'
                      for o in PROGRAMS if o["slug"] != p["slug"])
+    variant = {'acogida': 'ph-wide', 'educacion': 'ph-rev', 'sustentabilidad': 'ph-wide', 'derechos': 'ph-rev'}.get(p["slug"], '')
+    tint = ' tinted' if variant == 'ph-rev' else ''
     body = f'''
-<section class="phero"><div class="wrap phero-grid">
+<section class="phero {variant}"><div class="wrap phero-grid">
   <div>
     <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="index.html#programas">Programas</a><span aria-hidden="true">/</span><span>{e(p["name"])}</span></nav>
     <p class="prog-tag">{icon(p["slug"])}<span>Programa {e(p["name"])} · {e(p["stage"])}</span></p>
@@ -748,7 +756,7 @@ def build_program(p):
   <figure class="phero-photo"><img src="img/{p["img"]}.jpg" alt="Programa {e(p["name"])} de Fundación Maisha"><span class="hand">{e(p["hand"])}</span></figure>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec{tint}"><div class="wrap">
   <div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
   <div class="does">{does}</div>
 </div></section>
@@ -788,7 +796,7 @@ def build_voluntariado():
 '''
     areas = ''.join(f'<option>{e(p["name"])}</option>' for p in PROGRAMS)
     body = f'''
-<section class="phero"><div class="wrap phero-grid">
+<section class="phero ph-compact"><div class="wrap phero-grid">
   <div>
     <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Voluntariado</span></nav>
     <h1 class="h1">Involúcrate y sé <em>voluntario</em></h1>

@@ -338,3 +338,36 @@ footer.site{margin-top:40px}
 
 /* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
 html{background:var(--navy)}
+
+/* Variantes de cabecera para dar dinamismo entre páginas */
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.sec.tinted{background:var(--sand)}
+.phero.ph-rev .phero-grid > :first-child{order:2}
+.phero.ph-rev .phero-photo .hand{left:auto;right:-18px;transform:rotate(4deg)}
+.phero.ph-compact .phero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.phero.ph-compact .phero-photo img{max-height:460px;width:auto;max-width:100%;margin-left:auto}
+.phero.ph-wide{padding-top:0}
+.phero.ph-wide > .wrap{max-width:none;padding-left:0;padding-right:0}
+.phero.ph-wide .phero-grid{display:block;position:relative}
+.phero.ph-wide .phero-photo{position:relative}
+.phero.ph-wide .phero-photo img{display:block;width:100%;height:clamp(560px,48vw,700px);object-fit:cover;object-position:50% 30%;border-radius:0}
+.phero.ph-wide .phero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.84),rgba(6,16,34,.5) 45%,rgba(6,16,34,.05) 75%)}
+.phero.ph-wide .phero-photo .hand{display:none}
+.phero.ph-wide .phero-grid > :first-child{position:absolute;z-index:2;left:var(--edge);bottom:64px;max-width:620px;color:#fff}
+.phero.ph-wide .h1{color:#fff}
+.phero.ph-wide .lead{color:rgba(255,255,255,.88)}
+.phero.ph-wide .prog-tag{color:var(--orange)}
+.phero.ph-wide .btn-line{color:#fff}
+.phero.ph-wide .crumbs{display:none}
+@media (max-width:860px){
+ .phero.ph-rev .phero-grid > :first-child{order:0}
+ .phero.ph-compact .phero-grid{grid-template-columns:1fr}
+ .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-wide{padding-top:76px}
+ .phero.ph-wide .phero-grid > :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
+ .phero.ph-wide .phero-photo img{height:auto}
+ .phero.ph-wide .phero-photo::after{display:none}
+ .phero.ph-wide .h1{color:var(--ink)} .phero.ph-wide .lead{color:var(--muted)} .phero.ph-wide .prog-tag{color:var(--orange-ink)} .phero.ph-wide .btn-line{color:var(--ink)}
+ .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
+ .value{border-right:0;padding:0}
+}

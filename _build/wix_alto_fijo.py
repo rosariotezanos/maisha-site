@@ -67,8 +67,8 @@ def sec(name, i):
     return str([c for c in main.children if getattr(c, 'name', None)][i])
 
 
-def hero(eyebrow, title, lead, img, hand):
-    return f'''<section class="phero"><div class="wrap phero-grid">
+def hero(eyebrow, title, lead, img, hand, variant=''):
+    return f'''<section class="phero {variant}"><div class="wrap phero-grid">
   <div><p class="eyebrow" style="margin-bottom:14px">{eyebrow}</p><h1 class="h1">{title}</h1><p class="lead">{lead}</p></div>
   <figure class="phero-photo"><img src="{W.BASE}img/{img}.jpg" alt=""><span class="hand">{hand}</span></figure>
 </div></section>'''
@@ -120,16 +120,16 @@ PAGES = {
     'historia': ('Historia', 'historia', lambda: [
         hero('Nuestra historia', 'Maisha nació en el corazón de <em>Kibera</em>',
              'Desde 2009, cuando Mama Domitila empezó a acompañar a mujeres embarazadas en su población, hasta hoy.',
-             'historia-2009', 'Desde 2009'),
+             'historia-2009', 'Desde 2009', 'ph-wide'),
         sec('nosotros', 2), sec('index', 4)]),
     'equipo': ('Equipo', 'equipo', lambda: [
         hero('Equipo', 'Las personas detrás de <em>Maisha</em>',
              'Un equipo entre Chile y Kenia: directorio, coordinación en terreno y asesores de cada programa.',
-             'historia-equipo', 'Chile ♥ Kenia'),
+             'historia-equipo', 'Chile ♥ Kenia', 'ph-rev'),
         sec('nosotros', 5), sec('nosotros', 3)]),
     'voluntariado': ('Voluntariado', 'voluntariado', lambda: [sec('voluntariado', i) for i in range(3)] + [gallery_first('voluntariado', 3, 3), sec('voluntariado', 4)] + [
         quote('Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.',
-              'Antonia Robert', 'Voluntaria Maisha · Memoria 2025'), sec('voluntariado', 5)]),
+              'Antonia Robert', 'Voluntaria Maisha · Memoria 2025', 'testimonios/antonia-robert'), sec('voluntariado', 5)]),
     'dona': ('Dona', 'dona', lambda: [sec('dona', 0), SOCIO, sec('dona', 1), sec('index', 3),
                                       quote('Gracias por encargarse de mis gastos del hospital. Tuve una cesárea y agradecí mucho que me ayudaran con todos los gastos. ¡Gracias a Dios estoy viva!',
                                             'Mitchel Auma', 'Madre Maisha, mamá de Velt · Memoria 2025', 'testimonios/mitchel-auma')]),
@@ -201,7 +201,7 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo{max-width:900px}
 .qsolo blockquote{margin:0;text-align:center}
 .qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
-.qsolo blockquote p::before{content:"\201C";display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo blockquote p::before{content:"“";display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
@@ -337,7 +337,7 @@ FILL_CSS = """
 .rq{max-width:860px}
 .rq blockquote{margin:0;text-align:center}
 .rq p{font:500 clamp(1.15rem,1.9vw,1.45rem)/1.45 var(--display);color:var(--ink);text-wrap:pretty}
-.rq p::before{content:"\\201C";display:block;font:700 3.4rem/.7 var(--display);color:var(--orange);margin-bottom:10px}
+.rq p::before{content:"“";display:block;font:700 3.4rem/.7 var(--display);color:var(--orange);margin-bottom:10px}
 .rq cite{display:block;margin-top:14px;font-style:normal;font-size:.92rem;color:var(--muted)}
 .rq cite strong{display:block;color:var(--ink)}
 .rs{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(135deg,var(--orange-soft),var(--sand) 60%);border-radius:var(--r);padding:26px 30px}

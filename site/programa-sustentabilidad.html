@@ -10,8 +10,14 @@
 .does h3{font-size:1.15rem}
 .does p{color:var(--muted);font-size:.97rem}
 @media (max-width:900px){.does{grid-template-columns:1fr}}
-.pimpact{padding:52px}
-.pimpact .stats{margin-top:34px}
+.pimpact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 58%)}
+.pimpact::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.pimpact .eyebrow{color:var(--orange-ink)}
+.pimpact .stats{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 26px}
+.pimpact .stat b{color:var(--ink);font-size:clamp(2rem,3.4vw,2.8rem)}
+.pimpact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pimpact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pimpact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px}
 @media (max-width:760px){.pimpact{padding:32px 22px}}
 .extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
 .extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
@@ -37,8 +43,6 @@
               <li><a href="nosotros.html#historia">Nuestra historia</a></li>
               <li><a href="nosotros.html#kibera">Kenia y Kibera</a></li>
               <li><a href="nosotros.html#equipo">Equipo</a></li>
-              <li><a href="nosotros.html#medios">En los medios</a></li>
-              <li><a href="nosotros.html#memorias">Memorias</a></li>
             </ul>
           </li>
           <li class="has-drop"><a href="index.html#programas" aria-current="page">Programas</a>
@@ -58,7 +62,7 @@
       </div>
     </div>
     <div class="mobile" id="mobile-menu" hidden>
-      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a><a href="nosotros.html#medios">En los medios</a><a href="nosotros.html#memorias">Memorias</a></div></details>
+      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a></div></details>
       <details><summary>Programas</summary><div><a href="programa-acogida.html">Acogida</a><a href="programa-salud.html">Salud</a><a href="programa-educacion.html">Educación Sexual</a><a href="programa-sustentabilidad.html">Sustentabilidad</a><a href="programa-derechos.html">Derechos Humanos</a></div></details>
       <a href="voluntariado.html">Voluntariado</a>
       <a href="market.html">Maisha Market</a>
@@ -68,7 +72,7 @@
 </header>
 <main>
 
-<section class="phero"><div class="wrap phero-grid">
+<section class="phero ph-wide"><div class="wrap phero-grid">
   <div>
     <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="index.html#programas">Programas</a><span aria-hidden="true">/</span><span>Sustentabilidad</span></nav>
     <p class="prog-tag"><svg class="ico" viewBox="-4 -4 56 56" aria-hidden="true"><rect class="f" x="7" y="31" width="8" height="11" rx="1.5"/><rect class="f" x="20" y="24" width="8" height="18" rx="1.5"/><rect class="f" x="33" y="16" width="8" height="26" rx="1.5"/><path class="l" d="M6 22 31 7M23.5 6.5H31V14"/></svg><span>Programa Sustentabilidad · Autonomía</span></p>
@@ -83,7 +87,7 @@
   <div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
   <div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Oficios</h3><p>Capacitaciones en costura, computación, y finanzas y emprendimiento.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Ingresos propios</h3><p>Estrategias de ahorro y actividades generadoras de ingresos, como la confección para The Maisha Market.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Desarrollo personal</h3><p>Instancias recreativas y de aprendizaje que amplían horizontes y fortalecen la confianza.</p></div></div>
 </div></section>
-<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="pimpact">
   <p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Sustentabilidad en cifras</h2>
   <div class="stats"><div class="stat"><svg class="ico stat-ico" viewBox="-4 -4 56 56" aria-hidden="true"><circle class="l" cx="11" cy="18" r="4.3"/><circle class="l" cx="37" cy="18" r="4.3"/><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"/><circle class="f" cx="24" cy="16" r="5.6"/></svg><b>144</b><strong>Beneficiarias directas</strong><p>han participado de nuestros programas de sustentabilidad.</p></div><div class="stat"><svg class="ico stat-ico" viewBox="-4 -4 56 56" aria-hidden="true"><rect class="l" x="6" y="9" width="36" height="33" rx="3"/><path class="l" d="M6 18h36M15 5v8M33 5v8"/><path class="fs" d="M14 29l3 3 5-6M27 29l3 3 5-6"/></svg><b>803</b><strong>Sesiones</strong><p>impartidas para fortalecer el aprendizaje.</p></div><div class="stat"><svg class="ico stat-ico" viewBox="-4 -4 56 56" aria-hidden="true"><path class="l" d="M14 6h20M14 42h20"/><rect class="f" x="17" y="9" width="14" height="30" rx="3"/><path class="fs-w" d="M17 15l14 5M17 22l14 5M17 29l14 5"/><path class="l" d="M31 13c6 0 10 3 10 8s-5 7-5 12"/></svg><b>50</b><strong>Mujeres</strong><p>capacitadas en costura y finanzas con el Fondo Chile en 2025.</p></div></div>
 </div></div></section>

@@ -9,7 +9,7 @@
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .span2{grid-column:span 2}
 .about{align-items:stretch}
-.about .about-intro{grid-row:1 / span 2}
+.about .about-intro{grid-row:1 / span 2;align-content:start;align-self:start;padding-top:6px}
 .qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
 .qa-warm{background:var(--orange-soft)}
 .qa:hover{transform:translateY(-4px)}
@@ -19,7 +19,7 @@
 .qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
 .qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
 
-.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:start;padding-right:clamp(0px,4vw,56px)}
 .about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
 .mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
 .mv:hover{transform:translateY(-4px)}
@@ -31,9 +31,11 @@
 .mv-orange{background:var(--orange);color:#081326}
 .mv-orange .eyebrow{color:#081326;opacity:.7}
 .mv::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
-.values-wrap{margin-top:64px}
-.values-wrap > .eyebrow{margin-bottom:20px}
-.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.values-wrap{margin-top:56px;position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:40px 40px 48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.values-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.values-wrap > .eyebrow{margin-bottom:26px}
+.value{display:grid;gap:10px;align-content:start;background:transparent;padding:0 26px 0 0;border-right:1px solid rgba(8,19,38,.10);transition:transform .25s ease}
+.value:last-child{border-right:0}
 .value:hover{transform:translateY(-4px)}
 .val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
 .value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
@@ -124,8 +126,6 @@
               <li><a href="nosotros.html#historia">Nuestra historia</a></li>
               <li><a href="nosotros.html#kibera">Kenia y Kibera</a></li>
               <li><a href="nosotros.html#equipo">Equipo</a></li>
-              <li><a href="nosotros.html#medios">En los medios</a></li>
-              <li><a href="nosotros.html#memorias">Memorias</a></li>
             </ul>
           </li>
           <li class="has-drop"><a href="index.html#programas">Programas</a>
@@ -145,7 +145,7 @@
       </div>
     </div>
     <div class="mobile" id="mobile-menu" hidden>
-      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a><a href="nosotros.html#medios">En los medios</a><a href="nosotros.html#memorias">Memorias</a></div></details>
+      <details><summary>Nosotros</summary><div><a href="nosotros.html#somos">Quiénes somos</a><a href="nosotros.html#historia">Nuestra historia</a><a href="nosotros.html#kibera">Kenia y Kibera</a><a href="nosotros.html#equipo">Equipo</a></div></details>
       <details><summary>Programas</summary><div><a href="programa-acogida.html">Acogida</a><a href="programa-salud.html">Salud</a><a href="programa-educacion.html">Educación Sexual</a><a href="programa-sustentabilidad.html">Sustentabilidad</a><a href="programa-derechos.html">Derechos Humanos</a></div></details>
       <a href="voluntariado.html">Voluntariado</a>
       <a href="market.html">Maisha Market</a>
