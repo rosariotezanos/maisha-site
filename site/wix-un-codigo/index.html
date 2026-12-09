@@ -12,7 +12,7 @@ button{font:600 .95rem system-ui;border:0;border-radius:999px;padding:.75em 1.3e
 button.ok{background:#2E9E5B;color:#fff}
 textarea{width:100%;height:70px;margin-top:12px;border:1px solid #E3E7EE;border-radius:10px;font:12px monospace;color:#5D6578;box-sizing:border-box}
 </style></head><body><main>
-<h1>Maisha · un solo código para Wix</h1><p class="lead">Todo el sitio en un código. con menú. pie de página y botones. Cada botón muestra su página dentro del mismo código. Altura del elemento: <b>4.450 px</b> en computador. <b>6.350 px</b> en tablet y <b>7.300 px</b> en celular.</p><section class="it"><div class="top"><div><h2>Sitio completo</h2><p>Pégalo en la página de inicio de Wix · 204 KB</p></div>
+<h1>Maisha · un solo código para Wix</h1><p class="lead">Todo el sitio en un código. con menú. pie de página y botones. Cada botón muestra su página dentro del mismo código. Altura del elemento: <b>4.450 px</b> en computador. <b>6.350 px</b> en tablet y <b>7.300 px</b> en celular.</p><section class="it"><div class="top"><div><h2>Sitio completo</h2><p>Pégalo en la página de inicio de Wix · 205 KB</p></div>
   <button type="button" data-i="maisha">Copiar código</button></div>
   <textarea id="c-maisha" readonly spellcheck="false">&lt;!DOCTYPE html&gt;
 
@@ -1545,12 +1545,18 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
   [].forEach.call(m.querySelectorAll(&#x27;img&#x27;),function(i){if(!i.complete)i.addEventListener(&#x27;load&#x27;,function(){setTimeout(fit,30);});});
 })();&lt;/script&gt;&lt;script&gt;(function(){
   var views=[].slice.call(document.querySelectorAll(&#x27;main.fijo &gt; .view&#x27;));
-  function show(page, anchor){
+  var topA=document.getElementById(&#x27;maisha-top&#x27;);
+  if(!topA){topA=document.createElement(&#x27;div&#x27;);topA.id=&#x27;maisha-top&#x27;;topA.tabIndex=-1;topA.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);topA.style.cssText=&#x27;position:absolute;top:0;left:0;width:1px;height:1px;outline:none;&#x27;;document.body.insertBefore(topA,document.body.firstChild);}
+  function toTop(){
+    try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(err){}
+    try{topA.scrollIntoView({block:&#x27;start&#x27;,inline:&#x27;nearest&#x27;,behavior:&#x27;instant&#x27;});}catch(err){topA.scrollIntoView(true);}
+    try{topA.focus({preventScroll:false});}catch(err){}
+  }
+  function show(page, anchor, init){
     var v=document.querySelector(&#x27;main.fijo &gt; .view[data-page=&quot;&#x27;+page+&#x27;&quot;]&#x27;); if(!v) return;
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
-    try{window.scrollTo(0,0);}catch(err){}
-    document.body.scrollIntoView({block:&#x27;start&#x27;});
+    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350);}
     var mm=document.getElementById(&#x27;mobile-menu&#x27;); if(mm){mm.hidden=true;var b=document.getElementById(&#x27;burger&#x27;);if(b)b.setAttribute(&#x27;aria-expanded&#x27;,&#x27;false&#x27;);}
     if(document.activeElement&amp;&amp;document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector(&#x27;.menu&#x27;); if(menu){menu.classList.add(&#x27;nav-lock&#x27;);setTimeout(function(){menu.classList.remove(&#x27;nav-lock&#x27;);},700);}
@@ -1562,7 +1568,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
     var a=e.target.closest&amp;&amp;e.target.closest(&#x27;[data-go]&#x27;); if(!a) return;
     e.preventDefault(); e.stopPropagation(); show(a.getAttribute(&#x27;data-go&#x27;), a.getAttribute(&#x27;data-anchor&#x27;));
   },true);
-  show(&#x27;index&#x27;);
+  show(&#x27;index&#x27;, null, true);
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea></section></main><script>
 document.querySelectorAll('button[data-i]').forEach(function(b){
   b.onclick=function(){
