@@ -19,14 +19,45 @@ OUT = os.path.join(W.SITE, 'wix-alto-fijo')
 MEASURE = '--medir' in sys.argv
 
 # Altura única por tamaño de pantalla (px). Breakpoints de Wix: ≥1001 / 751–1000 / ≤750
-H = {'desktop': 4050, 'tablet': 5450, 'mobile': 6100}
+H = {'desktop': 4450, 'tablet': 6350, 'mobile': 7300}
 
 SRC = {}
 
 
+WIX = 'https://rosariotezanos.wixsite.com/my-site-9'
+ANCHOR_PAGE = {'historia': 'historia', 'equipo': 'equipo', 'medios': 'equipo'}
+
+
+def wix_url(page, anchor):
+    a = (anchor or '').lstrip('#')
+    if page == 'nosotros' and a in ANCHOR_PAGE:
+        page = ANCHOR_PAGE[a]
+    if page == 'index':
+        return WIX
+    return f'{WIX}/{page}'
+
+
+def with_buttons(doc):
+    soup = BeautifulSoup(doc, 'html.parser')
+    for a in soup.find_all('a', href=True):
+        h = a['href']
+        m = re.match(r'^([\w-]+)\.html(#[\w-]*)?$', h)
+        if m:
+            a['href'] = wix_url(m.group(1), m.group(2)); a['data-wix'] = '1'
+            a.attrs.pop('target', None)
+        elif h.startswith('#'):
+            # anclas dentro de la misma página: no hacen nada en un recuadro de altura completa
+            a.attrs.pop('href', None)
+    for el in soup.select('.help a'):   # "Call now" apuntaba al pie de página
+        el.decompose()
+    for el in soup.select('.crumbs, .subnav'):
+        el.decompose()
+    return str(soup)
+
+
 def src(name):
     if name not in SRC:
-        SRC[name] = BeautifulSoup(SB.strip(W.page_code(name), name), 'html.parser')
+        SRC[name] = BeautifulSoup(with_buttons(W.page_code(name, chrome=True)), 'html.parser')
     return SRC[name]
 
 
@@ -109,17 +140,18 @@ PAGES = {
 }
 
 # Reparte el espacio sobrante entre las secciones (en vez de dejarlo todo al final)
+NAV_JS = '''<script>window.MAISHA_INFRAME=true;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wix]');if(!a)return;e.preventDefault();e.stopPropagation();try{window.top.location.href=a.href;}catch(err){window.open(a.href,'_blank','noopener');}},true);</script>'''
+
 FIT_JS = '''<script>(function(){
   var m=document.querySelector('main.fijo'); if(!m) return;
-  var secs=[].slice.call(m.children).filter(function(e){return !e.classList.contains('cierre');});
+  var secs=[].slice.call(m.children);
   var base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});
   function fit(){
     secs.forEach(function(s,i){s.style.paddingBottom=base[i]+'px';});
-    var c=m.querySelector('.cierre'), natural=0;
+    var natural=0;
     secs.forEach(function(s){natural+=s.offsetHeight;});
-    natural+=parseFloat(getComputedStyle(c).minHeight)||0;
     var extra=m.clientHeight-natural;
-    if(extra>0){var per=Math.floor(extra*0.8/secs.length);secs.forEach(function(s,i){s.style.paddingBottom=(base[i]+per)+'px';});}
+    if(extra>0){var per=Math.floor(extra/secs.length);secs.forEach(function(s,i){s.style.paddingBottom=(base[i]+per)+'px';});}
   }
   fit(); window.addEventListener('load',fit); window.addEventListener('resize',fit);
   if(window.ResizeObserver){var t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(fit,60);});ro.observe(document.body);secs.forEach(function(s){ro.observe(s.firstElementChild||s);});}
@@ -141,9 +173,6 @@ main.fijo > .cierre{flex:1 1 auto;min-height:230px;display:flex;flex-direction:c
  main.fijo .values{grid-template-columns:1fr 1fr;gap:12px}
  main.fijo .value{padding:18px 16px 20px}
  main.fijo .value p{font-size:.88rem}
- main.fijo .vgrid{grid-template-columns:1fr 1fr;gap:14px}
- main.fijo .vbody > span:last-child{display:none}
- main.fijo .vbody b{font-size:.98rem}
  main.fijo .what{grid-template-columns:1fr 1fr;gap:12px}
  main.fijo .what div{padding:12px 14px 16px}
  main.fijo .what b{font-size:1.2rem}
@@ -164,22 +193,23 @@ main.fijo .tl img{max-width:440px;justify-self:center}
 .qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
 .qsolo cite strong{display:block;color:var(--ink)}
 /* Sección final antes del cierre: sin margen extra */
-main.fijo > section.sec:nth-last-child(2){padding-bottom:64px}
+
 '''
 
 
 def heights_css():
     if MEASURE:
         return ''
-    return (f'@media (min-width:1001px){{main.fijo{{height:{H["desktop"]}px}}}}'
-            f'@media (min-width:751px) and (max-width:1000px){{main.fijo{{height:{H["tablet"]}px}}}}'
-            f'@media (max-width:750px){{main.fijo{{height:{H["mobile"]}px}}}}')
+    return ('body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:0}body>footer.site{flex:0 0 auto}'
+            f'@media (min-width:1001px){{body{{height:{H["desktop"]}px}}}}'
+            f'@media (min-width:751px) and (max-width:1000px){{body{{height:{H["tablet"]}px}}}}'
+            f'@media (max-width:750px){{body{{height:{H["mobile"]}px}}}}')
 
 
 def build_page(name):
     label, url, parts = PAGES[name]
     # base: documento del Inicio (trae todo el CSS del sitio); se suman los <style> de todas las páginas
-    base = BeautifulSoup(SB.strip(W.page_code('index'), 'index'), 'html.parser')
+    base = BeautifulSoup(with_buttons(W.page_code('index', chrome=True)), 'html.parser')
     styles, seen = [], set()
     for n in ['index', 'nosotros', 'voluntariado', 'dona', 'programa-acogida', 'programa-educacion']:
         for st in src(n).find_all('style'):
@@ -191,11 +221,11 @@ def build_page(name):
     main = base.find('main')
     main.clear()
     main['class'] = 'fijo'
-    main.append(BeautifulSoup('\n'.join(parts()) + CIERRE, 'html.parser'))
+    main.append(BeautifulSoup('\n'.join(parts()), 'html.parser'))
     css = '\n'.join(styles) + FIX_CSS.replace('__BASE__', W.BASE) + heights_css()
     head_style = base.new_tag('style'); head_style.string = css
     (base.find('head') or base).append(head_style)
-    base.find('body').append(BeautifulSoup(FIT_JS if not MEASURE else '', 'html.parser'))
+    base.find('body').append(BeautifulSoup(NAV_JS + (FIT_JS if not MEASURE else ''), 'html.parser'))
     title = base.find('title')
     if title: title.string = f'{label} · Fundación Maisha'
     out = str(base)
@@ -224,8 +254,8 @@ def build():
   <textarea id="c-{name}" readonly spellcheck="false">{html.escape(code)}</textarea>
 </section>''')
     tpl = open(os.path.join(W.OUT, 'index.html'), encoding='utf-8').read()
-    page = (tpl[:tpl.index('<h1>')] + '<h1>Código para Wix · todas las páginas con la misma altura</h1>'
-            f'<p class="lead">Sin menú, sin pie de página y sin botones. Altura del elemento y de la sección en <b>todas</b> las páginas: '
+    page = (tpl[:tpl.index('<h1>')] + '<h1>Código para Wix · misma altura, con menú, pie de página y botones</h1>'
+            f'<p class="lead">Con menú, pie de página y botones que llevan a tus páginas de Wix. Altura del elemento y de la sección en <b>todas</b> las páginas: '
             f'<b>{H["desktop"]:,} px</b> en computador, <b>{H["tablet"]:,} px</b> en tablet y <b>{H["mobile"]:,} px</b> en celular.</p>'.replace(',', '.')
             + ''.join(items) + tpl[tpl.index('</main><script>'):])
     if not MEASURE:
