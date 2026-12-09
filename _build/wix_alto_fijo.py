@@ -325,25 +325,43 @@ def filler_block(kind, n):
     return f'<div class="rk"><div class="kanga" aria-hidden="true"></div><div class="wrap rk-in"><span class="hand">{k}</span><p>{html.escape(sub)}</p></div><div class="kanga" aria-hidden="true"></div></div>'
 
 
-def add_fillers(view_html, page_index):
+# los programas ya muestran sus propias cifras: no repetir cifras sueltas ahí
+STATS_FOR = {k: [] for k in ('programa-acogida', 'programa-salud', 'programa-educacion', 'programa-sustentabilidad', 'programa-derechos')}
+
+
+def add_fillers(view_html, page_index, name=''):
     soup = BeautifulSoup(view_html, 'html.parser')
-    for g in soup.select('.gallery'):              # filas completas de 3 fotos
+    for g in soup.select('.gallery'):              # sin una foto sola en la última fila
         imgs = g.find_all('img')
-        keep = max(3, len(imgs) // 3 * 3)
-        for im in imgs[keep:]: im.decompose()
+        if len(imgs) > 3 and len(imgs) % 3 == 1:
+            imgs[-1].decompose()
     secs = [c for c in soup.children if getattr(c, 'name', None) == 'section']
-    kinds = ['q', 's', 'p', 'k', 'q', 's', 'p', 'q']
-    if soup.select_one('.gallery') or soup.select_one('.rp-skip'):
-        kinds = ['q', 's', 'k', 'q', 's', 'q', 'k', 's']   # la página ya tiene galería: sin franjas de fotos sueltas
+    has_gallery = bool(soup.select_one('.gallery'))
+    stats_pool = STATS_FOR.get(name, list(range(len(FR_STATS))))
+    used = {'q': set(), 's': set(), 'p': set(), 'k': set()}
+    def pick(kind, start):
+        pool = stats_pool if kind == 's' else list(range({'q': len(FR_QUOTES), 'p': len(FR_PHOTOS), 'k': len(FR_KANGA)}[kind]))
+        free = [x for x in pool if x not in used[kind]]
+        if not free: return None
+        x = free[start % len(free)]; used[kind].add(x); return x
+    order = ['q', 's', 'p', 'k'] if not has_gallery else ['q', 's', 'k']
     for j, sct in enumerate(secs):
-        if j == 0 and 'hero' in (sct.get('class') or []):
+        cls = ' '.join(sct.get('class') or [])
+        if 'hero' in cls or sct.has_attr('hidden'):
             continue
-        n = page_index * 3 + j
-        kind = kinds[(page_index + j) % len(kinds)]
-        kind2 = kinds[(page_index + j + 3) % len(kinds)]
         o = abs(j - len(secs) // 2)
-        sct.insert_after(BeautifulSoup(f'<div class="relleno" hidden data-o="{o}">{filler_block(kind, n)}</div>'
-                                       f'<div class="relleno" hidden data-o="{o + 10}">{filler_block(kind2, n + 5)}</div>', 'html.parser'))
+        blocks = []
+        for slot in range(2):
+            for t in range(len(order)):
+                kind = order[(page_index + j + slot * 2 + t) % len(order)]
+                if blocks and (kind == blocks[-1][0] or kind == 'k'):
+                    continue                      # nunca dos del mismo tipo seguidos ni dos franjas
+                x = pick(kind, page_index + j)
+                if x is not None:
+                    blocks.append((kind, x)); break
+        html_parts = ''.join(f'<div class="relleno" hidden data-o="{o + 10 * k}">{filler_block(kind, x)}</div>' for k, (kind, x) in enumerate(blocks))
+        if html_parts:
+            sct.insert_after(BeautifulSoup(html_parts, 'html.parser'))
     return str(soup)
 
 
@@ -465,7 +483,7 @@ def build_spa():
     main = base.find('main'); main.clear(); main['class'] = 'fijo'
     for pi, name in enumerate(SPA_PAGES):
         parts = PAGES[name][2]()
-        v = BeautifulSoup(f'<div class="view" data-page="{name}">' + add_fillers('\n'.join(parts), pi) + '</div>', 'html.parser')
+        v = BeautifulSoup(f'<div class="view" data-page="{name}">' + add_fillers('\n'.join(parts), pi, name) + '</div>', 'html.parser')
         main.append(v)
     # el carrito de la tienda (fuera de main en la página original)
 
