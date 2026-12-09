@@ -264,3 +264,113 @@ def build():
 
 if __name__ == '__main__':
     build(); print('ok')
+
+
+# ---------------------------------------------------------------- UN SOLO CÓDIGO (todas las páginas adentro)
+SPA_OUT = os.path.join(W.SITE, 'wix-un-codigo')
+SPA_PAGES = list(PAGES.keys()) + ['market']
+ANCHOR_VIEW = {'historia': 'historia', 'equipo': 'equipo', 'medios': 'equipo'}
+
+SPA_JS = '''<script>(function(){
+  var views=[].slice.call(document.querySelectorAll('main.fijo > .view'));
+  function show(page, anchor){
+    var v=document.querySelector('main.fijo > .view[data-page="'+page+'"]'); if(!v) return;
+    views.forEach(function(x){x.hidden=(x!==v);});
+    document.querySelectorAll('.menu a').forEach(function(a){a.removeAttribute('aria-current');});
+    if(window.maishaFit) window.maishaFit();
+    var t=anchor && v.querySelector('#'+anchor);
+    (t||document.body).scrollIntoView({block:'start'});
+    var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-go]'); if(!a) return;
+    e.preventDefault(); e.stopPropagation(); show(a.getAttribute('data-go'), a.getAttribute('data-anchor'));
+  },true);
+  show('index');
+})();</script>'''
+
+
+def spa_links(soup, current):
+    for a in soup.find_all('a', href=True):
+        h = a['href']
+        m = re.match(r'^(?:https://rosariotezanos\.wixsite\.com/my-site-9)?/?([\w-]*)$', h) if a.has_attr('data-wix') else None
+        if a.has_attr('data-wix'):
+            page = (m.group(1) if m else '') or 'index'
+            a['href'] = '#'; a['data-go'] = page; del a['data-wix']
+    return soup
+
+
+def build_spa():
+    os.makedirs(SPA_OUT, exist_ok=True)
+    base = BeautifulSoup(with_buttons(W.page_code('index', chrome=True)), 'html.parser')
+    styles, seen, scripts = [], set(), []
+    for n in ['index', 'nosotros', 'voluntariado', 'dona', 'market', 'programa-acogida', 'programa-educacion']:
+        for st in src(n).find_all('style'):
+            t = st.string or ''
+            if t and t not in seen:
+                seen.add(t); styles.append(t)
+    for n in ['dona', 'market']:
+        doc = src(n)
+        for sc in doc.find_all('script'):
+            t = sc.string or ''
+            if t and 'maishaCart={' not in t and 'IntersectionObserver' not in t and 'MAISHA_INFRAME' not in t and t not in scripts:
+                if n == 'dona' and "'.tabs button'" in t: scripts.append(t)
+                if n == 'market' and 'PRODUCTS' in t: scripts.append(t)
+    for st in base.find_all('style'):
+        st.decompose()
+    main = base.find('main'); main.clear(); main['class'] = 'fijo'
+    for name in SPA_PAGES:
+        parts = PAGES[name][2]() if name in PAGES else [sec('market', i) for i in range(len([c for c in src('market').find('main').children if getattr(c, 'name', None)]))]
+        v = BeautifulSoup(f'<div class="view" data-page="{name}">' + '\n'.join(parts) + '</div>', 'html.parser')
+        main.append(v)
+    # el carrito de la tienda (fuera de main en la página original)
+    drawer = src('market').select_one('#drawer')
+    if drawer: base.find('body').append(BeautifulSoup(str(drawer), 'html.parser'))
+    # links de Wix -> navegación interna
+    for a in base.find_all('a', attrs={'data-wix': True}):
+        h = a.get('href', '')
+        page = h.replace(WIX, '').strip('/') or 'index'
+        a['href'] = '#'; a['data-go'] = page; del a['data-wix']
+    # anclas internas originales de Nosotros (kibera, memorias, somos)
+    for a in base.select('a[data-go="nosotros"]'):
+        txt = a.get_text(' ', strip=True).lower()
+        for key, anc in (('kenia', 'kibera'), ('memoria', 'memorias'), ('quiénes', 'somos')):
+            if key in txt: a['data-anchor'] = anc
+    css = '\n'.join(styles) + FIX_CSS.replace('__BASE__', W.BASE) + heights_css() + '\n.view[hidden]{display:none!important}main.fijo>.view{display:contents}'
+    st = base.new_tag('style'); st.string = css
+    (base.find('head') or base).append(st)
+    js = NAV_JS.replace("window.MAISHA_INFRAME=true;", "window.MAISHA_INFRAME=true;").replace("a[data-wix]", "a[data-nolink]")
+    fit = FIT_JS.replace("var secs=[].slice.call(m.children);", "var secs=[];").replace(
+        "  var base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});\n  function fit(){",
+        "  var base=[];\n  function fit(){\n    var v=m.querySelector('.view:not([hidden])'); if(!v) return;\n    if(v._secs){secs=v._secs;base=v._base;}else{secs=[].slice.call(v.children);base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});v._secs=secs;v._base=base;}"
+    ).replace("  fit(); window.addEventListener", "  window.maishaFit=fit; fit(); window.addEventListener").replace(
+        "secs.forEach(function(s){ro.observe(s.firstElementChild||s);});", "[].forEach.call(m.querySelectorAll('.view > section'),function(s){ro.observe(s.firstElementChild||s);});")
+    extra = ''.join('<script>' + t + '</script>' for t in scripts)
+    base.find('body').append(BeautifulSoup('<script>window.MAISHA_INFRAME=true;</script>' + extra + fit + SPA_JS, 'html.parser'))
+    t = base.find('title')
+    if t: t.string = 'Fundación Maisha'
+    out = str(base)
+    from PIL import Image
+    def dims(mm):
+        rel = mm.group(1)
+        try:
+            with Image.open(os.path.join(W.ROOT, rel)) as im: w, h = im.size
+        except Exception:
+            return mm.group(0)
+        return f'<img src="{W.BASE}{rel}" width="{w}" height="{h}"'
+    out = re.sub(r'<img src="' + re.escape(W.BASE) + r'(img/[^"]+)"(?![^>]*\bwidth=)', dims, out)
+    open(os.path.join(SPA_OUT, 'maisha.html'), 'w', encoding='utf-8').write(out)
+    tpl = open(os.path.join(W.OUT, 'index.html'), encoding='utf-8').read()
+    page = (tpl[:tpl.index('<h1>')] + '<h1>Maisha · un solo código para Wix</h1>'
+            f'<p class="lead">Todo el sitio en un código, con menú, pie de página y botones. Cada botón muestra su página dentro del mismo código. '
+            f'Altura del elemento: <b>{H["desktop"]:,} px</b> en computador, <b>{H["tablet"]:,} px</b> en tablet y <b>{H["mobile"]:,} px</b> en celular.</p>'.replace(',', '.')
+            + f'''<section class="it"><div class="top"><div><h2>Sitio completo</h2><p>Pégalo en la página de inicio de Wix · {len(out)//1024} KB</p></div>
+  <button type="button" data-i="maisha">Copiar código</button></div>
+  <textarea id="c-maisha" readonly spellcheck="false">{html.escape(out)}</textarea></section>'''
+            + tpl[tpl.index('</main><script>'):])
+    open(os.path.join(SPA_OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+    return len(out)
+
+
+if __name__ == '__main__' and '--spa' in sys.argv:
+    print('spa', build_spa() // 1024, 'KB')

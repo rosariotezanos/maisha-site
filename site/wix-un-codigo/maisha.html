@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}
+/* Fundación Maisha · sistema visual compartido
+   Concepto: "acompañar el camino". Una sola superficie cálida, sin franjas alternadas.
+   Las secciones se unen con espacio, fotos redondeadas que se superponen y un hilo naranjo
+   punteado que recorre la página. El azul marino aparece solo en paneles redondeados,
+   el menú y el pie de página. */
+:root{
+  --orange:#F59B1B;
+  --orange-ink:#B25F08;
+  --orange-soft:#FDEEDA;
+  --navy:#081326;
+  --navy-2:#16294A;
+  --navy-glass:rgba(8,19,38,.62);
+  --paper:#FFFFFF;
+  --sand:#F3F5F9;
+  --sand-2:#E9EDF3;
+  --ink:#17213A;
+  --muted:#5D6578;
+  --line:#E3E7EE;
+  --card:#FFFFFF;
+  --logo-ink:#17213A;
+  --on-navy:#F7F2EA;
+  --on-navy-muted:#B7C1D5;
+
+  --display:"Space Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Wix Madefor Text","Helvetica Neue",Arial,system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+
+  --step-1:1.2rem; --step-2:1.55rem; --step-3:clamp(1.9rem,3.4vw,2.7rem); --step-4:clamp(2.3rem,5vw,4.1rem);
+  --wrap:1480px; --r:26px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --orange:#F7A535; --orange-ink:#F7A535; --orange-soft:#3A2A14;
+    --navy:#050D1C; --navy-2:#142645; --navy-glass:rgba(5,13,28,.66);
+    --paper:#0E1729; --sand:#152238; --sand-2:#1B2A44; --ink:#EDEFF4; --muted:#A6B0C4; --line:#26344F; --card:#16233B;
+    --logo-ink:#DDE3EE; --on-navy:#F7F2EA; --on-navy-muted:#A9B4CA; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --orange:#F7A535; --orange-ink:#F7A535; --orange-soft:#3A2A14;
+  --navy:#050D1C; --navy-2:#142645; --navy-glass:rgba(5,13,28,.66);
+  --paper:#0E1729; --sand:#152238; --sand-2:#1B2A44; --ink:#EDEFF4; --muted:#A6B0C4; --line:#26344F; --card:#16233B;
+  --logo-ink:#DDE3EE; --on-navy:#F7F2EA; --on-navy-muted:#A9B4CA; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.11;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}}
+.sec{padding-block:88px}
+.sec.tight{padding-block:48px}
+@media (max-width:700px){.sec{padding-block:60px}}
+.eyebrow{font:500 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.lead{font:400 var(--step-1)/1.4 var(--display);color:var(--muted);max-width:60ch}
+.h2{font-size:var(--step-3);font-weight:500}
+.h2 em,.h1 em{font-style:normal;color:var(--orange-ink)}
+.head{display:grid;gap:14px;margin-bottom:44px;max-width:760px}
+.hand{font-family:var(--hand);font-weight:600;color:var(--orange-ink);font-size:1.6rem;line-height:1}
+.prose{display:grid;gap:16px;color:var(--muted);max-width:62ch}
+.prose strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1 var(--body);padding:1em 1.6em;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,filter .15s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn-donate{background:var(--orange);color:#081326}
+.btn-navy{background:var(--navy);color:var(--on-navy)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-sm{padding:.75em 1.2em;font-size:.93rem}
+.link{font-weight:600;color:var(--orange-ink);text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Brand marks as masks so they take any color */
+.mark{display:block;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.logo{display:block;text-decoration:none}
+.logo .mark{-webkit-mask-image:url(https://maisha-site.vercel.app/img/logo-maisha.png);mask-image:url(https://maisha-site.vercel.app/img/logo-maisha.png);width:178px;aspect-ratio:628/88}
+
+.kanga{height:14px;background-color:var(--orange);background-image:
+  linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),
+  linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:14px 14px}
+
+/* ===== Header (floating pill) ===== */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-top:14px;margin-bottom:-90px;pointer-events:none}
+header.site > .wrap{pointer-events:auto}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy-glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);color:var(--on-navy);border-radius:20px;padding:10px 10px 10px 26px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.pill .logo{color:var(--on-navy)}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.menu > li{position:relative}
+.menu > li > a{display:flex;align-items:center;gap:.45em;padding:.65em 1em;border-radius:10px;text-decoration:none;font:500 .97rem var(--display)}
+.menu > li > a:hover,.menu > li:focus-within > a{background:var(--navy-2)}
+.menu > li > a[aria-current="page"]{color:var(--orange)}
+.menu .has-drop > a::after{content:"";width:.36em;height:.36em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.drop{position:absolute;left:0;top:100%;min-width:270px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(10,20,40,.18);list-style:none;margin:10px 0 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.15s}
+.drop::before{content:"";position:absolute;inset:-12px 0 auto;height:12px}
+.menu > li:hover .drop,.menu > li:focus-within .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:flex;gap:12px;align-items:center;padding:.5em .7em;border-radius:10px;text-decoration:none;font-size:.95rem}
+.drop a img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.drop a span{display:block;font-size:.8rem;color:var(--muted)}
+.drop a:hover{background:var(--sand)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang{font:500 .85rem var(--display);color:var(--on-navy-muted);padding-inline:6px}
+.lang strong{color:var(--on-navy)}
+.cart-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:none;border:0;color:inherit;cursor:pointer}
+.cart-btn:hover{background:var(--navy-2)}
+.cart-btn svg{width:22px;height:22px}
+.cart-btn b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#10233F;font:700 .7rem/18px var(--body);text-align:center;padding:0 4px}
+.burger{display:none;background:none;border:0;color:inherit;padding:8px;cursor:pointer}
+.burger svg{display:block}
+.mobile{display:none}
+@media (max-width:1060px){
+  .menu,.lang{display:none}
+  .burger{display:block}
+  .pill{padding:8px 6px 8px 18px}
+  .logo .mark{width:140px}
+  .mobile:not([hidden]){display:block;margin-top:8px;background:var(--navy);color:var(--on-navy);border-radius:18px;padding:6px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);max-height:75vh;overflow:auto}
+  .mobile details{border-bottom:1px solid var(--navy-2)}
+  .mobile summary,.mobile > a{display:block;padding:14px 0;font:600 1.08rem var(--display);list-style:none;cursor:pointer;text-decoration:none}
+  .mobile > a{border-bottom:1px solid var(--navy-2)}
+  .mobile summary::-webkit-details-marker{display:none}
+  .mobile details a{display:block;padding:8px 0 8px 14px;color:var(--on-navy-muted);text-decoration:none}
+  .mobile details[open] > div{padding-bottom:12px}
+}
+@media (max-width:560px){.cart-btn{display:none}.nav-actions{gap:4px}}
+@media (max-width:420px){.nav-actions .btn{padding:.7em 1em}.logo .mark{width:124px}}
+
+/* ===== Page hero (inner pages) ===== */
+.phero{padding-top:120px}
+.phero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:22px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--orange-ink)}
+.crumbs span[aria-hidden]{opacity:.5}
+.h1{font-size:var(--step-4);font-weight:700;line-height:1.08}
+.phero .lead{margin-top:20px}
+.phero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.phero-photo{position:relative}
+.phero-photo img{width:100%;height:auto;border-radius:var(--r)}
+.phero-photo .hand{position:absolute;left:-18px;bottom:28px;background:var(--card);padding:12px 18px;border-radius:14px;box-shadow:0 12px 26px rgba(16,35,63,.14);transform:rotate(-4deg)}
+@media (max-width:860px){.phero{padding-top:110px}.phero-grid{grid-template-columns:1fr;gap:36px}.phero-photo img{border-radius:var(--r)}.phero-photo .hand{left:12px}}
+
+/* sub navigation chips */
+.subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:20;margin-top:56px}
+.subnav ul{display:flex;gap:8px;list-style:none;padding:6px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.subnav a{display:block;padding:.55em 1.1em;border-radius:999px;text-decoration:none;font:500 .93rem var(--display);white-space:nowrap}
+.subnav a:hover{background:var(--sand)}
+@media (max-width:1060px){.subnav{top:calc(env(safe-area-inset-top,0px) + 80px)}}
+
+/* ===== Footer ===== */
+footer.site{margin-top:40px}
+.foot{background:var(--navy);color:var(--on-navy)}
+.foot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:40px;padding-block:60px 44px}
+.foot .logo{color:var(--orange)}
+.foot h4{font:700 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted);margin:0 0 14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot ul a{text-decoration:none}
+.foot ul a:hover{color:var(--orange)}
+.contact{display:grid;gap:12px;margin-top:22px;color:var(--on-navy-muted);font-size:.94rem}
+.contact b{display:block;color:var(--on-navy);font-weight:600}
+.news-form{display:flex;gap:8px;flex-wrap:wrap}
+.news-form input{flex:1 1 170px;min-width:0;border-radius:999px;border:1.5px solid var(--navy-2);background:transparent;color:var(--on-navy);padding:.8em 1.1em;font:inherit;font-size:.95rem}
+.news-form input::placeholder{color:var(--on-navy-muted)}
+.news-form button{border-radius:999px;border:0;background:var(--orange);color:#10233F;font:600 .95rem var(--display);padding:.8em 1.2em;cursor:pointer}
+.form-msg{font-size:.85rem;color:var(--on-navy-muted);margin-top:8px;min-height:1.2em}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--navy-2);padding-block:22px;font-size:.85rem;color:var(--on-navy-muted)}
+.foot-bottom nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot-bottom a{text-decoration:none}
+.foot-bottom a:hover{color:var(--orange)}
+@media (max-width:860px){.foot-top{grid-template-columns:1fr 1fr}.foot-top > :first-child,.foot-top > :last-child{grid-column:1/-1}}
+
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+/* ===== Shared blocks ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.panel{background:var(--sand);border-radius:calc(var(--r) + 6px)}
+.navy-panel{background:var(--navy);color:var(--on-navy);border-radius:calc(var(--r) + 6px);position:relative;overflow:hidden}
+.navy-panel .eyebrow{color:var(--orange)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
+.stat b{display:block;font:700 clamp(2.4rem,4.6vw,3.6rem)/1 var(--display);color:var(--orange);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat strong{display:block;margin-top:10px;font:500 .86rem var(--display);letter-spacing:.12em;text-transform:uppercase}
+.stat p{margin-top:6px;font-size:.95rem;line-height:1.38;color:var(--muted)}
+.navy-panel .stat p{color:var(--on-navy-muted)}
+
+/* quote */
+.quote{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:center}
+.quote img{width:100%;height:auto;border-radius:var(--r)}
+.quote blockquote{margin:0}
+.quote blockquote p{font:600 clamp(1.3rem,2.2vw,1.75rem)/1.35 var(--display);text-wrap:pretty}
+.quote blockquote p::before{content:"“";display:block;font:700 4.5rem/0.7 var(--display);color:var(--orange);margin-bottom:10px}
+.quote cite{display:block;margin-top:22px;font-style:normal;color:var(--muted)}
+.quote cite strong{display:block;color:var(--ink);font-size:1.05rem}
+@media (max-width:860px){.quote{grid-template-columns:1fr;gap:28px}.quote img{border-radius:var(--r)}}
+
+/* gallery */
+.gallery{columns:3 280px;column-gap:14px}
+.gallery img{width:100%;height:auto;border-radius:18px;margin-bottom:14px;break-inside:avoid}
+@media (max-width:560px){.gallery{columns:2;column-gap:10px}.gallery img{margin-bottom:10px;border-radius:14px}}
+
+/* CTA card (end of pages) */
+.cta-card{display:grid;grid-template-columns:1.2fr auto;gap:32px;align-items:center;padding:44px 48px}
+.cta-card .h2{font-size:var(--step-2)}
+.cta-card p{color:var(--muted);margin-top:10px}
+.cta-card .row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){.cta-card{grid-template-columns:1fr;padding:30px 22px}}
+
+/* program cards */
+.prog-grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;list-style:none;margin:0;padding:0}
+.prog{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .2s ease,border-color .2s}
+.prog:hover{transform:translateY(-3px);border-color:var(--orange)}
+.prog img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 25%}
+.prog .body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px;flex:1}
+.prog .stage{font:700 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.prog h3{font-size:1.25rem;font-weight:600}
+.prog p{font-size:.93rem;color:var(--muted)}
+.prog .go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.93rem;color:var(--orange-ink)}
+.thread{position:absolute;left:0;right:0;top:-38px;height:60px;width:100%;pointer-events:none;color:var(--orange)}
+@media (max-width:1080px){.prog-grid{grid-template-columns:repeat(3,1fr)}.thread{display:none}}
+@media (max-width:700px){.prog-grid{grid-template-columns:1fr 1fr;gap:12px}.prog .body{padding:14px 14px 18px}.prog p{display:none}}
+
+/* forms */
+.field{display:grid;gap:6px}
+.field label{font:600 .9rem var(--display)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:.8em 1em}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.ok-msg{background:var(--orange-soft);border-radius:12px;padding:12px 16px;font-size:.95rem}
+
+.note{display:inline-block;font-size:.78rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:.25em .6em}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.grid-2 > *{min-width:0}
+@media (max-width:860px){.grid-2{grid-template-columns:1fr;gap:36px}}
+
+/* Íconos Maisha */
+.ico{display:block;width:48px;height:48px;color:var(--ink)}
+.ico .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico{--icon-ink:#3E4659}
+.prog .badge .ico,.stat-ico,.oico .ico,.prog-tag .ico{color:#3E4659}
+.ico .f{fill:var(--orange)}
+.ico .fs{fill:none;stroke:var(--orange);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ico .fs-w{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.stat-ico{width:46px;height:46px;padding:13px;box-sizing:content-box;border-radius:50%;background:var(--card);margin-bottom:18px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.navy-panel .stat-ico{color:#3E4659;background:#FFFFFF}
+:root[data-theme="dark"] .navy-panel .stat-ico{background:#FFFFFF;color:#17213A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .navy-panel .stat-ico{background:#FFFFFF;color:#17213A}}
+.prog{position:relative}
+.prog .badge{top:auto;margin:0;transform:translateY(-50%);position:relative;left:16px;width:62px;height:62px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 6px 18px rgba(8,19,38,.14);margin-bottom:-24px;z-index:1}
+.prog .badge .ico{width:44px;height:44px}
+.prog-tag{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:500 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.prog-tag .ico{width:52px;height:52px;padding:4px;border-radius:14px;background:var(--sand);box-sizing:content-box}
+
+/* Íconos: animación al pasar el mouse */
+.ico,.stat-ico,.prog .badge,.oico,.prog-tag .ico{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .25s ease,box-shadow .25s ease}
+.ico .f,.ico .fs{transition:transform .35s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+.stat:hover .stat-ico{transform:translateY(-6px) scale(1.06)}
+.stat:hover .ico .f,.stat:hover .ico .fs,.prog:hover .ico .f,.prog:hover .ico .fs,.other:hover .ico .f,.other:hover .ico .fs{transform:scale(1.18)}
+.prog:hover .badge{transform:translateY(calc(-50% - 6px)) scale(1.06);background:var(--orange-soft)}
+.other:hover .oico{transform:scale(1.08);background:var(--orange-soft)}
+.phero:hover .prog-tag .ico{transform:rotate(-6deg) scale(1.06)}
+@media (prefers-reduced-motion: reduce){.stat:hover .stat-ico,.prog:hover .badge,.other:hover .oico{transform:none}.stat:hover .ico .f,.prog:hover .ico .f,.other:hover .ico .f,.stat:hover .ico .fs,.prog:hover .ico .fs{transform:none}}
+/* Los íconos van siempre sobre círculos claros, también en modo oscuro */
+.prog .badge,.stat-ico{background:#FFFFFF}
+:root[data-theme="dark"] .oico,:root[data-theme="dark"] .prog-tag .ico{background:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .oico,:root:not([data-theme="light"]) .prog-tag .ico{background:#FFFFFF}}
+/* Íconos: nunca recortar trazos ni el detalle que crece al pasar el mouse */
+.ico{overflow:visible}
+
+/* Aparición al hacer scroll (solo se oculta si el script está activo y el elemento aún no se ha visto) */
+.reveal-on [data-reveal]:not(.is-in){opacity:0;transform:translateY(26px)}
+.reveal-on [data-reveal="fade"]:not(.is-in){transform:none}
+.reveal-on [data-reveal="left"]:not(.is-in){transform:translateX(-36px)}
+.reveal-on [data-reveal="right"]:not(.is-in){transform:translateX(36px)}
+.reveal-on [data-reveal]{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal-on [data-delay="1"]{transition-delay:.08s}
+.reveal-on [data-delay="2"]{transition-delay:.16s}
+.reveal-on [data-delay="3"]{transition-delay:.24s}
+.reveal-on [data-delay="4"]{transition-delay:.32s}
+.reveal-on [data-delay="5"]{transition-delay:.40s}
+@media (prefers-reduced-motion: reduce){.reveal-on [data-reveal]:not(.is-in){opacity:1;transform:none}}
+
+.quote{column-gap:clamp(40px,7vw,110px)}
+.quote > img{justify-self:start}
+@media (max-width:860px){.quote > img{max-width:300px}}
+
+/* Videos */
+.vfeature,.vcard{display:block;text-decoration:none;color:inherit}
+.vfeature{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;background:var(--navy);color:#fff;aspect-ratio:21/9;max-height:620px}
+.vfeature > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vfeature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,16,34,.85),rgba(6,16,34,.35) 55%,rgba(6,16,34,.1)),linear-gradient(0deg,rgba(6,16,34,.55),transparent 50%)}
+.vfeature:hover > img{transform:scale(1.04)}
+.vfeature .vtext{position:absolute;z-index:2;left:clamp(22px,4vw,56px);bottom:clamp(22px,4vw,52px);right:30%;display:grid;gap:10px}
+.vfeature .vtext .eyebrow{color:var(--orange)}
+.vfeature .vtext b{font:600 var(--step-3)/1.1 var(--display)}
+.vfeature .vtext > span:last-child{font-size:1.02rem;line-height:1.5;color:rgba(255,255,255,.85);max-width:52ch}
+.play{display:grid;place-items:center;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(245,155,27,.55);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.play svg{display:block;fill:#081326}
+.vfeature .play{position:absolute;z-index:2;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);animation:pulse 2.4s ease-out infinite}
+.vfeature .play svg{width:36px;height:36px}
+.vfeature:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,155,27,.55)}70%{box-shadow:0 0 0 26px rgba(245,155,27,0)}100%{box-shadow:0 0 0 0 rgba(245,155,27,0)}}
+.vfeature iframe,.vthumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.vmore{margin-top:18px;text-align:right}
+@media (max-width:760px){.vfeature{aspect-ratio:4/5;max-height:none}.vfeature > img{object-position:22% 50%}.vfeature::before{background:linear-gradient(0deg,rgba(6,16,34,.92) 30%,rgba(6,16,34,.2) 70%)}.vfeature .vtext{right:22px}.vfeature .play{top:34%;width:76px;height:76px}.vmore{text-align:left}}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vcard{display:flex;flex-direction:column;gap:14px}
+.vthumb{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--navy)}
+.vthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.vthumb::after{content:"";position:absolute;inset:0;background:rgba(6,16,34,.18);transition:background .3s}
+.vthumb .play{position:absolute;z-index:2;left:16px;bottom:16px;width:52px;height:52px}
+.vthumb .play svg{width:22px;height:22px}
+.vcard:hover .vthumb img{transform:scale(1.05)}
+.vcard:hover .vthumb::after{background:rgba(6,16,34,.05)}
+.vcard:hover .play{transform:scale(1.12)}
+.vbody{display:grid;gap:4px}
+.vtag{font:500 .76rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.vbody b{font:600 1.15rem/1.25 var(--display)}
+.vbody > span:last-child{font-size:.94rem;line-height:1.45;color:var(--muted)}
+@media (max-width:980px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.vfeature .play{animation:none}}
+
+/* Sombras de íconos: suaves y sin cambio al pasar el mouse */
+.stat-ico,.navy-panel .stat-ico,.impact .stat-ico,.prog .badge,.val-ico,.kib-ico{box-shadow:0 4px 14px rgba(8,19,38,.07)!important}
+
+/* Si el recuadro de Wix es más alto que la página, el espacio sobrante toma el color del pie de página */
+html{background:var(--navy)}
+
+
+.hero{padding-top:0;position:relative}
+.hero > .wrap{max-width:none;padding-left:0;padding-right:0}
+:root{--edge:max(24px,calc((100vw - 1480px) / 2 + 24px))}
+.hero-box{position:relative;border-radius:0;overflow:hidden;min-height:clamp(600px,52vw,780px);display:grid;align-items:end;color:#fff;background:var(--navy)}
+.hero-box > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%}
+.hero-box::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,16,34,.86) 0%,rgba(6,16,34,.7) 28%,rgba(6,16,34,.32) 46%,rgba(6,16,34,0) 60%)}
+.hero-in{position:relative;z-index:2;padding:170px var(--edge) 64px;display:grid;gap:22px}
+.hero h1{font-size:var(--step-4);font-weight:700;line-height:1.08}
+.hero h1 span{display:block}
+@keyframes heroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes helpIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.hero-box > img{animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span + span{animation-delay:.15s}
+.hero .sub{animation:heroFade 1s .45s ease both}
+.hero .row{animation:heroUp .8s .6s cubic-bezier(.2,.7,.2,1) both}
+.help{animation:helpIn .8s .9s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){.hero-box > img,.hero h1 span,.hero .sub,.hero .row,.help{animation:none}}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-in > p{font:400 var(--step-1)/1.4 var(--display);color:rgba(255,255,255,.9)}
+.hero .sub span{display:block}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero .btn-line{color:#fff}
+.help{position:absolute;right:var(--edge);bottom:32px;z-index:2;display:flex;align-items:center;gap:14px;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 14px 14px 18px;box-shadow:0 16px 34px rgba(0,0,0,.22);max-width:360px}
+.help p{font:600 .9rem/1.3 var(--display)}
+.help p span{display:block;font:500 .8rem var(--body);color:var(--muted)}
+@media (max-width:900px){.help{position:relative;right:auto;bottom:auto;margin:16px 16px 0;max-width:none;box-shadow:0 8px 24px rgba(8,19,38,.12);border:1px solid var(--line)}}
+@media (max-width:760px){.hero-box{min-height:660px;display:flex;flex-direction:column;justify-content:flex-end}.hero-box > img{object-position:79% 0%}.hero-box::before{background:linear-gradient(0deg,rgba(6,16,34,.95) 0%,rgba(6,16,34,.85) 34%,rgba(6,16,34,.4) 52%,rgba(6,16,34,0) 64%)}.hero-in{padding:0 20px 28px;gap:14px}.hero h1{font-size:2.3rem}.hero-in > p{font-size:1rem;text-wrap:pretty}.hero .sub span{display:inline}.hero h1 span{display:inline}.hero .row .btn{padding:.9em 1.3em}}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.intro > *{min-width:0}
+.statement{font:600 var(--step-3)/1.18 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.statement span{color:var(--orange-ink)}
+.collage{position:relative;padding:0 0 70px 50px}
+.collage .a{width:100%;height:auto;border-radius:var(--r)}
+.collage .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--paper)}
+.collage .hand{position:absolute;right:8px;bottom:18px;transform:rotate(-5deg)}
+@media (max-width:860px){.intro{grid-template-columns:1fr;gap:36px}.collage{padding:0 0 60px 30px}}
+
+.impact{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 55%,var(--sand) 100%)}
+.impact-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(40px,6vw,96px);align-items:center}
+.impact .map{position:absolute;right:-120px;top:-140px;width:560px;aspect-ratio:1;color:var(--orange);opacity:.18;-webkit-mask-image:url(https://maisha-site.vercel.app/img/mapa-nairobi.png);mask-image:url(https://maisha-site.vercel.app/img/mapa-nairobi.png);-webkit-mask-size:contain;mask-size:contain;pointer-events:none}
+.impact .h2{max-width:22ch}
+.impact .stats{margin-top:44px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.impact .stat{padding:0 22px;border-left:1px solid rgba(8,19,38,.10)}
+.impact .stat:first-child{padding-left:0;border-left:0}
+.impact .stat b{color:var(--ink);font-size:clamp(2.2rem,3.6vw,3rem)}
+.impact .stat strong{color:var(--orange-ink);font-size:.78rem}
+.impact .stat p{color:var(--muted);font-size:.9rem}
+.impact .stat-ico{width:34px;height:34px;padding:11px;box-shadow:0 6px 16px rgba(8,19,38,.08);margin-bottom:16px}
+.memo{position:relative;display:grid;gap:14px;justify-items:start}
+.memo img{width:100%;max-width:220px;border-radius:6px;transform:rotate(3deg);box-shadow:0 24px 40px -18px rgba(8,19,38,.45)}
+.memo p{color:var(--muted);font-size:.95rem}
+@media (max-width:1100px){.impact .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.impact .stat:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:900px){.impact{padding:32px 22px}.impact-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:560px){.impact .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.impact .stat{padding:0 0 0 16px}.impact .stat:nth-child(odd){padding-left:0;border-left:0}.impact .stat:nth-child(even){border-left:1px solid rgba(8,19,38,.10)}.impact .stat b{font-size:2.1rem}.memo img{max-width:170px}}
+
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.way{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--on-navy);background:var(--navy)}
+.way img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%;transition:transform .4s ease}
+.way:hover img{transform:scale(1.04)}
+.way > div{padding:22px 26px 26px;display:grid;gap:8px;flex:1;align-content:start}
+.way h3{font-size:var(--step-2);font-weight:700}
+.way p{color:rgba(255,255,255,.85);font-size:.96rem}
+.way .go{font-weight:600;color:var(--orange)}
+@media (max-width:900px){.ways{grid-template-columns:1fr}}
+
+.allies{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px;color:var(--logo-ink)}
+.allies .mark{height:52px;width:120px;opacity:.75}
+.allies .amref{font:700 1rem/1.05 var(--display);opacity:.75}
+.allies .amref small{display:block;font-weight:600;font-size:.75rem}
+
+
+.sec[id]{scroll-margin-top:170px}
+/* Grilla de 4 columnas compartida por Quiénes somos, Valores e Historia */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.span2{grid-column:span 2}
+.about{align-items:stretch}
+.about .about-intro{grid-row:1 / span 2}
+.qa{border-radius:var(--r);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;background:var(--sand);transition:transform .25s ease,background-color .25s ease}
+.qa-warm{background:var(--orange-soft)}
+.qa:hover{transform:translateY(-4px)}
+.qa h3{font-size:var(--step-1);font-weight:600;color:var(--ink)}
+.qa p{font-size:1rem;line-height:1.5;color:var(--muted)}
+.qa p b{color:var(--ink);font-weight:600}
+.qa-ico{width:38px;height:38px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 4px 14px rgba(8,19,38,.07);margin-bottom:6px}
+.qa:hover .ico .f,.qa:hover .ico .fs{transform:scale(1.18)}
+
+.about-intro{grid-column:span 2;display:grid;gap:16px;align-content:center;padding-right:clamp(0px,4vw,56px)}
+.about-intro .h2 em{font-style:normal;color:var(--orange-ink)}
+.mv{position:relative;overflow:hidden;border-radius:var(--r);padding:32px 30px 34px;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);transition:transform .25s ease}
+.mv:hover{transform:translateY(-4px)}
+.mv h3{font-size:var(--step-2);font-weight:600;line-height:1.15}
+.mv p:last-child{line-height:1.5}
+.mv-navy{background:var(--navy);color:var(--on-navy)}
+.mv-navy .eyebrow{color:var(--orange)}
+.mv-navy p:last-child{color:var(--on-navy-muted)}
+.mv-orange{background:var(--orange);color:#081326}
+.mv-orange .eyebrow{color:#081326;opacity:.7}
+.mv::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:22px solid currentColor;opacity:.07}
+.values-wrap{margin-top:64px}
+.values-wrap > .eyebrow{margin-bottom:20px}
+.value{display:grid;gap:10px;align-content:start;background:var(--sand);border-radius:var(--r);padding:28px 26px 30px;transition:transform .25s ease}
+.value:hover{transform:translateY(-4px)}
+.val-ico{width:42px;height:42px;padding:11px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.08);margin-bottom:6px}
+.value:hover .val-ico{transform:translateY(-4px) scale(1.05)}
+.value:hover .ico .f,.value:hover .ico .fs{transform:scale(1.18)}
+.value h3{font-size:1.15rem;font-weight:600}
+.value p{color:var(--muted);font-size:.95rem;line-height:1.45}
+.hist-head{align-items:end;margin-bottom:72px}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.about-intro{grid-column:1/-1;padding-right:0}.about .about-intro{grid-row:auto}.hist-head .span2{grid-column:1/-1}}
+@media (max-width:560px){.g4{grid-template-columns:1fr}.span2,.about-intro{grid-column:auto}.value{padding:24px 22px 26px}}
+@media (max-width:480px){.values{grid-template-columns:1fr}}
+
+.timeline{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.timeline::before{content:"";position:absolute;left:calc(50% - 1px);top:10px;bottom:10px;border-left:2px dashed var(--orange);opacity:.6}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;position:relative}
+.tl::after{content:"";position:absolute;left:calc(50% - 9px);top:50%;width:18px;height:18px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px var(--paper)}
+.tl .yr{font:700 clamp(2.2rem,4vw,3.2rem)/1 var(--display);color:var(--orange-ink);letter-spacing:-.02em}
+.tl .txt{display:grid;gap:10px}
+.tl .txt p{color:var(--muted)}
+.tl img{width:100%;height:auto;border-radius:var(--r)}
+.tl:nth-child(even) .txt{order:2}
+.tl.solo{grid-template-columns:1fr 1fr}
+.tl.solo .txt{grid-column:1}
+.tl.solo:nth-child(even) .txt{grid-column:2}
+@media (max-width:860px){
+  .timeline::before{left:8px}
+  .tl,.tl.solo{grid-template-columns:1fr;gap:18px;padding-left:40px}
+  .tl::after{left:0;top:6px}
+  .tl:nth-child(even) .txt{order:0}
+  .tl.solo .txt,.tl.solo:nth-child(even) .txt{grid-column:auto}
+}
+
+.kib{padding:56px}
+.kib-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,8vw,128px)}
+.kib-head{display:flex;align-items:center;gap:18px}
+.kib-head .eyebrow{margin-bottom:4px}
+.kib-ico{width:58px;height:58px;padding:9px;box-sizing:content-box;border-radius:50%;background:#FFFFFF;color:#3E4659;box-shadow:0 8px 20px rgba(8,19,38,.10);flex:none}
+.kib-mean{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--card);border-left:3px solid var(--orange);font-size:1rem;color:var(--muted)}
+.kib-mean b{color:var(--ink);font-weight:600}
+.kib-grid > *{min-width:0}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+.facts li span{color:var(--muted)}
+.facts li b{text-align:right;font-weight:600}
+.kib-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,8vw,128px);margin-top:56px;align-items:start}
+.kib-photos img{width:72%;height:auto;border-radius:20px;justify-self:center}
+@media (max-width:860px){.kib{padding:30px 20px}.kib-grid{grid-template-columns:1fr;gap:48px}.kib-photos{gap:16px}.kib-photos img{width:100%}}
+
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}
+.member{margin:0;display:grid;gap:12px;align-content:start}
+.member .ph{border-radius:20px;overflow:hidden;background:var(--sand);aspect-ratio:1}
+.member img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1);transition:transform .4s ease,filter .4s ease}
+.member:hover img{transform:scale(1.05);filter:grayscale(0)}
+.member b{display:block;font:600 1.02rem/1.25 var(--display)}
+.member span{display:block;margin-top:2px;font-size:.88rem;line-height:1.35;color:var(--muted)}
+@media (max-width:1100px){.team{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:800px){.team{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.team{grid-template-columns:1fr 1fr;gap:18px 12px}}
+.team-h{font:700 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
+
+.ods{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;list-style:none;padding:0;margin:22px 0 0;max-width:520px}
+.ods li{position:relative;aspect-ratio:1;border-radius:8px;color:#fff;display:grid;place-items:center;font:700 1.05rem var(--display);cursor:help;transition:transform .2s ease}
+.ods li:hover,.ods li:focus-visible{transform:translateY(-3px);outline:none}
+.ods .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px);width:280px;max-width:calc(100vw - 40px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(8,19,38,.2);font:400 .88rem/1.45 var(--body);text-align:left;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease;z-index:30;pointer-events:none}
+.ods .tip b{display:block;font:600 .95rem/1.25 var(--display);margin-bottom:6px}
+.ods .tip em{display:block;font-style:normal;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}
+.ods .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--card)}
+.ods li:hover .tip,.ods li:focus .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ods li:nth-child(-n+2) .tip{left:0;transform:translate(0,6px)}.ods li:nth-child(-n+2):hover .tip,.ods li:nth-child(-n+2):focus .tip{transform:none}.ods li:nth-child(-n+2) .tip::after{left:22px}
+.ods li:nth-last-child(-n+2) .tip{left:auto;right:0;transform:translate(0,6px)}.ods li:nth-last-child(-n+2):hover .tip,.ods li:nth-last-child(-n+2):focus .tip{transform:none}.ods li:nth-last-child(-n+2) .tip::after{left:auto;right:15px}
+@media (max-width:560px){.ods{position:relative;grid-template-columns:repeat(4,1fr);gap:10px;max-width:none}.ods li{position:static;font-size:1.2rem}
+.ods li:hover,.ods li:focus-visible{transform:none;box-shadow:0 0 0 3px var(--orange)}
+.ods .tip,.ods li:nth-child(n) .tip{left:0;right:0;width:auto;max-width:none;transform:translateY(6px)}
+.ods li:nth-child(n):hover .tip,.ods li:nth-child(n):focus .tip{transform:none}
+.ods .tip::after{display:none}}
+.memos{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.memos img{width:220px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 24px 40px -18px rgba(16,35,63,.5)}
+@media (max-width:700px){.memos{grid-template-columns:1fr}.memos img{width:180px}}
+
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);display:grid;gap:10px;align-content:start}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#10233F;font:700 1.05rem var(--display)}
+.steps h3{font-size:1.15rem}
+.steps p{color:var(--muted);font-size:.97rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.vform{padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.vform > *{min-width:0}
+.vform img{width:100%;height:auto;border-radius:var(--r);align-self:start}
+@media (max-width:860px){.vform{grid-template-columns:1fr;padding:26px 20px}}
+
+
+.dona-top{padding-top:120px}
+.dona-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.dona-grid > *{min-width:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{font:600 .98rem var(--display);border:0;border-radius:999px;padding:.8em;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:var(--on-navy)}
+.dcard{padding:30px;display:grid;gap:18px}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.amounts button{font:700 1.02rem var(--display);padding:.95em .3em;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.amounts button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+.equiv{display:block;padding:14px 16px;border-radius:14px;background:var(--sand);font-size:.95rem;color:var(--muted)}
+.equiv b{color:var(--ink)}
+.methods{display:grid;gap:12px}
+.method{display:grid;gap:6px;padding:18px;border:1px solid var(--line);border-radius:16px}
+.method h3{font-size:1.02rem}
+.method p{font-size:.93rem;color:var(--muted)}
+.bank{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;font-size:.93rem;margin-top:6px}
+.bank span{color:var(--muted)}
+.bank b{font-weight:600;font-variant-numeric:tabular-nums}
+.copy{font:600 .78rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35em .8em;cursor:pointer}
+.small{font-size:.82rem;color:var(--muted);text-align:center}
+.what{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.what .card{overflow:hidden}
+.what img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 25%}
+.what div{padding:18px 20px 22px}
+.what b{display:block;font:700 1.6rem var(--display);color:var(--orange-ink)}
+.what p{color:var(--muted);font-size:.95rem;margin-top:4px}
+@media (max-width:960px){.dona-grid{grid-template-columns:1fr}.what{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.amounts{grid-template-columns:1fr 1fr}.what{grid-template-columns:1fr}.dcard{padding:22px}}
+
+
+.mk-hero{padding-top:120px}
+.mk-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.mk-head > *{min-width:0}
+.mk-banner{position:relative;border-radius:var(--r);overflow:hidden}
+.mk-banner img{width:100%;height:auto}
+.mk-banner .hand{position:absolute;left:16px;bottom:14px;background:var(--card);padding:10px 16px;border-radius:12px;transform:rotate(-3deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 26px}
+.chips button{font:500 .93rem var(--display);padding:.6em 1.1em;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{display:grid;gap:10px}
+.product .ph{position:relative;border-radius:20px;overflow:hidden;background:var(--sand)}
+.product img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .35s ease}
+.product:hover img{transform:scale(1.04)}
+.product .add{position:absolute;right:10px;bottom:10px;font:600 .88rem var(--display);border:0;border-radius:999px;padding:.7em 1.1em;background:var(--orange);color:#081326;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.product h3{font-size:1.02rem;font-weight:600}
+.product p{display:flex;justify-content:space-between;color:var(--muted);font-size:.93rem}
+.product p b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.mk-head{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr;gap:14px}.product .add{padding:.6em .9em;font-size:.8rem}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why .card{padding:26px}
+.why h3{font-size:1.1rem;margin-bottom:6px}
+.why p{color:var(--muted);font-size:.96rem}
+@media (max-width:800px){.why{grid-template-columns:1fr}}
+.drawer{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end;background:rgba(11,24,48,.45)}
+.drawer[hidden]{display:none}
+.drawer aside{width:min(420px,100%);height:100%;background:var(--paper);display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) 22px;box-shadow:-20px 0 40px rgba(0,0,0,.2)}
+.drawer header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer h2{font-size:var(--step-2)}
+.drawer .x{border:0;background:var(--sand);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+.lines{flex:1;overflow:auto;display:grid;gap:14px;align-content:start}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.line img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.line b{display:block;font:600 .95rem var(--display)}
+.line span{font-size:.85rem;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.total{display:flex;justify-content:space-between;font:700 1.1rem var(--display);padding:18px 0;border-top:1px solid var(--line);margin-top:12px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+
+
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.does .card{padding:28px;display:grid;gap:10px;align-content:start}
+.does .card i{width:38px;height:38px;border-radius:12px;background:var(--orange-soft);color:var(--orange-ink);display:grid;place-items:center;font:700 1rem var(--display);font-style:normal}
+.does h3{font-size:1.15rem}
+.does p{color:var(--muted);font-size:.97rem}
+@media (max-width:900px){.does{grid-template-columns:1fr}}
+.pimpact{padding:52px}
+.pimpact .stats{margin-top:34px}
+@media (max-width:760px){.pimpact{padding:32px 22px}}
+.extra{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px}
+.extra img{width:100%;height:auto;max-width:340px;margin-inline:auto;border-radius:20px}
+@media (max-width:860px){.extra{grid-template-columns:1fr;padding:28px 22px}}
+.others{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.other{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;text-decoration:none;background:var(--card);transition:border-color .15s}
+.other:hover{border-color:var(--orange)}
+.oico{width:56px;height:56px;border-radius:16px;background:var(--sand);display:grid;place-items:center;flex:none}.oico .ico{width:40px;height:40px}
+.other b{display:block;font:600 1rem var(--display)}
+.other span{font-size:.82rem;color:var(--muted)}
+@media (max-width:1000px){.others{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.others{grid-template-columns:1fr}}
+
+html,body{margin:0;background:#fff}
+main.fijo{display:flex;flex-direction:column;overflow:hidden}
+main.fijo > section{flex:0 0 auto}
+main.fijo > .cierre{flex:1 1 auto;min-height:230px;display:flex;flex-direction:column;background:var(--sand)}
+.cierre-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-block:28px;text-align:center}
+.cierre-in p{margin:0}
+.cierre-t{font:600 1.35rem var(--display);color:var(--ink)}
+.cierre-s{max-width:46ch;color:var(--muted);font-size:1rem}
+.cierre-c{font-size:.9rem;color:var(--muted);letter-spacing:.02em}
+@media (min-width:601px){main.fijo .ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:750px){
+ main.fijo .values{grid-template-columns:1fr 1fr;gap:12px}
+ main.fijo .value{padding:18px 16px 20px}
+ main.fijo .value p{font-size:.88rem}
+ main.fijo .what{grid-template-columns:1fr 1fr;gap:12px}
+ main.fijo .what div{padding:12px 14px 16px}
+ main.fijo .what b{font-size:1.2rem}
+ main.fijo .what p{font-size:.85rem}
+ main.fijo .qa{padding:20px 18px 22px}
+ main.fijo .qa p{font-size:.92rem}
+ main.fijo .kib-photos{display:none}
+ main.fijo .extra img{display:none}
+}
+.cierre-in b{color:var(--orange-ink);font-weight:600}
+.cierre-mark{display:block;width:150px;aspect-ratio:628/88;background:var(--orange);-webkit-mask:url(https://maisha-site.vercel.app/img/logo-maisha.png) center/contain no-repeat;mask:url(https://maisha-site.vercel.app/img/logo-maisha.png) center/contain no-repeat}
+@media (min-width:1001px){main.fijo .prog-grid{grid-template-columns:repeat(5,minmax(0,1fr))}main.fijo .prog p{display:block}}
+main.fijo .tl img{max-width:440px;justify-self:center}
+.qsolo{max-width:900px}
+.qsolo blockquote{margin:0;text-align:center}
+.qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
+.qsolo blockquote p::before{content:"C";display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
+.qsolo cite strong{display:block;color:var(--ink)}
+/* Sección final antes del cierre: sin margen extra */
+
+body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:0}body>footer.site{flex:0 0 auto}@media (min-width:1001px){body{height:4450px}}@media (min-width:751px) and (max-width:1000px){body{height:6350px}}@media (max-width:750px){body{height:7300px}}
+.view[hidden]{display:none!important}main.fijo>.view{display:contents}</style></head><body>
+<title>Fundación Maisha</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Wix+Madefor+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet"/>
+
+
+<header class="site">
+<div class="wrap">
+<div class="pill">
+<a aria-label="Fundación Maisha, inicio" class="logo" data-go="index" href="#"><span aria-hidden="true" class="mark"></span></a>
+<nav aria-label="Principal">
+<ul class="menu">
+<li class="has-drop"><a data-go="nosotros" href="#">Nosotros</a>
+<ul class="drop">
+<li><a data-anchor="somos" data-go="nosotros" href="#">Quiénes somos</a></li>
+<li><a data-go="historia" href="#">Nuestra historia</a></li>
+<li><a data-anchor="kibera" data-go="nosotros" href="#">Kenia y Kibera</a></li>
+<li><a data-go="equipo" href="#">Equipo</a></li>
+<li><a data-go="equipo" href="#">En los medios</a></li>
+<li><a data-anchor="memorias" data-go="nosotros" href="#">Memorias</a></li>
+</ul>
+</li>
+<li class="has-drop"><a data-go="index" href="#">Programas</a>
+<ul class="drop"><li><a data-go="programa-acogida" href="#"><img alt="" height="933" src="https://maisha-site.vercel.app/img/acogida-hero.jpg" width="1400"/><span style="color:inherit;font-size:.95rem">Acogida<span>Al llegar</span></span></a></li><li><a data-go="programa-salud" href="#"><img alt="" height="933" src="https://maisha-site.vercel.app/img/salud-hero.jpg" width="1400"/><span style="color:inherit;font-size:.95rem">Salud<span>Embarazo y parto</span></span></a></li><li><a data-go="programa-educacion" href="#"><img alt="" height="1050" src="https://maisha-site.vercel.app/img/educacion-hero.jpg" width="1400"/><span style="color:inherit;font-size:.95rem">Educación Sexual<span>Crianza</span></span></a></li><li><a data-go="programa-sustentabilidad" href="#"><img alt="" height="933" src="https://maisha-site.vercel.app/img/sustentabilidad-hero.jpg" width="1400"/><span style="color:inherit;font-size:.95rem">Sustentabilidad<span>Autonomía</span></span></a></li><li><a data-go="programa-derechos" href="#"><img alt="" height="1050" src="https://maisha-site.vercel.app/img/derechos-hero.jpg" width="1400"/><span style="color:inherit;font-size:.95rem">Derechos Humanos<span>En todo el camino</span></span></a></li></ul>
+</li>
+<li><a data-go="voluntariado" href="#">Voluntariado</a></li>
+<li><a data-go="market" href="#">Maisha Market</a></li>
+</ul>
+</nav>
+<div class="nav-actions">
+<span class="lang"><strong>ES</strong> / EN</span>
+<a aria-label="Carrito" class="cart-btn" data-go="market" href="#"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 7h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 10V6a3 3 0 0 1 6 0v4"></path></svg><b data-cart-count="" hidden="">0</b></a>
+<a class="btn btn-donate btn-sm" data-go="dona" href="#">Donar</a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" class="burger" id="burger" type="button">
+<svg fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 26 26" width="26"><path d="M4 8h18M4 13h18M4 18h12"></path></svg>
+</button>
+</div>
+</div>
+<div class="mobile" hidden="" id="mobile-menu">
+<details><summary>Nosotros</summary><div><a data-anchor="somos" data-go="nosotros" href="#">Quiénes somos</a><a data-go="historia" href="#">Nuestra historia</a><a data-anchor="kibera" data-go="nosotros" href="#">Kenia y Kibera</a><a data-go="equipo" href="#">Equipo</a><a data-go="equipo" href="#">En los medios</a><a data-anchor="memorias" data-go="nosotros" href="#">Memorias</a></div></details>
+<details><summary>Programas</summary><div><a data-go="programa-acogida" href="#">Acogida</a><a data-go="programa-salud" href="#">Salud</a><a data-go="programa-educacion" href="#">Educación Sexual</a><a data-go="programa-sustentabilidad" href="#">Sustentabilidad</a><a data-go="programa-derechos" href="#">Derechos Humanos</a></div></details>
+<a data-go="voluntariado" href="#">Voluntariado</a>
+<a data-go="market" href="#">Maisha Market</a>
+<a>Contacto · ES / EN</a>
+</div>
+</div>
+</header>
+<main class="fijo"><div class="view" data-page="index"><section class="hero"><div class="wrap">
+<div class="hero-box">
+<img alt="Madre sonriendo mientras sostiene a su bebé recién nacido" height="766" src="https://maisha-site.vercel.app/img/madre-bebe.jpg" width="1600"/>
+<div class="hero-in">
+<h1><span>Porque todo embarazo</span> <span>merece <em>compañía</em>.</span></h1>
+<p class="sub"><span>Maisha es una fundación chilena que acompaña</span> <span>a mujeres embarazadas, madres y jóvenes</span> <span>en contextos vulnerables en Kenia.</span></p>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Quiero donar</a><a class="btn btn-line" data-go="nosotros" href="#">Conócenos</a></div>
+</div>
+</div>
+<div aria-label="Línea de apoyo" class="help">
+<p>Pregnant and need support?<span>We're here to help, 24/7.</span></p>
+</div>
+</div></section>
+<section class="sec"><div class="wrap intro">
+<div>
+<p class="eyebrow" data-reveal="" style="margin-bottom:18px">Maisha significa vida</p>
+<p class="statement" data-delay="1" data-reveal="">Nacimos en el corazón de Kibera para <span>acompañar a cada madre</span> desde el embarazo hasta su autonomía.</p>
+<p class="lead" data-delay="2" data-reveal="" style="margin-top:22px">Desde 2016, junto a Mama Domitila y el Centro de Esperanza Edel Quinn, somos una red de apoyo entre Chile y Kenia para que toda madre reciba a su hijo en condiciones dignas.</p>
+<a class="btn btn-navy" data-delay="3" data-go="historia" data-reveal="" href="#" style="margin-top:28px">Nuestra historia</a>
+</div>
+<figure class="collage" data-delay="1" data-reveal="right">
+<img alt="Madres con sus bebés y voluntarias de Maisha en Kibera" class="a" src="https://maisha-site.vercel.app/img/equipo.jpg"/>
+<img alt="Mujer de la comunidad de Kibera" class="b" src="https://maisha-site.vercel.app/img/domitila.jpg"/>
+<span class="hand">Karibu, bienvenida</span>
+</figure>
+</div></section>
+<section class="sec" id="programas" style="padding-top:20px"><div class="wrap">
+<div class="head">
+<p class="eyebrow" data-reveal="">Nuestros programas</p>
+<h2 class="h2" data-delay="1" data-reveal="">Cinco programas que siguen <em>el camino de cada madre</em></h2>
+<p class="lead" data-delay="2" data-reveal="">Detrás de cada mujer hay una historia que merece ser acompañada.</p>
+</div>
+<div style="padding-top:30px"><ol class="prog-grid"><svg aria-hidden="true" class="thread" preserveaspectratio="none" viewbox="0 0 1200 60"><path d="M0 40 C 150 0, 250 60, 360 30 S 600 0, 720 34 S 960 60, 1080 24 S 1180 20, 1200 30" fill="none" stroke="currentColor" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="2"></path></svg><li data-delay="1" data-reveal=""><a class="prog" data-go="programa-acogida" href="#">
+<img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-hero.jpg" width="1400"/>
+<span class="badge"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg></span>
+<div class="body"><span class="stage">Al llegar</span><h3>Acogida</h3><p>Acompañamiento integral a embarazadas en crisis durante el embarazo y el postparto.</p><span class="go">Conocer →</span></div>
+</a></li><li data-delay="2" data-reveal=""><a class="prog" data-go="programa-salud" href="#">
+<img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-hero.jpg" width="1400"/>
+<span class="badge"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg></span>
+<div class="body"><span class="stage">Embarazo y parto</span><h3>Salud</h3><p>Controles prenatales, atención del parto y consejería en lactancia materna.</p><span class="go">Conocer →</span></div>
+</a></li><li data-delay="3" data-reveal=""><a class="prog" data-go="programa-educacion" href="#">
+<img alt="" height="1050" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-hero.jpg" width="1400"/>
+<span class="badge"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg></span>
+<div class="body"><span class="stage">Crianza</span><h3>Educación Sexual</h3><p>Educación afectiva y sexual, y la iniciativa Menstruación Sin Reglas.</p><span class="go">Conocer →</span></div>
+</a></li><li data-delay="4" data-reveal=""><a class="prog" data-go="programa-sustentabilidad" href="#">
+<img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/sustentabilidad-hero.jpg" width="1400"/>
+<span class="badge"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg></span>
+<div class="body"><span class="stage">Autonomía</span><h3>Sustentabilidad</h3><p>Oficios, ahorro y emprendimiento para sostener a la familia de forma autónoma.</p><span class="go">Conocer →</span></div>
+</a></li><li data-delay="5" data-reveal=""><a class="prog" data-go="programa-derechos" href="#">
+<img alt="" height="1050" loading="lazy" src="https://maisha-site.vercel.app/img/derechos-hero.jpg" width="1400"/>
+<span class="badge"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg></span>
+<div class="body"><span class="stage">En todo el camino</span><h3>Derechos Humanos</h3><p>Educación cívica para que madres y jóvenes conozcan y defiendan sus derechos.</p><span class="go">Conocer →</span></div>
+</a></li></ol></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="impact" data-reveal="fade">
+<span aria-hidden="true" class="mark map"></span>
+<div class="impact-grid">
+<div>
+<p class="eyebrow">#ImpactoMaisha</p>
+<h2 class="h2" data-delay="1" data-reveal="" style="margin-top:12px">Lo que hemos logrado juntos en Kibera</h2>
+<div class="stats">
+<div class="stat" data-delay="2" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="22" cy="7.5" r="4.3"></circle><path class="l" d="M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44"></path><path class="f" d="M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z"></path></svg><b data-count="435" data-suffix="">435</b><strong>Mujeres</strong><p>acompañadas durante su embarazo y postparto.</p></div>
+<div class="stat" data-delay="3" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg><b data-count="133" data-suffix="">133</b><strong>Madres</strong><p>han vivido en el centro de acogida.</p></div>
+<div class="stat" data-delay="4" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b data-count="482" data-suffix="">482</b><strong>Talleres</strong><p>y convivencias realizadas.</p></div>
+<div class="stat" data-delay="5" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z"></path><path class="fs" d="M12 25h6.5l3-5 4 9 3-4H36"></path></svg><b data-count="100" data-suffix="%">100%</b><strong>De las madres</strong><p>continuaron con su embarazo.</p></div>
+</div>
+</div>
+<div class="memo" data-delay="2" data-reveal="right">
+<img alt="Portada de la Memoria 2025" height="1479" src="https://maisha-site.vercel.app/img/memoria-2025.jpg" width="1196"/>
+<p>Testimonios y resultados en nuestra memoria anual.</p>
+<a class="btn btn-donate btn-sm" href="https://b0e00a.filesusr.com/ugd/b0e00a_6677f65832fa480da73c89d214e3fc56.pdf" rel="noopener" target="_blank">Leer Memoria 2025</a>
+</div>
+</div>
+</div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head"><p class="eyebrow" data-reveal="">¡Involúcrate!</p><h2 class="h2" data-delay="1" data-reveal="">Sé parte de la familia Maisha</h2></div>
+<div class="ways">
+<a class="way" data-delay="1" data-go="voluntariado" data-reveal="" href="#"><img alt="" height="782" loading="lazy" src="https://maisha-site.vercel.app/img/voluntaria.jpg" width="766"/><div><p class="eyebrow" style="color:var(--orange)">Voluntariado</p><h3>Viaja a Kenia y sé un puente de esperanza</h3><span class="go">Postular →</span></div></a>
+<a class="way" data-delay="2" data-go="dona" data-reveal="" href="#"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-5.jpg" width="1400"/><div><p class="eyebrow" style="color:var(--orange)">Socios</p><h3>Aporta cada mes</h3><span class="go">Hazte socio →</span></div></a>
+<a class="way" data-delay="3" data-go="market" data-reveal="" href="#"><img alt="" height="958" loading="lazy" src="https://maisha-site.vercel.app/img/market-feria.jpg" width="1280"/><div><p class="eyebrow" style="color:var(--orange)">Tienda</p><h3>The Maisha Market</h3><span class="go">Ir a la tienda →</span></div></a>
+</div>
+</div></section></div><div class="view" data-page="nosotros"><section class="phero"><div class="wrap">
+<div class="phero-grid">
+<div>
+<h1 class="h1">Maisha significa <em>vida</em></h1>
+<p class="lead">Somos una fundación que nace de la colaboración entre Chile y Kenia, comprometida con la dignidad de la persona, para acompañar a mujeres, madres y jóvenes.</p>
+</div>
+<figure class="phero-photo"><img alt="Equipo Maisha junto a madres de Kibera" height="933" src="https://maisha-site.vercel.app/img/historia-equipo.jpg" width="1400"/><span class="hand">Chile ♥ Kenia</span></figure>
+</div>
+</div></section>
+<section class="sec" id="somos"><div class="wrap">
+<div class="g4 about">
+<div class="about-intro">
+<p class="eyebrow">Maisha significa vida</p>
+<h2 class="h2">Nació del encuentro entre <em>Chile</em> y <em>Kenia</em></h2>
+<p class="lead">Con una misión clara: acompañar a mujeres embarazadas para que puedan vivir su embarazo y maternidad con apoyo, seguridad y dignidad. Desde 2019, ambos países trabajan juntos bajo una misma convicción: que ninguna mujer debería enfrentar un embarazo sola y que toda madre merece la oportunidad de construir un futuro mejor para ella y sus hijos.</p>
+</div>
+<div class="qa qa-warm"><svg aria-hidden="true" class="ico qa-ico" viewbox="-4 -4 56 56"><circle class="l" cx="22" cy="7.5" r="4.3"></circle><path class="l" d="M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44"></path><path class="f" d="M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z"></path></svg><h3>¿Para quién?</h3><p><b>Mujeres y jóvenes de Kibera,</b> Nairobi, sin red de apoyo, salud digna ni un espacio seguro donde ser acogidas.</p></div>
+<div class="qa"><svg aria-hidden="true" class="ico qa-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z"></path><path class="fs" d="M12 25h6.5l3-5 4 9 3-4H36"></path></svg><h3>¿Por qué?</h3><p><b>Ninguna madre debería estar sola</b> en el momento más vulnerable de su vida. Cuando una mujer tiene una red que la sostiene, <b>cambia su historia y la de su familia.</b></p></div>
+<div class="qa"><svg aria-hidden="true" class="ico qa-ico" viewbox="-4 -4 56 56"><path class="l" d="M4 30h7l9 5h9a3 3 0 0 0 0-6h-7M24 29l9.5-3.6a3 3 0 0 1 2.2 5.6L24 38H14l-10-4"></path><path class="f" d="M27 22c-4.4-2.9-6.8-5.2-6.8-7.9a3.4 3.4 0 0 1 6.8-1.1 3.4 3.4 0 0 1 6.8 1.1c0 2.7-2.4 5-6.8 7.9z"></path></svg><h3>¿Cómo?</h3><p><b>Acompañamiento cercano y continuo,</b> con equipos locales y voluntarios, porque el cambio real lo construyen quienes viven en el territorio.</p></div>
+<div class="qa qa-warm"><svg aria-hidden="true" class="ico qa-ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg><h3>¿Qué?</h3><p>Fundación Maisha <b>acompaña a mujeres embarazadas, madres y jóvenes en Kenia.</b> Maisha significa vida en suajili, y es exactamente lo que defendemos.</p></div>
+</div>
+<div class="values-wrap">
+<p class="eyebrow">Nuestros valores</p>
+<div class="g4 values">
+<div class="value"><svg aria-hidden="true" class="ico val-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z"></path><path class="fs" d="M12 25h6.5l3-5 4 9 3-4H36"></path></svg><h3>Respeto a la vida</h3><p>Estamos comprometidos con el respeto a la vida y la dignidad de la persona humana.</p></div>
+<div class="value"><svg aria-hidden="true" class="ico val-ico" viewbox="-4 -4 56 56"><path class="l" d="M4 30h7l9 5h9a3 3 0 0 0 0-6h-7M24 29l9.5-3.6a3 3 0 0 1 2.2 5.6L24 38H14l-10-4"></path><path class="f" d="M27 22c-4.4-2.9-6.8-5.2-6.8-7.9a3.4 3.4 0 0 1 6.8-1.1 3.4 3.4 0 0 1 6.8 1.1c0 2.7-2.4 5-6.8 7.9z"></path></svg><h3>Responsabilidad</h3><p>Un acompañamiento concreto a embarazadas, madres y adolescentes que requieren una red de apoyo.</p></div>
+<div class="value"><svg aria-hidden="true" class="ico val-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><h3>Cooperación</h3><p>Trabajamos en equipo, de forma horizontal y apoyándonos en actores locales.</p></div>
+<div class="value"><svg aria-hidden="true" class="ico val-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 6v34M14 42h20M9 12h30M24 6v6"></path><path class="l" d="M9 12 3.5 25a5.5 5.5 0 0 0 11 0zM39 12l-5.5 13a5.5 5.5 0 0 0 11 0z"></path><circle class="f" cx="24" cy="12" r="3.2"></circle></svg><h3>Equidad</h3><p>Igualdad de oportunidades y no discriminación.</p></div>
+</div>
+</div>
+</div></section>
+<section class="sec" id="kibera"><div class="wrap">
+<div class="panel kib">
+<div class="kib-grid">
+<div>
+<div class="kib-head"><svg aria-hidden="true" class="ico kib-ico" viewbox="-4 -4 56 56"><path class="l" d="M3 42 18 18l6 9 5-7 16 22z"></path><path class="f" d="M18 18l-4.6 7.4 2.6 1.8 2.4-2 2.4 2 1.6-1.4z"></path><circle class="f" cx="37" cy="10" r="4"></circle><path class="fs" d="M37 2v1.5M37 16.5V18M29 10h1.5M43.5 10H45M31.3 4.3l1 1M41.7 14.7l1 1M42.7 4.3l-1 1"></path></svg><div><p class="eyebrow">Sobre Kenia</p><h2 class="h2">Kenia</h2></div></div>
+<p class="kib-mean">Su nombre viene del Monte Kenia. En algunas lenguas locales significa <b>“montaña luminosa”</b>.</p>
+<p class="lead" style="margin-top:14px;font-size:1.05rem">Un país del este de África conocido por su variedad de paisajes, animales y personas de 44 etnias.</p>
+<ul class="facts">
+<li><span>Capital</span><b>Nairobi</b></li><li><span>Población</span><b>56,2 millones</b></li>
+<li><span>Superficie</span><b>580.367 km²</b></li><li><span>Idiomas oficiales</span><b>Inglés y suajili</b></li><li><span>Esperanza de vida</span><b>67 años</b></li>
+</ul>
+</div>
+<div>
+<div class="kib-head"><svg aria-hidden="true" class="ico kib-ico" viewbox="-4 -4 56 56"><path class="l" d="M15 42V33M33 42V35M3 42h42"></path><path class="f" d="M15 6 6 22h4.5L5 33h20l-5.5-11H24z"></path><path class="l" d="M33 12l-8 13h4l-5 10h18l-5-10h4z"></path></svg><div><p class="eyebrow">Sobre Kibera</p><h2 class="h2">Kibera</h2></div></div>
+<p class="kib-mean">Su nombre significa <b>“bosque”</b> o <b>“jungla”</b>.</p>
+<p class="lead" style="margin-top:14px;font-size:1.05rem">El slum más grande de Kenia y el segundo de África: una población informal en los suburbios de Nairobi con escaso acceso a servicios básicos.</p>
+<ul class="facts">
+<li><span>Densidad</span><b>+2.000 personas por hectárea</b></li><li><span>Ubicación</span><b>Suburbios de Nairobi</b></li><li><span>Donde trabajamos</span><b>Centro de acogida Maisha</b></li>
+</ul>
+</div>
+</div>
+<div class="kib-photos"><img alt="Techos de zinc de Kibera" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/kibera-techos.jpg" width="1400"/><img alt="Calle comercial en Kibera" height="852" loading="lazy" src="https://maisha-site.vercel.app/img/kibera.jpg" width="1280"/></div>
+</div>
+</div></section>
+<section class="sec" id="memorias"><div class="wrap">
+<div class="panel" style="padding:48px">
+<div class="memos">
+<img alt="Portada de la Memoria 2025" height="1479" src="https://maisha-site.vercel.app/img/memoria-2025.jpg" width="1196"/>
+<div>
+<p class="eyebrow">Memorias</p>
+<h2 class="h2" style="margin-top:12px">#ImpactoMaisha</h2>
+<p class="lead" style="margin-top:14px">Nuestra memoria anual 2025 reúne el impacto de la fundación, testimonios y el trabajo de estos años.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-navy" href="https://b0e00a.filesusr.com/ugd/b0e00a_6677f65832fa480da73c89d214e3fc56.pdf" rel="noopener" target="_blank">Leer en español</a><a class="btn btn-line" href="https://b0e00a.filesusr.com/ugd/b0e00a_74d05944a801482ab61b5788d00f0738.pdf" rel="noopener" target="_blank">Read in English</a></div>
+<p style="margin-top:36px;font-weight:600">Agenda 2030</p>
+<p style="color:var(--muted);font-size:.95rem">Con nuestras acciones contribuimos a estos Objetivos de Desarrollo Sostenible de la ONU.</p>
+<ul class="ods"><li aria-describedby="ods-1" style="background:#E5243B" tabindex="0">1<span class="tip" id="ods-1" role="tooltip"><b>ODS 1 · Fin de la pobreza</b>Poner fin a la pobreza en todas sus formas en todo el mundo.<em>En Maisha: Acompañamos a madres de Kibera, uno de los asentamientos informales más grandes de África.</em></span></li><li aria-describedby="ods-3" style="background:#4C9F38" tabindex="0">3<span class="tip" id="ods-3" role="tooltip"><b>ODS 3 · Salud y bienestar</b>Garantizar una vida sana y promover el bienestar para todos en todas las edades.<em>En Maisha: Controles prenatales, atención del parto y salud mental para madres y recién nacidos.</em></span></li><li aria-describedby="ods-5" style="background:#FF3A21" tabindex="0">5<span class="tip" id="ods-5" role="tooltip"><b>ODS 5 · Igualdad de género</b>Lograr la igualdad entre los géneros y empoderar a todas las mujeres y las niñas.<em>En Maisha: Educación y herramientas para que mujeres y niñas decidan sobre su vida.</em></span></li><li aria-describedby="ods-8" style="background:#A21942" tabindex="0">8<span class="tip" id="ods-8" role="tooltip"><b>ODS 8 · Trabajo decente y crecimiento económico</b>Promover el crecimiento económico inclusivo, el empleo pleno y productivo y el trabajo decente para todos.<em>En Maisha: Capacitación en oficios, finanzas y emprendimiento en el programa de Sustentabilidad.</em></span></li><li aria-describedby="ods-10" style="background:#DD1367" tabindex="0">10<span class="tip" id="ods-10" role="tooltip"><b>ODS 10 · Reducción de las desigualdades</b>Reducir la desigualdad en los países y entre ellos.<em>En Maisha: Acceso a salud, educación y oportunidades para quienes viven en los slums de Nairobi.</em></span></li><li aria-describedby="ods-13" style="background:#3F7E44" tabindex="0">13<span class="tip" id="ods-13" role="tooltip"><b>ODS 13 · Acción por el clima</b>Adoptar medidas urgentes para combatir el cambio climático y sus efectos.<em>En Maisha: Toallas higiénicas reutilizables con Menstruación Sin Reglas: informada, ecológica y accesible.</em></span></li><li aria-describedby="ods-16" style="background:#00689D" tabindex="0">16<span class="tip" id="ods-16" role="tooltip"><b>ODS 16 · Paz, justicia e instituciones sólidas</b>Promover sociedades pacíficas e inclusivas y facilitar el acceso a la justicia para todos.<em>En Maisha: Formación en Derechos Humanos y Educación Cívica junto a la Universidad de Strathmore.</em></span></li><li aria-describedby="ods-17" style="background:#19486A" tabindex="0">17<span class="tip" id="ods-17" role="tooltip"><b>ODS 17 · Alianzas para lograr los objetivos</b>Fortalecer las alianzas mundiales para el desarrollo sostenible.<em>En Maisha: Trabajamos con AIEP, Teen STAR, TotoCareBox, ReaMedica, Amref y Fundación Kianda.</em></span></li></ul>
+</div>
+</div>
+</div>
+</div></section>
+<section class="sec tight"><div class="wrap">
+<p class="eyebrow" style="margin-bottom:26px">Alianzas por el mundo</p>
+<div class="allies" data-reveal="fade">
+<span aria-label="AIEP" class="mark" role="img" style="-webkit-mask-image:url(https://maisha-site.vercel.app/img/logo-aiep.png);mask-image:url(https://maisha-site.vercel.app/img/logo-aiep.png)"></span>
+<span aria-label="TotoCareBox" class="mark" role="img" style="-webkit-mask-image:url(https://maisha-site.vercel.app/img/logo-totocarebox.png);mask-image:url(https://maisha-site.vercel.app/img/logo-totocarebox.png)"></span>
+<span aria-label="Teen STAR" class="mark" role="img" style="-webkit-mask-image:url(https://maisha-site.vercel.app/img/logo-teenstar.png);mask-image:url(https://maisha-site.vercel.app/img/logo-teenstar.png)"></span>
+<span aria-label="ReaMedica Health" class="mark" role="img" style="-webkit-mask-image:url(https://maisha-site.vercel.app/img/logo-reamedica.png);mask-image:url(https://maisha-site.vercel.app/img/logo-reamedica.png)"></span>
+<span class="amref">amref<small>health africa</small></span>
+</div>
+</div></section></div><div class="view" data-page="historia"><section class="phero"><div class="wrap phero-grid">
+<div><p class="eyebrow" style="margin-bottom:14px">Nuestra historia</p><h1 class="h1">Maisha nació en el corazón de <em>Kibera</em></h1><p class="lead">Desde 2009, cuando Mama Domitila empezó a acompañar a mujeres embarazadas en su población, hasta hoy.</p></div>
+<figure class="phero-photo"><img alt="" src="https://maisha-site.vercel.app/img/historia-2009.jpg"/><span class="hand">Desde 2009</span></figure>
+</div></section>
+<section class="sec" id="historia" style="padding-top:20px"><div class="wrap">
+<div class="g4 hist-head">
+<div class="span2"><p class="eyebrow">Nuestra historia</p><h2 class="h2" style="margin-top:12px">Maisha nació en el corazón de <em>Kibera</em></h2></div>
+<p class="lead span2">Mama Domitila Ayot veía cómo muchas mujeres y adolescentes de su población quedaban embarazadas con escaso o nada de apoyo, en condiciones de pobreza extrema. Decidió aportar con lo poco que podía entregar.</p>
+</div>
+<ol class="timeline"><li class="tl"><div class="txt"><span class="yr">2009</span><h3>El Centro de Esperanza Edel Quinn</h3><p>Mama Domitila recortó papeles con su número de teléfono y los pegó por Kibera, esperando que quien buscara un hombro donde apoyarse pudiera recurrir a ella. Así nació el Centro de Esperanza Edel Quinn, dedicado a embarazos en crisis.</p></div><img alt="" height="746" loading="lazy" src="https://maisha-site.vercel.app/img/historia-2009.jpg" width="1111"/></li><li class="tl"><div class="txt"><span class="yr">2015</span><h3>Cinco chilenos en Kenia</h3><p>Un grupo de voluntarios chilenos en un hospital de bajos recursos se cruzó con esta pequeña gran iniciativa local y decidió convertirse en una verdadera red de apoyo.</p></div><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/historia-fundadores.jpg" width="1400"/></li><li class="tl"><div class="txt"><span class="yr">2016</span><h3>Nace Maisha</h3><p>En alianza con Edel Quinn Centre se forma Maisha, que en suajili significa vida.</p></div><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/historia-chile.jpg" width="1400"/></li><li class="tl solo"><div class="txt"><span class="yr">2017</span><h3>Fundación en Chile</h3><p>Maisha se constituye legalmente en Chile como fundación sin fines de lucro operativa en el extranjero.</p></div></li><li class="tl"><div class="txt"><span class="yr">2019</span><h3>Nuevo centro de acogida</h3><p>Se adopta la figura de CBO en Kenia y se inaugura el nuevo centro de acogida para madres junto a la organización África Digna.</p></div><img alt="" height="935" loading="lazy" src="https://maisha-site.vercel.app/img/historia-2019.jpg" width="1400"/></li><li class="tl solo"><div class="txt"><span class="yr">2020</span><h3>Cuatro programas</h3><p>Se consolidan los programas de acogida, salud, educación sexual y sustentabilidad.</p></div></li><li class="tl"><div class="txt"><span class="yr">2022</span><h3>Profesionalización</h3><p>El equipo en Chile y Kenia se profesionaliza, y The Maisha Market se constituye legalmente como tienda solidaria.</p></div><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/historia-equipo.jpg" width="1400"/></li><li class="tl"><div class="txt"><span class="yr">2026</span><h3>Nuevas caras e ideas</h3><p>Comenzamos el año con nuevo directorio. El sueño de un Maisha Chile y la casa propia se va haciendo realidad.</p></div><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/comunidad.jpg" width="1400"/></li></ol>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div data-reveal="fade"><a aria-label="Ver video: El inicio de Maisha, hasta hoy" class="vfeature" data-video="Xfwcl9_sG_Q" href="https://www.youtube.com/watch?v=Xfwcl9_sG_Q" rel="noopener" target="_blank"><img alt="" height="360" loading="lazy" src="https://maisha-site.vercel.app/img/videos/Xfwcl9_sG_Q.jpg" width="628"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span><span class="vtext"><span class="eyebrow">Conoce nuestra historia</span><b>El inicio de Maisha, hasta hoy</b><span>Fernanda junto a un grupo de chilenos viajaron a Kenia en 2015 y se comprometieron con una iniciativa local. Así nació Fundación Maisha.</span></span></a></div>
+<p class="vmore" data-reveal="fade"><a class="link" data-go="equipo" href="#">Ver más videos de Maisha en los medios →</a></p>
+</div></section></div><div class="view" data-page="equipo"><section class="phero"><div class="wrap phero-grid">
+<div><p class="eyebrow" style="margin-bottom:14px">Equipo</p><h1 class="h1">Las personas detrás de <em>Maisha</em></h1><p class="lead">Un equipo entre Chile y Kenia: directorio, coordinación en terreno y asesores de cada programa.</p></div>
+<figure class="phero-photo"><img alt="" src="https://maisha-site.vercel.app/img/historia-equipo.jpg"/><span class="hand">Chile ♥ Kenia</span></figure>
+</div></section>
+<section class="sec" id="equipo" style="padding-top:20px"><div class="wrap">
+<div class="head" style="margin-bottom:10px"><p class="eyebrow">Equipo</p><h2 class="h2">Las personas detrás de Maisha</h2></div>
+<p class="team-h">Directorio</p><div class="team"><figure class="member"><div class="ph"><img alt="Domtila Ayot" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/domtila.jpg" width="480"/></div><figcaption><b>Domtila Ayot</b><span>Cofundadora y Directora</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Mª Antonia Villablanca" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/villablanca.jpg" width="480"/></div><figcaption><b>Mª Antonia Villablanca</b><span>Cofundadora y Directora</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Fernanda Almarza" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/almarza.jpg" width="480"/></div><figcaption><b>Fernanda Almarza</b><span>Cofundadora y Directora</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Wenceslao Zegers" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/zegers.jpg" width="480"/></div><figcaption><b>Wenceslao Zegers</b><span>Cofundador y Director</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Sebastián Frías" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/frias.jpg" width="480"/></div><figcaption><b>Sebastián Frías</b><span>Cofundador</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Julián Álvarez" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/alvarez.jpg" width="480"/></div><figcaption><b>Julián Álvarez</b><span>Cofundador</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Christine Chassin-Trubert" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/chassin.jpg" width="480"/></div><figcaption><b>Christine Chassin-Trubert</b><span>Directora</span></figcaption></figure></div><p class="team-h">Equipo</p><div class="team"><figure class="member"><div class="ph"><img alt="Rocío Rivero" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/rivero.jpg" width="480"/></div><figcaption><b>Rocío Rivero</b><span>Directora Ejecutiva</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Verónica Córdova" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/cordova.jpg" width="480"/></div><figcaption><b>Verónica Córdova</b><span>Coordinación de Operaciones en Kenia</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Montana Njaaga" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/montana.jpg" width="480"/></div><figcaption><b>Montana Njaaga</b><span>Coordinadora de Operaciones en Kenia</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Bernardita Sanhueza" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/sanhueza.jpg" width="480"/></div><figcaption><b>Bernardita Sanhueza</b><span>Coordinación de Voluntariado</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Rosario Mozó" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/mozo.jpg" width="480"/></div><figcaption><b>Rosario Mozó</b><span>Socios</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Consuelo Gutiérrez" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/gutierrez.jpg" width="480"/></div><figcaption><b>Consuelo Gutiérrez</b><span>The Maisha Market</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Florencia Torrejón" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/torrejon.jpg" width="480"/></div><figcaption><b>Florencia Torrejón</b><span>Ventas The Maisha Market</span></figcaption></figure></div><p class="team-h">Asesores</p><div class="team"><figure class="member"><div class="ph"><img alt="Cristina Alonso" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/alonso.jpg" width="480"/></div><figcaption><b>Cristina Alonso</b><span>Programa de Salud</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Rosario Larraín" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/larrain.jpg" width="480"/></div><figcaption><b>Rosario Larraín</b><span>Programa de Acogida</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Manuela Kawas" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/kawas.jpg" width="480"/></div><figcaption><b>Manuela Kawas</b><span>Programa de Sustentabilidad</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Nicole Espinoza" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/espinoza.jpg" width="480"/></div><figcaption><b>Nicole Espinoza</b><span>Programa de Educación Sexual</span></figcaption></figure><figure class="member"><div class="ph"><img alt="Francisco Cáceres" height="480" loading="lazy" src="https://maisha-site.vercel.app/img/equipo/caceres.jpg" width="480"/></div><figcaption><b>Francisco Cáceres</b><span>Psicólogo, Voluntariado</span></figcaption></figure></div>
+</div></section>
+<section class="sec" id="medios" style="padding-top:20px"><div class="wrap">
+<div class="g4 hist-head" style="margin-bottom:40px">
+<div class="span2"><p class="eyebrow">Maisha en los medios</p><h2 class="h2" style="margin-top:12px">Nuestra historia, <em>en video</em></h2></div>
+<p class="lead span2">Reportajes, documentales y entrevistas que cuentan cómo nació Maisha y quiénes la hacen posible.</p>
+</div>
+<div class="vgrid"><a aria-label="Ver video: El inicio de Maisha, hasta hoy" class="vcard" data-video="Xfwcl9_sG_Q" href="https://www.youtube.com/watch?v=Xfwcl9_sG_Q" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="360" loading="lazy" src="https://maisha-site.vercel.app/img/videos/Xfwcl9_sG_Q.jpg" width="628"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">Fundación Maisha</span><b>El inicio de Maisha, hasta hoy</b><span>Fernanda junto a un grupo de chilenos viajaron a Kenia en 2015 y se comprometieron con una iniciativa local. Así nació Fundación Maisha.</span></span></a><a aria-label="Ver video: La campeona Provida" class="vcard" data-video="n8yXzrLkWOE" href="https://www.youtube.com/watch?v=n8yXzrLkWOE" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="720" loading="lazy" src="https://maisha-site.vercel.app/img/videos/n8yXzrLkWOE.jpg" width="1280"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">BARN Short Docs</span><b>La campeona Provida</b><span>La historia de Domtila Ayot, el corazón y motor de Maisha.</span></span></a><a aria-label="Ver video: Mi lugar en el mundo" class="vcard" data-video="Gam48_L3OrU" href="https://www.youtube.com/watch?v=Gam48_L3OrU" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="720" loading="lazy" src="https://maisha-site.vercel.app/img/videos/Gam48_L3OrU.jpg" width="1280"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">Capítulo 2</span><b>Mi lugar en el mundo</b><span>Fernanda es enfermera y vive en Nairobi. Desde hace 7 años acompaña a mujeres embarazadas con partos dignos y sin violencia obstétrica.</span></span></a><a aria-label="Ver video: Siempre hay un chileno" class="vcard" data-video="baW57_EZH1M" href="https://www.youtube.com/watch?v=baW57_EZH1M" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="720" loading="lazy" src="https://maisha-site.vercel.app/img/videos/baW57_EZH1M.jpg" width="1280"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">Sinopsis</span><b>Siempre hay un chileno</b><span>Sinopsis de nuestra historia en el capítulo de Siempre hay un Chileno en Nairobi.</span></span></a><a aria-label="Ver video: Una chilena en Nairobi" class="vcard" data-video="DWMm_LqEFuI" href="https://www.youtube.com/watch?v=DWMm_LqEFuI" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="720" loading="lazy" src="https://maisha-site.vercel.app/img/videos/DWMm_LqEFuI.jpg" width="1280"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">Capítulo completo</span><b>Una chilena en Nairobi</b><span>Capítulo completo de Siempre hay un Chileno en Nairobi. Maisha aparece en el minuto 19:00.</span></span></a><a aria-label="Ver video: Desconocidos TV" class="vcard" data-video="KAhoDj_Bq88" href="https://www.youtube.com/watch?v=KAhoDj_Bq88" rel="noopener" target="_blank"><span class="vthumb"><img alt="" height="720" loading="lazy" src="https://maisha-site.vercel.app/img/videos/KAhoDj_Bq88.jpg" width="1280"/><span aria-hidden="true" class="play"><svg viewbox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" transform="translate(-1.6 0)"></path></svg></span></span><span class="vbody"><span class="vtag">Capítulo 87</span><b>Desconocidos TV</b><span>Sebastián y Wenceslao, médicos y cofundadores de Maisha, cuentan su experiencia.</span></span></a></div>
+</div></section></div><div class="view" data-page="voluntariado"><section class="phero"><div class="wrap phero-grid">
+<div>
+<h1 class="h1">Involúcrate y sé <em>voluntario</em></h1>
+<p class="lead">En Maisha trabajamos por el bienestar de mujeres embarazadas en contextos vulnerables en Kenia. Junto a voluntarios y socios entregamos herramientas, cuidado y espacios seguros para proteger la dignidad de cada mujer.</p>
+<div class="phero-cta"><a class="btn btn-donate">Postular</a><a class="btn btn-line">Boletín voluntarios</a></div>
+</div>
+<figure class="phero-photo"><img alt="Voluntaria de Maisha junto a madres del taller de costura" height="782" src="https://maisha-site.vercel.app/img/voluntaria.jpg" width="766"/><span class="hand">Voluntaria 2025</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="grid-2">
+<div><p class="eyebrow">Por qué sumarte</p><h2 class="h2" style="margin-top:12px">Un puente de esperanza</h2></div>
+<p class="lead">Al unirte, tu dedicación ayuda a estas mujeres a descubrir su potencial, empoderarse y construir un futuro mejor para ellas y sus familias. Puedes aportar desde la salud, la educación, la psicología, el diseño o cualquier otra área.</p>
+</div>
+</div></section>
+<section class="sec" id="boletin" style="padding-top:20px"><div class="wrap">
+<div class="head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a Kibera</h2></div>
+<ol class="steps">
+<li><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link">Descargar boletín →</a></li>
+<li><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link">Ir al formulario →</a></li>
+<li><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p></li>
+</ol>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="gallery">
+<img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/voluntariado-1.jpg" width="1400"/><img alt="" height="979" loading="lazy" src="https://maisha-site.vercel.app/img/voluntariado-2.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-testimonio.jpg" width="1400"/>
+</div></div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Dominga Acosta" height="569" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/dominga-acosta.jpg" width="487"/>
+<blockquote><p>Maisha no solo acompaña embarazos; acompaña vidas. Ser parte de este proceso, aunque sea por unos meses, es algo que llevaré siempre conmigo. Asante sana, Maisha, por enseñarme tanto durante este tiempo.</p><cite><strong>Dominga Acosta</strong>Voluntaria de Sustentabilidad · Memoria 2025</cite></blockquote>
+</div></section>
+<section class="sec"><div class="wrap qsolo"><blockquote><p>Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.</p><cite><strong>Antonia Robert</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></section>
+<section class="sec" id="postular" style="padding-top:20px"><div class="wrap">
+<div class="panel vform">
+<img alt="Grupo de voluntarios Maisha con la bandera de la fundación" height="933" src="https://maisha-site.vercel.app/img/voluntariado-3.jpg" width="1400"/>
+<form data-demo="">
+<h2 class="h2">Quiero ser voluntario</h2>
+<p class="lead" style="margin:10px 0 26px;font-size:1.05rem">Introduce tus datos y nos pondremos en contacto contigo. ¡Estamos muy felices de que quieras ser parte de la familia Maisha!</p>
+<div class="form-grid">
+<div class="field"><label for="v-nombre">Nombre</label><input id="v-nombre" required=""/></div>
+<div class="field"><label for="v-apellido">Apellidos</label><input id="v-apellido"/></div>
+<div class="field full"><label for="v-email">Email</label><input id="v-email" required="" type="email"/></div>
+<div class="field full"><label for="v-area">Interesado en</label><select id="v-area"><option>Acogida</option><option>Salud</option><option>Educación Sexual</option><option>Sustentabilidad</option><option>Derechos Humanos</option><option>Otro</option></select></div>
+<div class="field full"><label for="v-msg">Mensaje</label><textarea id="v-msg" required=""></textarea></div>
+<div class="full"><button class="btn btn-donate" type="submit">Enviar postulación</button></div>
+<p class="ok-msg full" hidden="">¡Gracias! Te escribiremos a la brevedad.</p>
+</div>
+</form>
+</div>
+</div></section></div><div class="view" data-page="dona"><section class="dona-top"><div class="wrap dona-grid">
+<div>
+<h1 class="h1">Ayúdanos a acompañar a <em>más madres</em></h1>
+<p class="lead" style="margin-top:20px">Tu aporte sostiene el centro de acogida, los controles de salud y los talleres en Kibera. Puedes hacerte socio con un aporte mensual o hacer una donación única.</p>
+<figure style="margin-top:34px"><img alt="Campaña 10 mujeres, 10 historias, 10 vidas para el 2027" height="653" src="https://maisha-site.vercel.app/img/campana-2027.jpg" style="width:100%;border-radius:var(--r)" width="1400"/></figure>
+</div>
+<div id="socio">
+<div aria-label="Tipo de aporte" class="tabs" role="tablist">
+<button aria-selected="true" data-tab="mensual" role="tab" type="button">Hazte socio</button>
+<button aria-selected="false" data-tab="unico" role="tab" type="button">Aporte único</button>
+</div>
+<form class="card dcard" id="mensual" role="tabpanel">
+<h2 style="font-size:var(--step-2)">Aporte mensual</h2>
+<div aria-label="Monto mensual" class="amounts" role="group">
+<button data-amt="10000" type="button">$10.000</button><button data-amt="25000" type="button">$25.000</button><button data-amt="100000" type="button">$100.000</button><button data-amt="other" type="button">Otro</button>
+</div>
+<input aria-label="Otro monto" class="field" hidden="" id="d-other" inputmode="numeric" placeholder="Escribe un monto en pesos" style="font:inherit;padding:.85em 1em;border:1.5px solid var(--orange);border-radius:12px;background:var(--card);color:var(--ink)"/>
+<p class="equiv" id="d-eq"></p>
+<div class="form-grid">
+<div class="field"><label for="d-name">Nombre</label><input id="d-name" required=""/></div>
+<div class="field"><label for="d-mail">Email</label><input id="d-mail" required="" type="email"/></div>
+</div>
+<button class="btn btn-donate" id="d-go" type="submit">Hacerme socio</button>
+<p class="ok-msg" hidden="" id="d-ok">Prototipo: aquí se abre el pago mensual (Webpay / Flow).</p>
+<p class="small">¿Vives fuera de Chile? Suscríbete como socio en moneda internacional a través de <b>PayPal</b>.</p>
+</form>
+<div class="card dcard" hidden="" id="unico" role="tabpanel">
+<h2 style="font-size:var(--step-2)">Donación única</h2>
+<div class="methods">
+<div class="method"><h3>Transferencia electrónica</h3>
+<div class="bank">
+<span>Nombre</span><b>Fundación Maisha</b><button class="copy" data-copy="Fundación Maisha" type="button">Copiar</button>
+<span>Banco</span><b>BCI · Cuenta corriente</b><span></span>
+<span>N° cuenta</span><b>28988957</b><button class="copy" data-copy="28988957" type="button">Copiar</button>
+<span>RUT</span><b>65.142.454-2</b><button class="copy" data-copy="65.142.454-2" type="button">Copiar</button>
+<span>Email</span><b>donaciones@fundacionmaisha.com</b><button class="copy" data-copy="donaciones@fundacionmaisha.com" type="button">Copiar</button>
+</div>
+</div>
+<div class="method"><h3>Tarjeta de crédito o débito</h3><p>Visa, Mastercard y Redcompra a través de Webpay.</p><a class="btn btn-navy btn-sm" style="justify-self:start;margin-top:6px">Pagar con tarjeta</a></div>
+<div class="method"><h3>Desde Kenia · M-Pesa</h3><p>Lipa na M-Pesa · Till Number <b style="color:var(--ink)">9560405</b></p></div>
+<div class="method"><h3>Desde otros países · PayPal</h3><p>Donaciones en moneda internacional.</p></div>
+</div>
+</div>
+</div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="panel give">
+<div><p class="eyebrow">Hazte socio</p><h2 class="h2" style="margin-top:10px">Un aporte mensual, todo el año</h2>
+<p class="lead" style="margin-top:12px;font-size:1.05rem">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige el monto que te acomode y escríbenos para inscribirte.</p></div>
+<div class="bank"><span>Aporte</span><b>$10.000 · $25.000 · $100.000 al mes</b><span></span>
+<span>Inscripción</span><b>donaciones@fundacionmaisha.com</b><button class="copy" data-copy="donaciones@fundacionmaisha.com" type="button">Copiar</button>
+<span>Desde el extranjero</span><b>PayPal, en moneda internacional</b><span></span></div>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Tu aporte en Kibera</p><h2 class="h2">¿Qué podemos hacer con tus aportes?</h2></div>
+<div class="what">
+<div class="card"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-3.jpg" width="1400"/><div><b>$10.000</b><p>Una ecografía: ver al bebé por primera vez.</p></div></div>
+<div class="card"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-4.jpg" width="1400"/><div><b>$25.000</b><p>Un control prenatal: un embarazo acompañado, mes a mes.</p></div></div>
+<div class="card"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-2.jpg" width="1400"/><div><b>$250.000</b><p>Una atención de parto segura, acompañada y digna.</p></div></div>
+<div class="card"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-2.jpg" width="1400"/><div><b>$1.000.000</b><p>La acogida completa de una Madre Maisha, del embarazo al postparto.</p></div></div>
+</div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="impact" data-reveal="fade">
+<span aria-hidden="true" class="mark map"></span>
+<div class="impact-grid">
+<div>
+<p class="eyebrow">#ImpactoMaisha</p>
+<h2 class="h2" data-delay="1" data-reveal="" style="margin-top:12px">Lo que hemos logrado juntos en Kibera</h2>
+<div class="stats">
+<div class="stat" data-delay="2" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="22" cy="7.5" r="4.3"></circle><path class="l" d="M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44"></path><path class="f" d="M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z"></path></svg><b data-count="435" data-suffix="">435</b><strong>Mujeres</strong><p>acompañadas durante su embarazo y postparto.</p></div>
+<div class="stat" data-delay="3" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg><b data-count="133" data-suffix="">133</b><strong>Madres</strong><p>han vivido en el centro de acogida.</p></div>
+<div class="stat" data-delay="4" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b data-count="482" data-suffix="">482</b><strong>Talleres</strong><p>y convivencias realizadas.</p></div>
+<div class="stat" data-delay="5" data-reveal=""><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z"></path><path class="fs" d="M12 25h6.5l3-5 4 9 3-4H36"></path></svg><b data-count="100" data-suffix="%">100%</b><strong>De las madres</strong><p>continuaron con su embarazo.</p></div>
+</div>
+</div>
+<div class="memo" data-delay="2" data-reveal="right">
+<img alt="Portada de la Memoria 2025" height="1479" src="https://maisha-site.vercel.app/img/memoria-2025.jpg" width="1196"/>
+<p>Testimonios y resultados en nuestra memoria anual.</p>
+<a class="btn btn-donate btn-sm" href="https://b0e00a.filesusr.com/ugd/b0e00a_6677f65832fa480da73c89d214e3fc56.pdf" rel="noopener" target="_blank">Leer Memoria 2025</a>
+</div>
+</div>
+</div>
+</div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Mitchel Auma" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/mitchel-auma.jpg"/>
+<blockquote><p>Gracias por encargarse de mis gastos del hospital. Tuve una cesárea y agradecí mucho que me ayudaran con todos los gastos. ¡Gracias a Dios estoy viva!</p><cite><strong>Mitchel Auma</strong>Madre Maisha, mamá de Velt · Memoria 2025</cite></blockquote>
+</div></section></div><div class="view" data-page="programa-acogida"><section class="phero"><div class="wrap phero-grid">
+<div>
+<p class="prog-tag"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg><span>Programa Acogida · Al llegar</span></p>
+<h1 class="h1">Nadie debería vivir su embarazo sola</h1>
+<p class="lead">Mediante nuestro programa de acogida brindamos acompañamiento integral a embarazadas en crisis durante el embarazo y el postparto.</p>
+<div class="phero-cta"><a class="btn btn-donate" data-go="dona" href="#">Apoyar este programa</a><a class="btn btn-line" data-go="voluntariado" href="#">Ser voluntario</a></div>
+</div>
+<figure class="phero-photo"><img alt="Programa Acogida de Fundación Maisha" height="933" src="https://maisha-site.vercel.app/img/acogida-hero.jpg" width="1400"/><span class="hand">Karibu, mamá</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Acompañamiento 24/7</h3><p>Apoyo telefónico permanente, visitas domiciliarias y un hogar temporal para madres que no cuentan con una red de apoyo.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Necesidades básicas</h3><p>Entregamos insumos, alimentación y cuidado a cada mujer y a su recién nacido.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Comunidad</h3><p>Organizamos encuentros de madres con la comunidad local y con la red de voluntarios Maisha en terreno.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Acogida en cifras</h2>
+<div class="stats"><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="22" cy="7.5" r="4.3"></circle><path class="l" d="M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44"></path><path class="f" d="M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z"></path></svg><b>435</b><strong>Mujeres</strong><p>han recibido acompañamiento durante su embarazo y postparto.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M15 7h-4a3 3 0 0 0-3 3.3C9.4 27 21 38.6 37.7 40a3 3 0 0 0 3.3-3v-4l-8-3.2-3.6 3.6A24 24 0 0 1 18.6 22.6l3.6-3.6L19 11z"></path><path class="fs" d="M29 6.5A12.5 12.5 0 0 1 41.5 19M29 13a6 6 0 0 1 6 6"></path></svg><b>232</b><strong>Con apoyo telefónico</strong><p>han recibido asistencia de nuestro equipo local en Kenia.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg><b>133</b><strong>Madres indoor</strong><p>han vivido temporalmente en el centro de acogida Maisha.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M5 26 18 15l13 11v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"></path><path class="f" d="M18 37c-3.6-2.4-5.6-4.3-5.6-6.5a2.8 2.8 0 0 1 5.6-.9 2.8 2.8 0 0 1 5.6.9c0 2.2-2 4.1-5.6 6.5z"></path><path class="f" d="M37 5a6.5 6.5 0 0 0-6.5 6.5c0 5 6.5 11.5 6.5 11.5s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 37 5z"></path><circle cx="37" cy="11.5" fill="#fff" r="2.4"></circle></svg><b>48</b><strong>Madres outdoor</strong><p>acompañadas y visitadas regularmente en su casa.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M7 19h34v7H7zM10 26h28v16H10zM24 19v23"></path><path class="f" d="M24 19c-2.7-6.3-11.5-8-11-2.3.3 3 6 2.3 11 2.3zM24 19c2.7-6.3 11.5-8 11-2.3-.3 3-6 2.3-11 2.3z"></path></svg><b>136</b><strong>Toto Care Box</strong><p>donadas, con un ajuar completo para los primeros meses.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z"></path><path class="fs" d="M12 25h6.5l3-5 4 9 3-4H36"></path></svg><b>100%</b><strong>Continuó su embarazo</strong><p>de las madres acompañadas por el programa.</p></div></div>
+</div></div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Jacinta Fernández" height="560" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/jacinta-fernandez.jpg" width="386"/>
+<blockquote><p>Ver cómo confiaban en mí, cómo me contaban de ellas y de sus vidas, y cómo compartíamos tristezas y alegrías fue, lejos, lo más significativo para mí. Creo que eso es lo que hace tan especial ser voluntaria de acogida: te permite una cercanía con todas las mamás de la casa en lo cotidiano.</p><cite><strong>Jacinta Fernández</strong>Voluntaria de Acogida · Memoria 2025</cite></blockquote>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head" style="margin-bottom:28px"><p class="eyebrow">Galería</p><h2 class="h2">En terreno</h2></div>
+<div class="gallery"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-1.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-2.jpg" width="1400"/><img alt="" height="1400" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-3.jpg" width="933"/></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="panel cta-card">
+<div><h2 class="h2">Ayúdanos a que más madres lleguen a acogida</h2><p>Con un aporte mensual sostienes el trabajo en Kibera durante todo el año.</p></div>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Hazte socio</a><a class="btn btn-line" data-go="dona" href="#">Aporte único</a></div>
+</div>
+<p class="eyebrow" style="margin:56px 0 18px">Otros programas</p>
+<div class="others"><a class="other" data-go="programa-salud" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg></span><div><b>Salud</b><span>Embarazo y parto</span></div></a><a class="other" data-go="programa-educacion" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg></span><div><b>Educación Sexual</b><span>Crianza</span></div></a><a class="other" data-go="programa-sustentabilidad" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg></span><div><b>Sustentabilidad</b><span>Autonomía</span></div></a><a class="other" data-go="programa-derechos" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg></span><div><b>Derechos Humanos</b><span>En todo el camino</span></div></a></div>
+</div></section></div><div class="view" data-page="programa-salud"><section class="phero"><div class="wrap phero-grid">
+<div>
+<p class="prog-tag"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg><span>Programa Salud · Embarazo y parto</span></p>
+<h1 class="h1">Atención digna antes, durante y después del parto</h1>
+<p class="lead">A través de nuestro programa de salud velamos por que las madres y sus hijos reciban atención sanitaria antes, durante y después del parto.</p>
+<div class="phero-cta"><a class="btn btn-donate" data-go="dona" href="#">Apoyar este programa</a><a class="btn btn-line" data-go="voluntariado" href="#">Ser voluntario</a></div>
+</div>
+<figure class="phero-photo"><img alt="Programa Salud de Fundación Maisha" height="933" src="https://maisha-site.vercel.app/img/salud-hero.jpg" width="1400"/><span class="hand">Partos dignos</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Control y parto</h3><p>Ofrecemos controles prenatales, atención del parto y consejería en lactancia materna.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Seguimiento en casa</h3><p>Acompañamos a madres y recién nacidos con visitas domiciliarias continuas.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Capacidades locales</h3><p>Educamos y capacitamos al personal de salud local para potenciar habilidades en la propia comunidad.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Salud en cifras</h2>
+<div class="stats"><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="f" d="M24 5s-12 13.5-12 22a12 12 0 0 0 24 0C36 18.5 24 5 24 5z"></path><path class="fs-w" d="M18.5 28a5.5 5.5 0 0 0 5.5 5.5"></path></svg><b>100%</b><strong>Lactancia materna</strong><p>exclusiva durante los primeros meses.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle></svg><b>895</b><strong>Controles prenatales</strong><p>a Madres Maisha, y 5.244 a madres de otras comunidades.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="24" cy="14" r="7"></circle><path class="f" d="M14 30a10 10 0 0 1 20 0v6a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z"></path><path class="l" d="M21 13.5h.01M27 13.5h.01M22 17.5c1.2.8 2.8.8 4 0"></path></svg><b>463</b><strong>Partos atendidos</strong><p>120 de Madres Maisha y 343 de madres de otras comunidades.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><rect class="l" height="27" rx="3" width="38" x="5" y="6"></rect><path class="l" d="M18 42h12M24 33v9"></path><path class="f" d="M20 14a6 6 0 1 1 1.5 11.8c-2.8.6-5-1.4-5-4 0-1.7 1-2.6 1-4.3 0-1.6.9-3 2.5-3.5z"></path></svg><b>276</b><strong>Ecografías</strong><p>obstétricas realizadas a Madres Maisha.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M3 17 24 8l21 9-21 9z"></path><path class="l" d="M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5"></path><path class="fs" d="M43 18v12"></path><circle class="f" cx="43" cy="32" r="2.6"></circle></svg><b>123</b><strong>Madres capacitadas</strong><p>en prevención y cuidado de ellas y sus recién nacidos.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b>327</b><strong>Personal de salud</strong><p>local capacitado.</p></div></div>
+</div></div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Mitchel Auma" height="737" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/mitchel-auma.jpg" width="430"/>
+<blockquote><p>Gracias por encargarse de mis gastos del hospital. Tuve una cesárea y agradecí mucho que me ayudaran con todos los gastos. ¡Gracias a Dios estoy viva! Disfruté de todos los talleres. Todo lo que hicimos fue beneficioso.</p><cite><strong>Mitchel Auma</strong>Madre Maisha, mamá de Velt · Memoria 2025</cite></blockquote>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head" style="margin-bottom:28px"><p class="eyebrow">Galería</p><h2 class="h2">En terreno</h2></div>
+<div class="gallery"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-equipo.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-1.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-2.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-3.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/salud-4.jpg" width="1400"/></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="panel cta-card">
+<div><h2 class="h2">Ayúdanos a que más madres lleguen a salud</h2><p>Con un aporte mensual sostienes el trabajo en Kibera durante todo el año.</p></div>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Hazte socio</a><a class="btn btn-line" data-go="dona" href="#">Aporte único</a></div>
+</div>
+<p class="eyebrow" style="margin:56px 0 18px">Otros programas</p>
+<div class="others"><a class="other" data-go="programa-acogida" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg></span><div><b>Acogida</b><span>Al llegar</span></div></a><a class="other" data-go="programa-educacion" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg></span><div><b>Educación Sexual</b><span>Crianza</span></div></a><a class="other" data-go="programa-sustentabilidad" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg></span><div><b>Sustentabilidad</b><span>Autonomía</span></div></a><a class="other" data-go="programa-derechos" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg></span><div><b>Derechos Humanos</b><span>En todo el camino</span></div></a></div>
+</div></section></div><div class="view" data-page="programa-educacion"><section class="phero"><div class="wrap phero-grid">
+<div>
+<p class="prog-tag"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg><span>Programa Educación Sexual · Crianza</span></p>
+<h1 class="h1">Decidir con libertad y responsabilidad</h1>
+<p class="lead">Acompañamos a niños, niñas, adolescentes y jóvenes en las diferentes etapas de su desarrollo bajo una mirada personalista de su afectividad y sexualidad.</p>
+<div class="phero-cta"><a class="btn btn-donate" data-go="dona" href="#">Apoyar este programa</a><a class="btn btn-line" data-go="voluntariado" href="#">Ser voluntario</a></div>
+</div>
+<figure class="phero-photo"><img alt="Programa Educación Sexual de Fundación Maisha" height="1050" src="https://maisha-site.vercel.app/img/educacion-hero.jpg" width="1400"/><span class="hand">Menstruación sin reglas</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Junto a Teen STAR</h3><p>El programa internacional capacita a nuestros voluntarios en cambios corporales, ciclo menstrual, cerebro adolescente, planificación familiar, autoestima, emociones y relaciones.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Toma de decisiones</h3><p>Desarrollamos habilidades para decidir desde la libertad y la responsabilidad.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Monitores locales</h3><p>Capacitamos a monitores de la comunidad de Kibera para que el programa se replique de forma continua en Kenia.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Educación Sexual en cifras</h2>
+<div class="stats"><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b>3.640</b><strong>Beneficiarios</strong><p>directos del programa educativo en colegios y comunidades.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="22" cy="7.5" r="4.3"></circle><path class="l" d="M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44"></path><path class="f" d="M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z"></path></svg><b>108</b><strong>Madres Maisha</strong><p>se han beneficiado del programa en sexualidad y afectividad.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M6 42V22l18-10 18 10v20M6 42h36M20 42v-9h8v9"></path><path class="l" d="M24 12V4"></path><path class="f" d="M24 4h9l-2.5 3 2.5 3h-9z"></path></svg><b>74</b><strong>Comunidades y escuelas</strong><p>donde se ha implementado el programa en Kenia.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M3 17 24 8l21 9-21 9z"></path><path class="l" d="M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5"></path><path class="fs" d="M43 18v12"></path><circle class="f" cx="43" cy="32" r="2.6"></circle></svg><b>63</b><strong>Voluntarios y monitores</strong><p>capacitados para aplicar el programa.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="f" d="M18 6h12a6 6 0 0 1 6 6v3.5l5 2.5v12l-5 2.5V36a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6v-3.5L7 30V18l5-2.5V12a6 6 0 0 1 6-6z"></path><path class="fs-w" d="M20 16h.01M28 16h.01M24 22h.01M20 28h.01M28 28h.01M24 34h.01"></path></svg><b>14.899</b><strong>Toallas reutilizables</strong><p>entregadas a niñas y adolescentes por Menstruación Sin Reglas.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b>3.916</b><strong>Beneficiarias</strong><p>de la campaña educativa: 3.841 en Kenia y 75 en Chile.</p></div></div>
+</div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="panel extra">
+<img alt="Toallas higiénicas reutilizables de tela" height="1080" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-toallas.jpg" width="1080"/>
+<div><p class="eyebrow">Iniciativa</p><h2 class="h2" style="margin-top:12px">Menstruación Sin Reglas</h2><p class="hand" style="margin-top:10px">Informada · Ecológica · Accesible</p><p class="lead" style="margin-top:16px;font-size:1.05rem">En Kenia la menstruación es uno de los principales motivos de ausentismo escolar, y en Chile es un problema para mujeres en situación de calle, privadas de libertad o en campamentos. Por eso recaudamos fondos para entregar toallas higiénicas reutilizables a niñas y jóvenes en Kenia y Chile. Cada entrega va acompañada de un taller sobre el ciclo menstrual y la higiene femenina.</p></div>
+</div></div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Florence Joan" height="615" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/florence-joan.jpg" width="359"/>
+<blockquote><p>Gracias Maisha por pagar mis gastos del hospital y ayudarme a criar a mi hija. Me encantó TeenSTAR y estoy usando lo que he aprendido para enseñarles a mis hermanas pequeñas en casa.</p><cite><strong>Florence Joan</strong>Madre Maisha, mamá de Killan · Memoria 2025</cite></blockquote>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="panel cta-card">
+<div><h2 class="h2">Ayúdanos a que más madres lleguen a educación sexual</h2><p>Con un aporte mensual sostienes el trabajo en Kibera durante todo el año.</p></div>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Hazte socio</a><a class="btn btn-line" data-go="dona" href="#">Aporte único</a></div>
+</div>
+<p class="eyebrow" style="margin:56px 0 18px">Otros programas</p>
+<div class="others"><a class="other" data-go="programa-acogida" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg></span><div><b>Acogida</b><span>Al llegar</span></div></a><a class="other" data-go="programa-salud" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg></span><div><b>Salud</b><span>Embarazo y parto</span></div></a><a class="other" data-go="programa-sustentabilidad" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg></span><div><b>Sustentabilidad</b><span>Autonomía</span></div></a><a class="other" data-go="programa-derechos" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg></span><div><b>Derechos Humanos</b><span>En todo el camino</span></div></a></div>
+</div></section></div><div class="view" data-page="programa-sustentabilidad"><section class="phero"><div class="wrap phero-grid">
+<div>
+<p class="prog-tag"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg><span>Programa Sustentabilidad · Autonomía</span></p>
+<h1 class="h1">Herramientas para salir adelante</h1>
+<p class="lead">Empoderamos a las madres con herramientas que les permiten mantener a sus familias de manera autónoma y segura.</p>
+<div class="phero-cta"><a class="btn btn-donate" data-go="dona" href="#">Apoyar este programa</a><a class="btn btn-line" data-go="voluntariado" href="#">Ser voluntario</a></div>
+</div>
+<figure class="phero-photo"><img alt="Programa Sustentabilidad de Fundación Maisha" height="933" src="https://maisha-site.vercel.app/img/sustentabilidad-hero.jpg" width="1400"/><span class="hand">Hecho por mamás Maisha</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Oficios</h3><p>Capacitaciones en costura, computación, y finanzas y emprendimiento.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Ingresos propios</h3><p>Estrategias de ahorro y actividades generadoras de ingresos, como la confección para The Maisha Market.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Desarrollo personal</h3><p>Instancias recreativas y de aprendizaje que amplían horizontes y fortalecen la confianza.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Sustentabilidad en cifras</h2>
+<div class="stats"><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b>144</b><strong>Beneficiarias directas</strong><p>han participado de nuestros programas de sustentabilidad.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><rect class="l" height="33" rx="3" width="36" x="6" y="9"></rect><path class="l" d="M6 18h36M15 5v8M33 5v8"></path><path class="fs" d="M14 29l3 3 5-6M27 29l3 3 5-6"></path></svg><b>803</b><strong>Sesiones</strong><p>impartidas para fortalecer el aprendizaje.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M14 6h20M14 42h20"></path><rect class="f" height="30" rx="3" width="14" x="17" y="9"></rect><path class="fs-w" d="M17 15l14 5M17 22l14 5M17 29l14 5"></path><path class="l" d="M31 13c6 0 10 3 10 8s-5 7-5 12"></path></svg><b>50</b><strong>Mujeres</strong><p>capacitadas en costura y finanzas con el Fondo Chile en 2025.</p></div></div>
+</div></div></section>
+<section class="sec"><div class="wrap quote">
+<img alt="Seline Atieno" height="604" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/seline-atieno.jpg" width="351"/>
+<blockquote><p>Aprendí muchísimas habilidades: computación, costura y cocina. Conseguí un trabajo temporal gracias a mis conocimientos de computación. Actualmente, estoy produciendo toallas higiénicas reutilizables para Maisha y estoy ganando dinero con ello.</p><cite><strong>Seline Atieno</strong>Madre Maisha, mamá de Kyle · Memoria 2025</cite></blockquote>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head" style="margin-bottom:28px"><p class="eyebrow">Galería</p><h2 class="h2">En terreno</h2></div>
+<div class="gallery"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/sustentabilidad-1.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/sustentabilidad-2.jpg" width="1400"/><img alt="" height="1400" loading="lazy" src="https://maisha-site.vercel.app/img/sustentabilidad-3.jpg" width="1050"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/sustentabilidad-4.jpg" width="1400"/><img alt="" height="958" loading="lazy" src="https://maisha-site.vercel.app/img/market-feria.jpg" width="1280"/></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="panel cta-card">
+<div><h2 class="h2">Ayúdanos a que más madres lleguen a sustentabilidad</h2><p>Con un aporte mensual sostienes el trabajo en Kibera durante todo el año.</p></div>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Hazte socio</a><a class="btn btn-line" data-go="dona" href="#">Aporte único</a></div>
+</div>
+<p class="eyebrow" style="margin:56px 0 18px">Otros programas</p>
+<div class="others"><a class="other" data-go="programa-acogida" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg></span><div><b>Acogida</b><span>Al llegar</span></div></a><a class="other" data-go="programa-salud" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg></span><div><b>Salud</b><span>Embarazo y parto</span></div></a><a class="other" data-go="programa-educacion" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg></span><div><b>Educación Sexual</b><span>Crianza</span></div></a><a class="other" data-go="programa-derechos" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg></span><div><b>Derechos Humanos</b><span>En todo el camino</span></div></a></div>
+</div></section></div><div class="view" data-page="programa-derechos"><section class="phero"><div class="wrap phero-grid">
+<div>
+<p class="prog-tag"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><g transform="translate(12 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(36 22) scale(0.9)"><rect class="l" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="l" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g><g transform="translate(24 20) scale(1.15)"><rect class="f" height="13" rx="5" width="14" x="-7" y="0"></rect><path class="fs" d="M-5 1v-9M-1.7 0v-12M1.7 0v-11M5 1v-8M-7 7l-4-5"></path></g></svg><span>Programa Derechos Humanos · En todo el camino</span></p>
+<h1 class="h1">Conocer y defender los propios derechos</h1>
+<p class="lead">Nuestro quinto y más nuevo programa empodera a madres y jóvenes de los slums de Nairobi promoviendo sus derechos fundamentales y la educación cívica.</p>
+<div class="phero-cta"><a class="btn btn-donate" data-go="dona" href="#">Apoyar este programa</a><a class="btn btn-line" data-go="voluntariado" href="#">Ser voluntario</a></div>
+</div>
+<figure class="phero-photo"><img alt="Programa Derechos Humanos de Fundación Maisha" height="1050" src="https://maisha-site.vercel.app/img/derechos-hero.jpg" width="1400"/><span class="hand">Dignidad</span></figure>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<div class="does"><div class="card"><i aria-hidden="true">1</i><h3>Derechos Humanos y Ciudadanía</h3><p>En 2025, con el fondo PAEE de la Cancillería de Chile, ejecutamos el primer proyecto del programa.</p></div><div class="card"><i aria-hidden="true">2</i><h3>Junto a Strathmore</h3><p>Formamos a jóvenes en Derechos Humanos y Educación Cívica con la Escuela de Derecho de la Universidad de Strathmore.</p></div><div class="card"><i aria-hidden="true">3</i><h3>Graduación</h3><p>El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="navy-panel pimpact">
+<p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">Derechos Humanos en cifras</h2>
+<div class="stats"><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M3 17 24 8l21 9-21 9z"></path><path class="l" d="M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5"></path><path class="fs" d="M43 18v12"></path><circle class="f" cx="43" cy="32" r="2.6"></circle></svg><b>278</b><strong>Jóvenes</strong><p>de slums de Nairobi capacitados en Derechos Humanos y Educación Cívica.</p></div><div class="stat"><svg aria-hidden="true" class="ico stat-ico" viewbox="-4 -4 56 56"><path class="l" d="M10 44V5"></path><path class="f" d="M10 6h26l-5 7 5 7H10z"></path></svg><b>2025</b><strong>Primer proyecto</strong><p>del nuevo y quinto programa Maisha.</p></div></div>
+</div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head"><p class="eyebrow">El proyecto 2025</p><h2 class="h2">Derechos Humanos y Ciudadanía, paso a paso</h2></div>
+<ol class="steps">
+<li><h3>Mayo 2025 · Inicio</h3><p>Comenzamos el proyecto gracias al fondo PAEE de la Embajada de Chile en Kenia.</p></li>
+<li><h3>Formación</h3><p>278 jóvenes de los slums de Nairobi se formaron en Derechos Humanos y Educación Cívica junto a la Escuela de Derecho de la Universidad de Strathmore.</p></li>
+<li><h3>Octubre 2025 · Graduación</h3><p>El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.</p></li>
+</ol>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="head" style="margin-bottom:28px"><p class="eyebrow">Galería</p><h2 class="h2">En terreno</h2></div>
+<div class="gallery"><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/derechos-grupo.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/derechos-manos.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/comunidad.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/historia-equipo.jpg" width="1400"/><img alt="" height="691" loading="lazy" src="https://maisha-site.vercel.app/img/historia-2021.jpg" width="922"/></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="panel cta-card">
+<div><h2 class="h2">Ayúdanos a que más madres lleguen a este programa</h2><p>Con un aporte mensual sostienes el trabajo en Kibera durante todo el año.</p></div>
+<div class="row"><a class="btn btn-donate" data-go="dona" href="#">Hazte socio</a><a class="btn btn-line" data-go="dona" href="#">Aporte único</a></div>
+</div>
+<p class="eyebrow" style="margin:56px 0 18px">Otros programas</p>
+<div class="others"><a class="other" data-go="programa-acogida" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"></path><path class="f" d="M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z"></path></svg></span><div><b>Acogida</b><span>Al llegar</span></div></a><a class="other" data-go="programa-salud" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="l" d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4"></path><circle class="f" cx="39" cy="21" r="5"></circle><circle class="l" cx="39" cy="21" r="5"></circle></svg></span><div><b>Salud</b><span>Embarazo y parto</span></div></a><a class="other" data-go="programa-educacion" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><path class="f" d="M24 9a11.5 11.5 0 0 0-6.8 20.8c1.1.9 1.8 2.1 1.8 3.5V34h10v-.7c0-1.4.7-2.6 1.8-3.5A11.5 11.5 0 0 0 24 9z"></path><path class="l" d="M19 38.5h10M20.5 43h7M24 2.5V5M7 20.5H4.5M43.5 20.5H41M11.5 8l1.8 1.8M36.5 8l-1.8 1.8"></path></svg></span><div><b>Educación Sexual</b><span>Crianza</span></div></a><a class="other" data-go="programa-sustentabilidad" href="#"><span class="oico"><svg aria-hidden="true" class="ico" viewbox="-4 -4 56 56"><rect class="f" height="11" rx="1.5" width="8" x="7" y="31"></rect><rect class="f" height="18" rx="1.5" width="8" x="20" y="24"></rect><rect class="f" height="26" rx="1.5" width="8" x="33" y="16"></rect><path class="l" d="M6 22 31 7M23.5 6.5H31V14"></path></svg></span><div><b>Sustentabilidad</b><span>Autonomía</span></div></a></div>
+</div></section></div><div class="view" data-page="market"><section class="mk-hero"><div class="wrap">
+<div class="mk-head">
+<div>
+<h1 class="h1">The Maisha <em>Market</em></h1>
+<p class="lead" style="margin-top:18px">Productos 100% solidarios, hechos a mano con telas africanas. Todo lo recaudado nos ayuda a acoger a más Madres Maisha en nuestra casa de acogida en Kenia.</p>
+</div>
+<figure class="mk-banner"><img alt="Madre Maisha cosiendo en el taller" height="933" src="https://maisha-site.vercel.app/img/sustentabilidad-hero.jpg" width="1400"/><span class="hand">Hecho en Kenia</span></figure>
+</div>
+<div aria-label="Categorías" class="chips" role="group"><button aria-pressed="true" data-cat="" type="button">Todos</button><button aria-pressed="false" data-cat="Accesorios" type="button">Accesorios</button><button aria-pressed="false" data-cat="Corazón Sagrado" type="button">Corazón Sagrado</button><button aria-pressed="false" data-cat="Deco" type="button">Deco</button><button aria-pressed="false" data-cat="Infantil" type="button">Infantil</button></div>
+<div class="products"><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Necessaire" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p00.jpg" width="700"/><button class="add" data-i="0" type="button">Agregar</button></div>
+<h3>Necessaire</h3><p><span>Accesorios</span><b>$12.000</b></p>
+</article><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Joyero" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p01.jpg" width="700"/><button class="add" data-i="1" type="button">Agregar</button></div>
+<h3>Joyero</h3><p><span>Accesorios</span><b>$14.000</b></p>
+</article><article class="product" data-cat="Deco">
+<div class="ph"><img alt="Simio" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p02.jpg" width="700"/><button class="add" data-i="2" type="button">Agregar</button></div>
+<h3>Simio</h3><p><span>Deco</span><b>$15.000</b></p>
+</article><article class="product" data-cat="Deco">
+<div class="ph"><img alt="Estrellita Nyota" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p03.jpg" width="700"/><button class="add" data-i="3" type="button">Agregar</button></div>
+<h3>Estrellita Nyota</h3><p><span>Deco</span><b>$5.500</b></p>
+</article><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Lanyard Masai Mara" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p04.jpg" width="700"/><button class="add" data-i="4" type="button">Agregar</button></div>
+<h3>Lanyard Masai Mara</h3><p><span>Accesorios</span><b>$8.000</b></p>
+</article><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Kesi Big" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p05.jpg" width="700"/><button class="add" data-i="5" type="button">Agregar</button></div>
+<h3>Kesi Big</h3><p><span>Accesorios</span><b>$8.000</b></p>
+</article><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Tote Bag Nairobi" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p06.jpg" width="700"/><button class="add" data-i="6" type="button">Agregar</button></div>
+<h3>Tote Bag Nairobi</h3><p><span>Accesorios</span><b>$8.500</b></p>
+</article><article class="product" data-cat="Accesorios">
+<div class="ph"><img alt="Tote Bag Wambui" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p07.jpg" width="700"/><button class="add" data-i="7" type="button">Agregar</button></div>
+<h3>Tote Bag Wambui</h3><p><span>Accesorios</span><b>$12.000</b></p>
+</article><article class="product" data-cat="Corazón Sagrado">
+<div class="ph"><img alt="Corazón Sagrado Big" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p08.jpg" width="700"/><button class="add" data-i="8" type="button">Agregar</button></div>
+<h3>Corazón Sagrado Big</h3><p><span>Corazón Sagrado</span><b>$8.000</b></p>
+</article><article class="product" data-cat="Infantil">
+<div class="ph"><img alt="Porta chupetes Baby" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p09.jpg" width="700"/><button class="add" data-i="9" type="button">Agregar</button></div>
+<h3>Porta chupetes Baby</h3><p><span>Infantil</span><b>$9.500</b></p>
+</article><article class="product" data-cat="Infantil">
+<div class="ph"><img alt="Babero Baby" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p10.jpg" width="700"/><button class="add" data-i="10" type="button">Agregar</button></div>
+<h3>Babero Baby</h3><p><span>Infantil</span><b>$8.500</b></p>
+</article><article class="product" data-cat="Deco">
+<div class="ph"><img alt="Jirafa L" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p11.jpg" width="700"/><button class="add" data-i="11" type="button">Agregar</button></div>
+<h3>Jirafa L</h3><p><span>Deco</span><b>$12.000</b></p>
+</article><article class="product" data-cat="Deco">
+<div class="ph"><img alt="Elefante M" height="700" loading="lazy" src="https://maisha-site.vercel.app/img/market/p12.jpg" width="700"/><button class="add" data-i="12" type="button">Agregar</button></div>
+<h3>Elefante M</h3><p><span>Deco</span><b>$8.000</b></p>
+</article></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="why">
+<div class="card"><h3>Hecho a mano</h3><p>Cuidadosamente confeccionado para ti, con mucho amor.</p></div>
+<div class="card"><h3>Productos con sentido</h3><p>Cada compra ayuda a mantener la casa de acogida para Madres Maisha.</p></div>
+<div class="card"><h3>Hecho en Kenia</h3><p>Gran parte de nuestros productos los confeccionan Madres Maisha.</p></div>
+</div>
+<div class="panel cta-card" style="margin-top:28px">
+<div><h2 class="h2">Regalos corporativos</h2><p>Regalos con propósito para tu empresa o evento. Pide nuestro catálogo.</p></div>
+<div class="row"><a class="btn btn-navy">Pedir catálogo</a></div>
+</div>
+</div></section>
+<div aria-labelledby="cart-h" aria-modal="true" class="drawer" hidden="" id="drawer" role="dialog">
+<aside>
+<header><h2 id="cart-h">Tu carrito</h2><button aria-label="Cerrar carrito" class="x" id="x" type="button">×</button></header>
+<div class="lines" id="lines"></div>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<button class="btn btn-donate" id="checkout" type="button">Ir a pagar</button>
+<p class="ok-msg" hidden="" id="co-msg" style="margin-top:12px">Prototipo: aquí se abre el checkout de Shopify.</p>
+</aside>
+</div></div></main>
+<footer class="site" id="contacto">
+<div aria-hidden="true" class="kanga"></div>
+<div class="foot">
+<div class="wrap foot-top">
+<div>
+<a aria-label="Fundación Maisha" class="logo" data-go="index" href="#"><span aria-hidden="true" class="mark"></span></a>
+<div class="contact">
+<p><b>Contacto</b>contacto@fundacionmaisha.com<br/>+56 9 8901 2205</p>
+<p><b>Chile · Kenia</b>Santiago y Kibera, Nairobi</p>
+</div>
+</div>
+<div>
+<h4>Fundación</h4>
+<ul><li><a data-anchor="somos" data-go="nosotros" href="#">Quiénes somos</a></li><li><a data-go="historia" href="#">Historia</a></li><li><a data-anchor="kibera" data-go="nosotros" href="#">Kenia y Kibera</a></li><li><a data-anchor="memorias" data-go="nosotros" href="#">Memorias</a></li></ul>
+</div>
+<div>
+<h4>Participa</h4>
+<ul><li><a data-go="dona" href="#">Dona</a></li><li><a data-go="dona" href="#">Hazte socio</a></li><li><a data-go="voluntariado" href="#">Voluntariado</a></li><li><a data-go="market" href="#">The Maisha Market</a></li></ul>
+</div>
+<div>
+<h4>Newsletter</h4>
+<p style="color:var(--on-navy-muted);font-size:.94rem;margin-bottom:14px">Recibe noticias de Chile y Kenia.</p>
+<form class="news-form" id="nl-form">
+<input aria-label="Correo electrónico" id="nl-email" placeholder="tu@correo.cl" required="" type="email"/>
+<button type="submit">Suscribirme</button>
+</form>
+<p aria-live="polite" class="form-msg" id="nl-msg"></p>
+</div>
+</div>
+<div class="wrap foot-bottom">
+<span>© 2026 Fundación Maisha · Built by Studio X Design Lab</span>
+<nav aria-label="Redes"><a>Instagram</a><a>LinkedIn</a><a>Facebook</a><a>YouTube</a></nav>
+</div>
+</div>
+</footer>
+<a aria-label="Escríbenos por WhatsApp" class="wa"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"></path></svg></a>
+<script>(function(){
+  var burger=document.getElementById('burger'), mm=document.getElementById('mobile-menu');
+  if(burger&&mm){
+    burger.addEventListener('click',function(){var o=mm.hidden;mm.hidden=!o;burger.setAttribute('aria-expanded',String(o));});
+    mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.hidden=true;burger.setAttribute('aria-expanded','false');}});
+  }
+  var nl=document.getElementById('nl-form');
+  if(nl) nl.addEventListener('submit',function(e){e.preventDefault();document.getElementById('nl-msg').textContent='¡Gracias! Te escribiremos con novedades desde Chile y Kenia.';nl.reset();});
+  document.querySelectorAll('form[data-demo]').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.ok-msg');if(m)m.hidden=false;});
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'), lbl=b.textContent;
+      var done=function(){b.textContent='Copiado';setTimeout(function(){b.textContent=lbl;},1400);};
+      try{navigator.clipboard.writeText(t).then(done,function(){done();});}catch(err){done();}
+    });
+  });
+  // Cart badge (shared with the Market page)
+  window.maishaCart={
+    read:function(){try{return JSON.parse(localStorage.getItem('maisha-cart')||'[]');}catch(e){return [];}},
+    write:function(c){try{localStorage.setItem('maisha-cart',JSON.stringify(c));}catch(e){} window.maishaCart.badge(c);},
+    badge:function(c){var n=(c||window.maishaCart.read()).reduce(function(a,i){return a+i.q;},0);document.querySelectorAll('[data-cart-count]').forEach(function(el){el.textContent=n;el.hidden=!n;});}
+  };
+  window.maishaCart.badge();
+})();
+
+// Aparición suave de textos y tarjetas al hacer scroll + conteo de cifras
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(!els.length||!('IntersectionObserver' in window)) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(b){
+    var to=+b.getAttribute('data-count'), suf=b.getAttribute('data-suffix')||'', t0=null, dur=1400;
+    if(reduce||!to){return;}
+    function step(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      b.textContent=Math.round(to*e).toLocaleString('es-CL')+suf; if(k<1) requestAnimationFrame(step); }
+    b.textContent='0'+suf; requestAnimationFrame(step);
+  }
+  function show(el){ if(el.classList.contains('is-in')) return; el.classList.add('is-in');
+    el.querySelectorAll('[data-count]').forEach(count); }
+  // Lo que ya está en pantalla al cargar se queda visible; solo se anima lo que está más abajo
+  var vh=window.innerHeight;
+  els.forEach(function(el){ if(el.getBoundingClientRect().top<vh*0.92) el.classList.add('is-in'); });
+  document.documentElement.classList.add('reveal-on');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  els.forEach(function(el){ if(!el.classList.contains('is-in')) io.observe(el); });
+})();
+
+// Videos: se reproducen dentro de la página en el sitio publicado; si la página está embebida (vista previa), se abren en YouTube
+(function(){
+  // En la vista previa de Claude no se pueden incrustar videos: ahí se abren en YouTube
+  var ao = location.ancestorOrigins, inClaude = false;
+  if (ao) for (var i = 0; i < ao.length; i++) if (/claude\.(ai|site)|anthropic/.test(ao[i])) inClaude = true;
+  if(inClaude) return;
+  document.querySelectorAll('[data-video]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var box=a.classList.contains('vcard')?a.querySelector('.vthumb'):a;
+      if(box.querySelector('iframe')) return;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-video')+'?autoplay=1&rel=0';
+      f.title=a.getAttribute('aria-label')||'Video';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen=true;
+      box.appendChild(f);
+    });
+  });
+})();
+
+// Dentro de Wix: los links entre páginas abren la página de Wix correspondiente.
+// Con el código Velo de la página: misma pestaña. Sin él: pestaña nueva (Wix no deja cambiar la página desde el recuadro).
+(function(){
+  if (window.self === window.top || window.MAISHA_INFRAME) return;
+  var ao = location.ancestorOrigins, top = '';
+  if (ao && ao.length) top = ao[ao.length - 1];
+  else if (document.referrer) { try { top = new URL(document.referrer).origin; } catch(e){} }
+  if (/claude\.(ai|site)|anthropic/.test(top)) return;
+  var VERCEL = 'https://maisha-site.vercel.app/';
+  var WIX_PATHS = { 'https://rosariotezanos.wixsite.com': '/my-site-9' };
+  var host = top.replace(/^https?:\/\//, '');
+  var published = top && !/(^|\.)wix\.com$|editor\.wix|wixstudio\.com$|filesusr\.com$|parastorage|vercel\.app$/.test(host);
+  var base = published ? top + (WIX_PATHS[top] || '') : '';
+  var velo = false;
+  window.addEventListener('message', function(e){ if (e.data && e.data.type === 'maisha-velo') velo = true; });
+  try { window.parent.postMessage({ type: 'maisha-hello' }, '*'); } catch(e){}
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('data-video')) return;
+    var href = a.getAttribute('href');
+    if (/^(https?:|mailto:|tel:)/.test(href) || /\.pdf$/.test(href)) return;
+    var m = href.match(/^([\w-]+)(?:\.html)?(#[\w-]*)?$/);
+    if (!m) return; // anclas dentro de la misma página (#equipo) siguen funcionando aquí
+    ev.preventDefault();
+    var page = m[1] === 'index' ? '' : m[1];
+    if (velo) { window.parent.postMessage({ type: 'maisha-goto', path: '/' + page }, '*'); return; }
+    if (base) { window.open(base + (page ? '/' + page : ''), '_blank', 'noopener'); return; }
+    // Vista previa / editor de Wix: mostrar la página dentro del mismo recuadro
+    location.href = VERCEL + (page || '') + (m[2] || '');
+  }, true);
+})();
+</script>
+<div aria-labelledby="cart-h" aria-modal="true" class="drawer" hidden="" id="drawer" role="dialog">
+<aside>
+<header><h2 id="cart-h">Tu carrito</h2><button aria-label="Cerrar carrito" class="x" id="x" type="button">×</button></header>
+<div class="lines" id="lines"></div>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<button class="btn btn-donate" id="checkout" type="button">Ir a pagar</button>
+<p class="ok-msg" hidden="" id="co-msg" style="margin-top:12px">Prototipo: aquí se abre el checkout de Shopify.</p>
+</aside>
+</div><script>window.MAISHA_INFRAME=true;</script><script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  function show(id){tabs.forEach(function(t){var on=t.dataset.tab===id;t.setAttribute('aria-selected',String(on));document.getElementById(t.dataset.tab).hidden=!on;});}
+  tabs.forEach(function(t){t.onclick=function(){show(t.dataset.tab);};});
+  if(location.hash==='#unico') show('unico');
+  var eq={10000:'una ecografía para ver al bebé por primera vez',25000:'un control prenatal para un embarazo acompañado',100000:'insumos y alimentación para una madre en acogida'};
+  var amt=25000, btns=[].slice.call(document.querySelectorAll('.amounts button')), other=document.getElementById('d-other'), go=document.getElementById('d-go'), eqt=document.getElementById('d-eq');
+  var fmt=function(n){return '$'+n.toLocaleString('es-CL');};
+  function render(){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.amt==='other'?!other.hidden:(other.hidden&&+b.dataset.amt===amt)));});
+    go.textContent='Hacerme socio con '+fmt(amt)+' al mes';
+    eqt.innerHTML=eq[amt]?('<b>'+fmt(amt)+'</b> al mes equivale a '+eq[amt]+'.'):('Gracias por tu aporte de <b>'+fmt(amt)+'</b> al mes.');
+  }
+  btns.forEach(function(b){b.onclick=function(){if(b.dataset.amt==='other'){other.hidden=false;other.focus();}else{other.hidden=true;other.value='';amt=+b.dataset.amt;}render();};});
+  other.addEventListener('input',function(){var d=other.value.replace(/\D/g,'');other.value=d?(+d).toLocaleString('es-CL'):'';amt=d?+d:25000;render();});
+  document.getElementById('mensual').addEventListener('submit',function(e){e.preventDefault();document.getElementById('d-ok').hidden=false;});
+  render();
+})();</script><script>var PRODUCTS=[{"n": "Necessaire", "c": "Accesorios", "p": 12000, "img": "img/market/p00.jpg"}, {"n": "Joyero", "c": "Accesorios", "p": 14000, "img": "img/market/p01.jpg"}, {"n": "Simio", "c": "Deco", "p": 15000, "img": "img/market/p02.jpg"}, {"n": "Estrellita Nyota", "c": "Deco", "p": 5500, "img": "img/market/p03.jpg"}, {"n": "Lanyard Masai Mara", "c": "Accesorios", "p": 8000, "img": "img/market/p04.jpg"}, {"n": "Kesi Big", "c": "Accesorios", "p": 8000, "img": "img/market/p05.jpg"}, {"n": "Tote Bag Nairobi", "c": "Accesorios", "p": 8500, "img": "img/market/p06.jpg"}, {"n": "Tote Bag Wambui", "c": "Accesorios", "p": 12000, "img": "img/market/p07.jpg"}, {"n": "Corazón Sagrado Big", "c": "Corazón Sagrado", "p": 8000, "img": "img/market/p08.jpg"}, {"n": "Porta chupetes Baby", "c": "Infantil", "p": 9500, "img": "img/market/p09.jpg"}, {"n": "Babero Baby", "c": "Infantil", "p": 8500, "img": "img/market/p10.jpg"}, {"n": "Jirafa L", "c": "Deco", "p": 12000, "img": "img/market/p11.jpg"}, {"n": "Elefante M", "c": "Deco", "p": 8000, "img": "img/market/p12.jpg"}];
+(function(){
+  var C=window.maishaCart, cart=C.read(), dr=document.getElementById('drawer'), lines=document.getElementById('lines'), tot=document.getElementById('total'), msg=document.getElementById('co-msg');
+  var fmt=function(n){return '$'+n.toLocaleString('es-CL');};
+  function render(){
+    C.write(cart);
+    if(!cart.length){lines.innerHTML='<p class="empty">Tu carrito está vacío.</p>';tot.textContent=fmt(0);return;}
+    lines.innerHTML=cart.map(function(l,k){var p=PRODUCTS[l.i];return '<div class="line"><img src="'+p.img+'" alt=""><div><b>'+p.n+'</b><span>'+fmt(p.p)+'</span></div><div class="qty"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Quitar uno">−</button>'+l.q+'<button type="button" data-k="'+k+'" data-d="1" aria-label="Agregar uno">+</button></div></div>';}).join('');
+    tot.textContent=fmt(cart.reduce(function(a,l){return a+PRODUCTS[l.i].p*l.q;},0));
+  }
+  function open(){dr.hidden=false;msg.hidden=true;}
+  document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,f=cart.filter(function(l){return l.i===i;})[0];if(f)f.q++;else cart.push({i:i,q:1});render();open();};});
+  lines.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=+b.dataset.k;cart[k].q+=+b.dataset.d;if(cart[k].q<1)cart.splice(k,1);render();});
+  document.getElementById('x').onclick=function(){dr.hidden=true;};
+  dr.addEventListener('click',function(e){if(e.target===dr)dr.hidden=true;});
+  document.querySelectorAll('.cart-btn').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();});});
+  document.getElementById('checkout').onclick=function(){msg.hidden=false;};
+  var chips=[].slice.call(document.querySelectorAll('.chips button'));
+  chips.forEach(function(c){c.onclick=function(){chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c));});document.querySelectorAll('.product').forEach(function(p){p.hidden=!!c.dataset.cat&&p.dataset.cat!==c.dataset.cat;});};});
+  if(location.hash==='#carrito') open();
+  render();
+})();</script><script>(function(){
+  var m=document.querySelector('main.fijo'); if(!m) return;
+  var secs=[];
+  var base=[];
+  function fit(){
+    var v=m.querySelector('.view:not([hidden])'); if(!v) return;
+    if(v._secs){secs=v._secs;base=v._base;}else{secs=[].slice.call(v.children);base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});v._secs=secs;v._base=base;}
+    secs.forEach(function(s,i){s.style.paddingBottom=base[i]+'px';});
+    var natural=0;
+    secs.forEach(function(s){natural+=s.offsetHeight;});
+    var extra=m.clientHeight-natural;
+    if(extra>0){var per=Math.floor(extra/secs.length);secs.forEach(function(s,i){s.style.paddingBottom=(base[i]+per)+'px';});}
+  }
+  window.maishaFit=fit; fit(); window.addEventListener('load',fit); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){var t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(fit,60);});ro.observe(document.body);[].forEach.call(m.querySelectorAll('.view > section'),function(s){ro.observe(s.firstElementChild||s);});}
+  [].forEach.call(m.querySelectorAll('img'),function(i){if(!i.complete)i.addEventListener('load',function(){setTimeout(fit,30);});});
+})();</script><script>(function(){
+  var views=[].slice.call(document.querySelectorAll('main.fijo > .view'));
+  function show(page, anchor){
+    var v=document.querySelector('main.fijo > .view[data-page="'+page+'"]'); if(!v) return;
+    views.forEach(function(x){x.hidden=(x!==v);});
+    document.querySelectorAll('.menu a').forEach(function(a){a.removeAttribute('aria-current');});
+    if(window.maishaFit) window.maishaFit();
+    var t=anchor && v.querySelector('#'+anchor);
+    (t||document.body).scrollIntoView({block:'start'});
+    var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-go]'); if(!a) return;
+    e.preventDefault(); e.stopPropagation(); show(a.getAttribute('data-go'), a.getAttribute('data-anchor'));
+  },true);
+  show('index');
+})();</script></body></html>
