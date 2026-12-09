@@ -410,7 +410,7 @@ SPA_JS = '''<script>(function(){
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
     clearShift();
-    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350); setTimeout(checkTop,700);}
+    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350);}
     var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');}
     if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector('.menu'); if(menu){menu.classList.add('nav-lock');setTimeout(function(){menu.classList.remove('nav-lock');},700);}

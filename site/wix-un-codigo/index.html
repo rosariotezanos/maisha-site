@@ -1585,7 +1585,7 @@ body{display:flex;flex-direction:column}body&gt;main.fijo{flex:1 1 auto;min-heig
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
     clearShift();
-    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350); setTimeout(checkTop,700);}
+    if(!init){toTop(); setTimeout(toTop,60); setTimeout(toTop,350);}
     var mm=document.getElementById(&#x27;mobile-menu&#x27;); if(mm){mm.hidden=true;var b=document.getElementById(&#x27;burger&#x27;);if(b)b.setAttribute(&#x27;aria-expanded&#x27;,&#x27;false&#x27;);}
     if(document.activeElement&amp;&amp;document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector(&#x27;.menu&#x27;); if(menu){menu.classList.add(&#x27;nav-lock&#x27;);setTimeout(function(){menu.classList.remove(&#x27;nav-lock&#x27;);},700);}
