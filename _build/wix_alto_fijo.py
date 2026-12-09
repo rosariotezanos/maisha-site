@@ -90,12 +90,19 @@ def gallery_first(name, i, n):
     return str(h)
 
 
-SOCIO = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="panel give">
-  <div><p class="eyebrow">Hazte socio</p><h2 class="h2" style="margin-top:10px">Un aporte mensual, todo el año</h2>
-  <p class="lead" style="margin-top:12px;font-size:1.05rem">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige el monto que te acomode y escríbenos para inscribirte.</p></div>
-  <div class="bank"><span>Aporte</span><b>$10.000 · $25.000 · $100.000 al mes</b><span></span>
-  <span>Inscripción</span><b>donaciones@fundacionmaisha.com</b><button class="copy" type="button" data-copy="donaciones@fundacionmaisha.com">Copiar</button>
-  <span>Desde el extranjero</span><b>PayPal, en moneda internacional</b><span></span></div>
+SOCIO = '''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="socio">
+  <div class="socio-text">
+    <p class="eyebrow">Hazte socio</p>
+    <h2 class="h2">Un aporte mensual, <em>todo el año</em></h2>
+    <p class="lead">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige un monto y escríbenos para inscribirte.</p>
+    <div class="socio-mail"><span>Inscríbete en</span><b>donaciones@fundacionmaisha.com</b><button class="copy" type="button" data-copy="donaciones@fundacionmaisha.com">Copiar</button></div>
+    <p class="socio-note">¿Desde el extranjero? También puedes aportar por PayPal.</p>
+  </div>
+  <ul class="socio-tiers">
+    <li><span class="st-k">Al mes</span><b>$10.000</b><p>Una ecografía: ver al bebé por primera vez.</p></li>
+    <li class="st-hi"><span class="st-tag">Más elegido</span><span class="st-k">Al mes</span><b>$25.000</b><p>Un control prenatal: un embarazo acompañado, mes a mes.</p></li>
+    <li><span class="st-k">Al mes</span><b>$100.000</b><p>Insumos y alimentación para una madre en acogida.</p></li>
+  </ul>
 </div></div></section>'''
 
 DDHH = '''<section class="sec" style="padding-top:20px"><div class="wrap">
@@ -127,7 +134,7 @@ PAGES = {
              'Un equipo entre Chile y Kenia: directorio, coordinación en terreno y asesores de cada programa.',
              'historia-equipo', 'Chile ♥ Kenia', 'ph-rev'),
         sec('nosotros', 5), sec('nosotros', 3)]),
-    'voluntariado': ('Voluntariado', 'voluntariado', lambda: [sec('voluntariado', i) for i in range(3)] + [gallery_first('voluntariado', 3, 3), sec('voluntariado', 4)] + [
+    'voluntariado': ('Voluntariado', 'voluntariado', lambda: [sec('voluntariado', i) for i in range(3)] + [sec('voluntariado', 4)] + [
         quote('Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.',
               'Antonia Robert', 'Voluntaria Maisha · Memoria 2025', 'testimonios/antonia-robert'), sec('voluntariado', 5)]),
     'dona': ('Dona', 'dona', lambda: [sec('dona', 0), SOCIO, sec('dona', 1), sec('index', 3),

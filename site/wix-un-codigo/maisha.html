@@ -365,7 +365,7 @@ html{background:var(--navy)}
 @media (max-width:860px){
  .phero.ph-rev .phero-grid > :first-child{order:0}
  .phero.ph-compact .phero-grid{grid-template-columns:1fr}
- .phero.ph-compact .phero-photo img{max-height:none;width:100%}
+ .phero.ph-compact .phero-photo img{max-height:340px;width:auto;max-width:100%;margin:0 auto}
  .phero.ph-wide{padding-top:76px}
  .phero.ph-wide .phero-grid > :first-child{position:static;color:inherit;padding:28px var(--edge) 0}
  .phero.ph-wide .phero-photo img{height:auto}
@@ -374,6 +374,70 @@ html{background:var(--navy)}
  .phero.ph-wide .phero-grid{display:flex;flex-direction:column-reverse}
  .value{border-right:0;padding:0}
 }
+
+/* Voluntariado: por qué sumarte */
+.vw-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.vw-photo{position:relative;margin:0}
+.vw-photo img{width:100%;height:auto;border-radius:var(--r);display:block}
+.vw-badge{position:absolute;right:-22px;bottom:28px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px -18px rgba(8,19,38,.35);display:grid;gap:2px;max-width:200px}
+.vw-badge b{font-family:var(--display);font-size:2rem;color:var(--orange-ink);line-height:1}
+.vw-badge span{font-size:.85rem;color:var(--muted);line-height:1.3}
+.vw-text{display:grid;gap:16px;align-content:start}
+.vw-text .h2{margin:0}
+.vw-sub{font-weight:600;color:var(--ink);margin-top:6px}
+.vw-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.vw-chips li{padding:9px 16px;border-radius:999px;background:var(--orange-soft);color:var(--orange-ink);font-weight:600;font-size:.9rem}
+.vw-chips li:last-child{background:var(--sand);color:var(--ink)}
+/* Voluntariado: tres pasos conectados */
+.vsteps-panel{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:52px 52px 56px;background:linear-gradient(135deg,var(--orange-soft) 0%,var(--sand) 60%)}
+.vsteps-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.vs-head .h2{margin-top:10px}
+.vsteps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.vsteps::before{content:"";position:absolute;top:34px;left:8%;right:8%;border-top:2px dashed rgba(178,95,8,.45)}
+.vsteps li{position:relative;background:#fff;border-radius:var(--r);padding:26px 26px 28px;display:grid;gap:10px;align-content:start;box-shadow:0 14px 34px -22px rgba(8,19,38,.35)}
+.vs-n{font-family:var(--display);font-size:2.6rem;font-weight:600;line-height:1;color:var(--orange)}
+.vsteps h3{font-size:1.15rem;margin:0}
+.vsteps p{color:var(--muted);margin:0}
+.vs-hand{font-family:var(--hand,cursive);color:var(--orange-ink);font-size:1.4rem;transform:rotate(-4deg);display:inline-block}
+/* Nosotros: quiénes somos y valores en una misma banda */
+.somos-band{background:linear-gradient(180deg,#fff 0,var(--orange-soft) 22%,#FEF6EC 60%,#fff 100%)}
+.somos-band .qa{background:#fff;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.somos-band .qa.qa-warm{background:#fff}
+.somos-band .values-wrap{background:none;border-radius:0;padding:40px 0 0;margin-top:48px;border-top:1px solid rgba(178,95,8,.22);overflow:visible}
+.somos-band .values-wrap::after{display:none}
+.somos-band .value{border-right-color:rgba(178,95,8,.18)}
+@media (max-width:860px){
+ .vsteps-panel{padding:40px 22px 28px}
+ .vsteps{grid-template-columns:1fr;gap:16px}
+ .vsteps::before{top:0;bottom:0;left:30px;right:auto;border-top:0;border-left:2px dashed rgba(178,95,8,.45)}
+}
+
+/* Dona: hazte socio */
+.socio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;border-radius:calc(var(--r) + 6px);padding:48px;background:linear-gradient(135deg,var(--sand) 0%,var(--orange-soft) 100%)}
+.socio-text{display:grid;gap:14px;align-content:start}
+.socio-text .h2,.socio-text .lead{margin:0}
+.socio-text .lead{font-size:1.05rem}
+.socio-mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border-radius:16px;padding:14px 16px;margin-top:6px}
+.socio-mail span{color:var(--muted);font-size:.88rem;width:100%}
+.socio-mail b{font-weight:600;flex:1;word-break:break-all}
+.socio-note{color:var(--muted);font-size:.9rem;margin:0}
+.socio-tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.socio-tiers li{position:relative;background:#fff;border-radius:var(--r);padding:28px 22px 26px;display:grid;gap:6px;align-content:start;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.socio-tiers li.st-hi{background:var(--ink);color:#fff;transform:translateY(-10px)}
+.st-k{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--orange-ink);font-weight:600}
+.st-hi .st-k{color:var(--orange)}
+.socio-tiers b{font-family:var(--display);font-size:1.9rem;line-height:1.1}
+.socio-tiers p{margin:6px 0 0;font-size:.9rem;color:var(--muted);line-height:1.4}
+.st-hi p{color:rgba(255,255,255,.75)}
+.st-tag{position:absolute;top:-12px;left:22px;background:var(--orange);color:var(--ink);font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px}
+@media (max-width:860px){
+ .socio{grid-template-columns:1fr;padding:34px 22px;gap:28px}
+ .socio-tiers{grid-template-columns:1fr}
+ .socio-tiers li.st-hi{transform:none}
+}
+
+@media (max-width:750px){.vw-grid{grid-template-columns:1fr;gap:28px}.vw-badge{right:12px;bottom:12px}}
+@media (min-width:751px) and (max-width:1000px){.vw-grid{gap:32px}.vw-badge{right:10px}}
 
 
 .hero{padding-top:0;position:relative}
@@ -867,7 +931,7 @@ body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:
 <figure class="phero-photo"><img alt="Equipo Maisha junto a madres de Kibera" height="933" src="https://maisha-site.vercel.app/img/historia-equipo.jpg" width="1400"/><span class="hand">Chile ♥ Kenia</span></figure>
 </div>
 </div></section><div class="relleno" data-o="2" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M10 44V5"></path><path class="f" d="M10 6h26l-5 7 5 7H10z"></path></svg><b>2025</b><div><strong>IF Social Impact Prize</strong><p>ganado con EmpowerHER, nuestro proyecto de empoderamiento económico.</p></div></div></div></div><div class="relleno" data-o="12" hidden=""><div class="wrap rq"><blockquote><p>Creemos que vamos a hacer algo por ellas, pero finalmente ellas hacen mucho más por nosotros.</p><cite><strong>Magdalena Soto</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></div>
-<section class="sec" id="somos"><div class="wrap">
+<section class="sec somos-band" id="somos"><div class="wrap">
 <div class="g4 about">
 <div class="about-intro">
 <p class="eyebrow">Maisha significa vida</p>
@@ -974,31 +1038,36 @@ body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:
 </div>
 <figure class="phero-photo"><img alt="Voluntaria de Maisha junto a madres del taller de costura" height="782" src="https://maisha-site.vercel.app/img/voluntaria.jpg" width="766"/><span class="hand">Voluntaria 2025</span></figure>
 </div></section><div class="relleno" data-o="3" hidden=""><div class="wrap rq"><blockquote><p>Trabajar con las mamás Maisha fue un regalo inmenso: acompañarlas, escuchar sus historias y ver su resiliencia.</p><cite><strong>Margarita Pollock</strong>Voluntaria de Salud y Educación · Memoria 2025</cite></blockquote></div></div><div class="relleno" data-o="13" hidden=""><div class="wrap rq"><blockquote><p>Aprendí a tejer y tejí gorritos para mi hija. Planeo volver al colegio el año que viene. ¡Seguiré en contacto!</p><cite><strong>Barbara Atero</strong>Madre Maisha · Memoria 2025</cite></blockquote></div></div>
-<section class="sec"><div class="wrap">
-<div class="grid-2">
-<div><p class="eyebrow">Por qué sumarte</p><h2 class="h2" style="margin-top:12px">Un puente de esperanza</h2></div>
-<p class="lead">Al unirte, tu dedicación ayuda a estas mujeres a descubrir su potencial, empoderarse y construir un futuro mejor para ellas y sus familias. Puedes aportar desde la salud, la educación, la psicología, el diseño o cualquier otra área.</p>
+<section class="sec vol-why"><div class="wrap">
+<div class="vw-grid">
+<figure class="vw-photo"><img alt="Voluntarias Maisha junto a madres en Kibera" height="979" loading="lazy" src="https://maisha-site.vercel.app/img/voluntariado-2.jpg" width="1400"/><figcaption class="vw-badge"><b>Karibu</b><span>“bienvenida” en suajili: así te recibe la familia Maisha</span></figcaption></figure>
+<div class="vw-text">
+<p class="eyebrow">Por qué sumarte</p>
+<h2 class="h2">Un puente de <em>esperanza</em></h2>
+<p class="lead">Al unirte, tu dedicación ayuda a estas mujeres a descubrir su potencial, empoderarse y construir un futuro mejor para ellas y sus familias.</p>
+<p class="vw-sub">Puedes aportar desde tu área:</p>
+<ul class="vw-chips"><li>Salud</li><li>Educación</li><li>Psicología</li><li>Diseño</li><li>Trabajo social</li><li>¡Y más!</li></ul>
+</div>
 </div>
 </div></section><div class="relleno" data-o="2" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M10 44V5"></path><path class="f" d="M10 6h26l-5 7 5 7H10z"></path></svg><b>2025</b><div><strong>IF Social Impact Prize</strong><p>ganado con EmpowerHER, nuestro proyecto de empoderamiento económico.</p></div></div></div></div><div class="relleno" data-o="12" hidden=""><div class="wrap rq"><blockquote><p>Maisha, Vida. Una palabra tan potente en sí misma, pero que cobra aún más significado cuando uno la enfrenta en un contexto de extrema dificultad.</p><cite><strong>Verónica Córdova</strong>Coordinadora de Operaciones en Kenia · Memoria 2025</cite></blockquote></div></div>
 <section class="sec" id="boletin" style="padding-top:20px"><div class="wrap">
-<div class="head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a Kibera</h2></div>
-<ol class="steps">
-<li><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link">Descargar boletín →</a></li>
-<li><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link">Ir al formulario →</a></li>
-<li><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p></li>
+<div class="vsteps-panel">
+<div class="vs-head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a <em>Kibera</em></h2></div>
+<ol class="vsteps">
+<li><span class="vs-n">01</span><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link">Descargar boletín →</a></li>
+<li><span class="vs-n">02</span><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link">Ir al formulario →</a></li>
+<li><span class="vs-n">03</span><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p><span class="vs-hand">¡Karibu!</span></li>
 </ol>
+</div>
 </div></section><div class="relleno" data-o="1" hidden=""><div class="wrap rp"><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/salud-equipo.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-5.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-4.jpg"/></div></div><div class="relleno" data-o="11" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M3 17 24 8l21 9-21 9z"></path><path class="l" d="M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5"></path><path class="fs" d="M43 18v12"></path><circle class="f" cx="43" cy="32" r="2.6"></circle></svg><b>278</b><div><strong>Jóvenes</strong><p>formados en Derechos Humanos junto a la Universidad de Strathmore.</p></div></div></div></div>
-<section class="sec" style="padding-top:20px"><div class="wrap"><div class="gallery">
-<img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/voluntariado-1.jpg" width="1400"/><img alt="" height="979" loading="lazy" src="https://maisha-site.vercel.app/img/voluntariado-2.jpg" width="1400"/><img alt="" height="933" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-testimonio.jpg" width="1400"/>
-</div></div></section><div class="relleno" data-o="0" hidden=""><div class="wrap rq"><blockquote><p>Estos meses me enseñaron a apreciar lo que tengo, a valorar la vida y a amar sin condiciones.</p><cite><strong>Francisca Palma</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></div><div class="relleno" data-o="10" hidden=""><div class="wrap rp"><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-1.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/salud-2.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-4.jpg"/></div></div>
 <section class="sec"><div class="wrap quote">
 <img alt="Dominga Acosta" height="569" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/dominga-acosta.jpg" width="487"/>
 <blockquote><p>Maisha no solo acompaña embarazos; acompaña vidas. Ser parte de este proceso, aunque sea por unos meses, es algo que llevaré siempre conmigo. Asante sana, Maisha, por enseñarme tanto durante este tiempo.</p><cite><strong>Dominga Acosta</strong>Voluntaria de Sustentabilidad · Memoria 2025</cite></blockquote>
-</div></section><div class="relleno" data-o="1" hidden=""><div class="wrap rq"><blockquote><p>Creemos que vamos a hacer algo por ellas, pero finalmente ellas hacen mucho más por nosotros.</p><cite><strong>Magdalena Soto</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></div><div class="relleno" data-o="11" hidden=""><div class="rk"><div aria-hidden="true" class="kanga"></div><div class="wrap rk-in"><span class="hand">Karibu</span><p>Bienvenida a la familia Maisha</p></div><div aria-hidden="true" class="kanga"></div></div></div>
+</div></section><div class="relleno" data-o="0" hidden=""><div class="wrap rq"><blockquote><p>Estos meses me enseñaron a apreciar lo que tengo, a valorar la vida y a amar sin condiciones.</p><cite><strong>Francisca Palma</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></div><div class="relleno" data-o="10" hidden=""><div class="wrap rp"><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-1.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/salud-2.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-4.jpg"/></div></div>
 <section class="sec"><div class="wrap quote">
 <img alt="Antonia Robert" loading="lazy" src="https://maisha-site.vercel.app/img/testimonios/antonia-robert.jpg"/>
 <blockquote><p>Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.</p><cite><strong>Antonia Robert</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote>
-</div></section><div class="relleno" data-o="2" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M14 6h20M14 42h20"></path><rect class="f" height="30" rx="3" width="14" x="17" y="9"></rect><path class="fs-w" d="M17 15l14 5M17 22l14 5M17 29l14 5"></path><path class="l" d="M31 13c6 0 10 3 10 8s-5 7-5 12"></path></svg><b>50</b><div><strong>Mujeres</strong><p>capacitadas en costura y finanzas en Nairobi gracias al Fondo Chile.</p></div></div></div></div><div class="relleno" data-o="12" hidden=""><div class="wrap rq"><blockquote><p>Nuestro trabajo de acompañamiento va mucho más allá de facilitar actividades: es escuchar con respeto y estar presente.</p><cite><strong>Raquel Montero</strong>Voluntaria de Acogida · Memoria 2025</cite></blockquote></div></div>
+</div></section><div class="relleno" data-o="1" hidden=""><div class="wrap rq"><blockquote><p>Creemos que vamos a hacer algo por ellas, pero finalmente ellas hacen mucho más por nosotros.</p><cite><strong>Magdalena Soto</strong>Voluntaria Maisha · Memoria 2025</cite></blockquote></div></div><div class="relleno" data-o="11" hidden=""><div class="rk"><div aria-hidden="true" class="kanga"></div><div class="wrap rk-in"><span class="hand">Karibu</span><p>Bienvenida a la familia Maisha</p></div><div aria-hidden="true" class="kanga"></div></div></div>
 <section class="sec" id="postular" style="padding-top:20px"><div class="wrap">
 <div class="panel vform">
 <img alt="Grupo de voluntarios Maisha con la bandera de la fundación" height="933" src="https://maisha-site.vercel.app/img/voluntariado-3.jpg" width="1400"/>
@@ -1016,7 +1085,7 @@ body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:
 </div>
 </form>
 </div>
-</div></section><div class="relleno" data-o="3" hidden=""><div class="wrap rp"><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/salud-equipo.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-5.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-4.jpg"/></div></div><div class="relleno" data-o="13" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M10 44V5"></path><path class="f" d="M10 6h26l-5 7 5 7H10z"></path></svg><b>2025</b><div><strong>IF Social Impact Prize</strong><p>ganado con EmpowerHER, nuestro proyecto de empoderamiento económico.</p></div></div></div></div></div><div class="view" data-page="dona"><section class="dona-top"><div class="wrap dona-grid">
+</div></section><div class="relleno" data-o="2" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="l" d="M14 6h20M14 42h20"></path><rect class="f" height="30" rx="3" width="14" x="17" y="9"></rect><path class="fs-w" d="M17 15l14 5M17 22l14 5M17 29l14 5"></path><path class="l" d="M31 13c6 0 10 3 10 8s-5 7-5 12"></path></svg><b>50</b><div><strong>Mujeres</strong><p>capacitadas en costura y finanzas en Nairobi gracias al Fondo Chile.</p></div></div></div></div><div class="relleno" data-o="12" hidden=""><div class="wrap rq"><blockquote><p>Nuestro trabajo de acompañamiento va mucho más allá de facilitar actividades: es escuchar con respeto y estar presente.</p><cite><strong>Raquel Montero</strong>Voluntaria de Acogida · Memoria 2025</cite></blockquote></div></div></div><div class="view" data-page="dona"><section class="dona-top"><div class="wrap dona-grid">
 <div>
 <h1 class="h1">Ayúdanos a acompañar a <em>más madres</em></h1>
 <p class="lead" style="margin-top:20px">Tu aporte sostiene el centro de acogida, los controles de salud y los talleres en Kibera. Puedes hacerte socio con un aporte mensual o hacer una donación única.</p>
@@ -1061,12 +1130,19 @@ body{display:flex;flex-direction:column}body>main.fijo{flex:1 1 auto;min-height:
 </div>
 </div>
 </div></section><div class="relleno" data-o="2" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><path class="f" d="M18 6h12a6 6 0 0 1 6 6v3.5l5 2.5v12l-5 2.5V36a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6v-3.5L7 30V18l5-2.5V12a6 6 0 0 1 6-6z"></path><path class="fs-w" d="M20 16h.01M28 16h.01M24 22h.01M20 28h.01M28 28h.01M24 34h.01"></path></svg><b>12.000</b><div><strong>Toallas reutilizables</strong><p>entregadas en 2025 a niñas y jóvenes con Menstruación Sin Reglas.</p></div></div></div></div><div class="relleno" data-o="12" hidden=""><div class="wrap rq"><blockquote><p>Trabajar con las mamás Maisha fue un regalo inmenso: acompañarlas, escuchar sus historias y ver su resiliencia.</p><cite><strong>Margarita Pollock</strong>Voluntaria de Salud y Educación · Memoria 2025</cite></blockquote></div></div>
-<section class="sec" style="padding-top:20px"><div class="wrap"><div class="panel give">
-<div><p class="eyebrow">Hazte socio</p><h2 class="h2" style="margin-top:10px">Un aporte mensual, todo el año</h2>
-<p class="lead" style="margin-top:12px;font-size:1.05rem">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige el monto que te acomode y escríbenos para inscribirte.</p></div>
-<div class="bank"><span>Aporte</span><b>$10.000 · $25.000 · $100.000 al mes</b><span></span>
-<span>Inscripción</span><b>donaciones@fundacionmaisha.com</b><button class="copy" data-copy="donaciones@fundacionmaisha.com" type="button">Copiar</button>
-<span>Desde el extranjero</span><b>PayPal, en moneda internacional</b><span></span></div>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="socio">
+<div class="socio-text">
+<p class="eyebrow">Hazte socio</p>
+<h2 class="h2">Un aporte mensual, <em>todo el año</em></h2>
+<p class="lead">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige un monto y escríbenos para inscribirte.</p>
+<div class="socio-mail"><span>Inscríbete en</span><b>donaciones@fundacionmaisha.com</b><button class="copy" data-copy="donaciones@fundacionmaisha.com" type="button">Copiar</button></div>
+<p class="socio-note">¿Desde el extranjero? También puedes aportar por PayPal.</p>
+</div>
+<ul class="socio-tiers">
+<li><span class="st-k">Al mes</span><b>$10.000</b><p>Una ecografía: ver al bebé por primera vez.</p></li>
+<li class="st-hi"><span class="st-tag">Más elegido</span><span class="st-k">Al mes</span><b>$25.000</b><p>Un control prenatal: un embarazo acompañado, mes a mes.</p></li>
+<li><span class="st-k">Al mes</span><b>$100.000</b><p>Insumos y alimentación para una madre en acogida.</p></li>
+</ul>
 </div></div></section><div class="relleno" data-o="1" hidden=""><div class="wrap rp"><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/acogida-1.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/salud-2.jpg"/><img alt="" loading="lazy" src="https://maisha-site.vercel.app/img/educacion-4.jpg"/></div></div><div class="relleno" data-o="11" hidden=""><div class="wrap"><div class="rs"><svg aria-hidden="true" class="ico rs-ico" viewbox="-4 -4 56 56"><circle class="l" cx="11" cy="18" r="4.3"></circle><circle class="l" cx="37" cy="18" r="4.3"></circle><path class="l" d="M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42"></path><circle class="f" cx="24" cy="16" r="5.6"></circle></svg><b>4.000</b><div><strong>Jóvenes</strong><p>y 100 educadores formados en educación sexual y afectiva durante 2025.</p></div></div></div></div>
 <section class="sec"><div class="wrap">
 <div class="head"><p class="eyebrow">Tu aporte en Kibera</p><h2 class="h2">¿Qué podemos hacer con tus aportes?</h2></div>

@@ -600,7 +600,7 @@ def build_nosotros():
   </ul></nav>
 </div></section>
 
-<section class="sec" id="somos"><div class="wrap">
+<section class="sec somos-band" id="somos"><div class="wrap">
   <div class="g4 about">
     <div class="about-intro">
       <p class="eyebrow">Maisha significa vida</p>
@@ -806,20 +806,28 @@ def build_voluntariado():
   <figure class="phero-photo"><img src="img/voluntaria.jpg" alt="Voluntaria de Maisha junto a madres del taller de costura"><span class="hand">Voluntaria 2025</span></figure>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="grid-2">
-    <div><p class="eyebrow">Por qué sumarte</p><h2 class="h2" style="margin-top:12px">Un puente de esperanza</h2></div>
-    <p class="lead">Al unirte, tu dedicación ayuda a estas mujeres a descubrir su potencial, empoderarse y construir un futuro mejor para ellas y sus familias. Puedes aportar desde la salud, la educación, la psicología, el diseño o cualquier otra área.</p>
+<section class="sec vol-why"><div class="wrap">
+  <div class="vw-grid">
+    <figure class="vw-photo"><img src="img/voluntariado-2.jpg" alt="Voluntarias Maisha junto a madres en Kibera" loading="lazy"><figcaption class="vw-badge"><b>Karibu</b><span>“bienvenida” en suajili: así te recibe la familia Maisha</span></figcaption></figure>
+    <div class="vw-text">
+      <p class="eyebrow">Por qué sumarte</p>
+      <h2 class="h2">Un puente de <em>esperanza</em></h2>
+      <p class="lead">Al unirte, tu dedicación ayuda a estas mujeres a descubrir su potencial, empoderarse y construir un futuro mejor para ellas y sus familias.</p>
+      <p class="vw-sub">Puedes aportar desde tu área:</p>
+      <ul class="vw-chips"><li>Salud</li><li>Educación</li><li>Psicología</li><li>Diseño</li><li>Trabajo social</li><li>¡Y más!</li></ul>
+    </div>
   </div>
 </div></section>
 
 <section class="sec" id="boletin" style="padding-top:20px"><div class="wrap">
-  <div class="head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a Kibera</h2></div>
-  <ol class="steps">
-    <li><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="#boletin">Descargar boletín →</a></li>
-    <li><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link" href="#postular">Ir al formulario →</a></li>
-    <li><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p></li>
-  </ol>
+  <div class="vsteps-panel">
+    <div class="vs-head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a <em>Kibera</em></h2></div>
+    <ol class="vsteps">
+      <li><span class="vs-n">01</span><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="#boletin">Descargar boletín →</a></li>
+      <li><span class="vs-n">02</span><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link" href="#postular">Ir al formulario →</a></li>
+      <li><span class="vs-n">03</span><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p><span class="vs-hand">¡Karibu!</span></li>
+    </ol>
+  </div>
 </div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="gallery">
