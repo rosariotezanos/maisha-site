@@ -374,8 +374,8 @@ SPA_JS = '''<script>(function(){
     var v=document.querySelector('main.fijo > .view[data-page="'+page+'"]'); if(!v) return;
     views.forEach(function(x){x.hidden=(x!==v);});
     if(window.maishaFit) window.maishaFit();
-    var t=anchor && v.querySelector('#'+anchor);
-    (t||document.body).scrollIntoView({block:'start'});
+    try{window.scrollTo(0,0);}catch(err){}
+    document.body.scrollIntoView({block:'start'});
     var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded','false');}
     if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
     var menu=document.querySelector('.menu'); if(menu){menu.classList.add('nav-lock');setTimeout(function(){menu.classList.remove('nav-lock');},700);}
