@@ -10,6 +10,14 @@
 .steps h3{font-size:1.15rem}
 .steps p{color:var(--muted);font-size:.97rem}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
+.vdocs{margin-top:30px;padding-top:24px;border-top:1px solid rgba(8,19,38,.1);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vdocs-t{grid-column:1/-1;font:600 1rem var(--display);color:var(--navy)}
+.vdoc{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--navy);box-shadow:0 4px 14px rgba(8,19,38,.06);transition:transform .2s,box-shadow .2s;min-width:0}
+.vdoc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,19,38,.1)}
+.vdoc-i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--orange);color:#081326;display:grid;place-items:center;font:700 .78rem var(--display)}
+.vdoc b{display:block;font:600 .98rem var(--display)}
+.vdoc small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+@media (max-width:860px){.vdocs{grid-template-columns:1fr}}
 .vform{padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
 .vform > *{min-width:0}
 .vform img{width:100%;height:auto;border-radius:var(--r);align-self:start}
@@ -60,7 +68,7 @@
     <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Voluntariado</span></nav>
     <h1 class="h1">Involúcrate y sé <em>voluntario</em></h1>
     <p class="lead">En Maisha trabajamos por el bienestar de mujeres embarazadas en contextos vulnerables en Kenia. Junto a voluntarios y socios entregamos herramientas, cuidado y espacios seguros para proteger la dignidad de cada mujer.</p>
-    <div class="phero-cta"><a class="btn btn-donate" href="#postular">Postular</a><a class="btn btn-line" href="#boletin">Boletín voluntarios</a></div>
+    <div class="phero-cta"><a class="btn btn-donate" href="#postular">Postular</a><a class="btn btn-line" href="https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_b85195d584074212ac18eaf38fa64faf.pdf" target="_blank" rel="noopener">Folleto del voluntario</a></div>
   </div>
   <figure class="phero-photo"><img src="img/voluntaria.jpg" width="766" height="782" alt="Voluntaria de Maisha junto a madres del taller de costura"><span class="hand">Voluntaria 2025</span></figure>
 </div></section>
@@ -82,10 +90,16 @@
   <div class="vsteps-panel">
     <div class="vs-head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a <em>Kibera</em></h2></div>
     <ol class="vsteps">
-      <li><span class="vs-n">01</span><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="#boletin">Descargar boletín →</a></li>
+      <li><span class="vs-n">01</span><h3>Lee el folleto</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_b85195d584074212ac18eaf38fa64faf.pdf" target="_blank" rel="noopener">Descargar folleto (PDF) →</a></li>
       <li><span class="vs-n">02</span><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link" href="#postular">Ir al formulario →</a></li>
       <li><span class="vs-n">03</span><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p><span class="vs-hand">¡Karibu!</span></li>
     </ol>
+    <div class="vdocs">
+      <p class="vdocs-t">Documentos para voluntarios</p>
+      <a class="vdoc" href="https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_b85195d584074212ac18eaf38fa64faf.pdf" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Folleto del voluntario</b><small>Español · programas, requisitos y viaje</small></span></a>
+      <a class="vdoc" href="https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_6f8068297dbb424491535e6bb86f8651.pdf" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Volunteer booklet</b><small>English · programs and requirements</small></span></a>
+      <a class="vdoc" href="https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_0c1d46185ade4a42a472cd5e7270ec3b.pdf" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Boletín de bienvenida</b><small>English · welcome booklet</small></span></a>
+    </div>
   </div>
 </div></section>
 

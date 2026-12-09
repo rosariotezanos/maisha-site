@@ -483,3 +483,8 @@ html,body{overflow-x:clip}
 .drawer .cart-foot .btn{width:100%;justify-content:center}
 .drawer .empty{color:var(--muted);text-align:center;padding:40px 0;display:grid;gap:14px;justify-items:center}
 .cart-err{color:#b3261e;font-size:.9rem;margin-bottom:10px}
+
+/* Link a documento PDF bajo los botones de cabecera de cada programa */
+.pdoc{margin-top:14px;font-size:.92rem}
+.pdoc a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pdoc a:hover{color:var(--orange-dk,#c46f00)}

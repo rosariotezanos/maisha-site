@@ -273,6 +273,14 @@ def prog_cards():
 
 
 # ---------------------------------------------------------------- INICIO
+# Documentos PDF (copiados del sitio anterior al Media Manager del sitio nuevo de Wix)
+DOC_MEM_ES = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_895dc2e7091b41b1afda1b67e39d5581.pdf'
+DOC_MEM_EN = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_7df6ef24213642b5a3cfe9e04fc856be.pdf'
+DOC_VOL_ES = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_b85195d584074212ac18eaf38fa64faf.pdf'
+DOC_VOL_EN = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_6f8068297dbb424491535e6bb86f8651.pdf'
+DOC_BOLETIN = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_0c1d46185ade4a42a472cd5e7270ec3b.pdf'
+DOC_MEM_2023 = 'https://4f828654-d79b-48c9-8d90-e4d15f41637c.usrfiles.com/ugd/b0e00a_1532c3d8f8ab4dceab4e3ebea06b7fdc.pdf'
+
 def build_home():
     css = '''
 .hero{padding-top:0;position:relative}
@@ -405,7 +413,7 @@ def build_home():
       <div class="memo" data-reveal="right" data-delay="2">
         <img src="img/memoria-2025.jpg" alt="Portada de la Memoria 2025">
         <p>Testimonios y resultados en nuestra memoria anual.</p>
-        <a class="btn btn-donate btn-sm" href="https://b0e00a.filesusr.com/ugd/b0e00a_6677f65832fa480da73c89d214e3fc56.pdf" target="_blank" rel="noopener">Leer Memoria 2025</a>
+        <a class="btn btn-donate btn-sm" href="{DOC_MEM_ES}" target="_blank" rel="noopener">Leer Memoria 2025</a>
       </div>
     </div>
   </div>
@@ -678,7 +686,7 @@ def build_nosotros():
         <p class="eyebrow">Memorias</p>
         <h2 class="h2" style="margin-top:12px">#ImpactoMaisha</h2>
         <p class="lead" style="margin-top:14px">Nuestra memoria anual 2025 reúne el impacto de la fundación, testimonios y el trabajo de estos años.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-navy" href="https://b0e00a.filesusr.com/ugd/b0e00a_6677f65832fa480da73c89d214e3fc56.pdf" target="_blank" rel="noopener">Leer en español</a><a class="btn btn-line" href="https://b0e00a.filesusr.com/ugd/b0e00a_74d05944a801482ab61b5788d00f0738.pdf" target="_blank" rel="noopener">Read in English</a></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-navy" href="{DOC_MEM_ES}" target="_blank" rel="noopener">Leer en español</a><a class="btn btn-line" href="{DOC_MEM_EN}" target="_blank" rel="noopener">Read in English</a><a class="btn btn-line" href="{DOC_MEM_2023}" target="_blank" rel="noopener">Report 2023 (English)</a></div>
         <p style="margin-top:36px;font-weight:600">Agenda 2030</p>
         <p style="color:var(--muted);font-size:.95rem">Con nuestras acciones contribuimos a estos Objetivos de Desarrollo Sostenible de la ONU.</p>
         <ul class="ods"><li tabindex="0" style="background:#E5243B" aria-describedby="ods-1">1<span class="tip" role="tooltip" id="ods-1"><b>ODS 1 · Fin de la pobreza</b>Poner fin a la pobreza en todas sus formas en todo el mundo.<em>En Maisha: Acompañamos a madres de Kibera, uno de los asentamientos informales más grandes de África.</em></span></li><li tabindex="0" style="background:#4C9F38" aria-describedby="ods-3">3<span class="tip" role="tooltip" id="ods-3"><b>ODS 3 · Salud y bienestar</b>Garantizar una vida sana y promover el bienestar para todos en todas las edades.<em>En Maisha: Controles prenatales, atención del parto y salud mental para madres y recién nacidos.</em></span></li><li tabindex="0" style="background:#FF3A21" aria-describedby="ods-5">5<span class="tip" role="tooltip" id="ods-5"><b>ODS 5 · Igualdad de género</b>Lograr la igualdad entre los géneros y empoderar a todas las mujeres y las niñas.<em>En Maisha: Educación y herramientas para que mujeres y niñas decidan sobre su vida.</em></span></li><li tabindex="0" style="background:#A21942" aria-describedby="ods-8">8<span class="tip" role="tooltip" id="ods-8"><b>ODS 8 · Trabajo decente y crecimiento económico</b>Promover el crecimiento económico inclusivo, el empleo pleno y productivo y el trabajo decente para todos.<em>En Maisha: Capacitación en oficios, finanzas y emprendimiento en el programa de Sustentabilidad.</em></span></li><li tabindex="0" style="background:#DD1367" aria-describedby="ods-10">10<span class="tip" role="tooltip" id="ods-10"><b>ODS 10 · Reducción de las desigualdades</b>Reducir la desigualdad en los países y entre ellos.<em>En Maisha: Acceso a salud, educación y oportunidades para quienes viven en los slums de Nairobi.</em></span></li><li tabindex="0" style="background:#3F7E44" aria-describedby="ods-13">13<span class="tip" role="tooltip" id="ods-13"><b>ODS 13 · Acción por el clima</b>Adoptar medidas urgentes para combatir el cambio climático y sus efectos.<em>En Maisha: Toallas higiénicas reutilizables con Menstruación Sin Reglas: informada, ecológica y accesible.</em></span></li><li tabindex="0" style="background:#00689D" aria-describedby="ods-16">16<span class="tip" role="tooltip" id="ods-16"><b>ODS 16 · Paz, justicia e instituciones sólidas</b>Promover sociedades pacíficas e inclusivas y facilitar el acceso a la justicia para todos.<em>En Maisha: Formación en Derechos Humanos y Educación Cívica junto a la Universidad de Strathmore.</em></span></li><li tabindex="0" style="background:#19486A" aria-describedby="ods-17">17<span class="tip" role="tooltip" id="ods-17"><b>ODS 17 · Alianzas para lograr los objetivos</b>Fortalecer las alianzas mundiales para el desarrollo sostenible.<em>En Maisha: Trabajamos con AIEP, Teen STAR, TotoCareBox, ReaMedica, Amref y Fundación Kianda.</em></span></li></ul>
@@ -754,6 +762,7 @@ def build_program(p):
     <h1 class="h1">{e(p["title"])}</h1>
     <p class="lead">{e(p["intro"])}</p>
     <div class="phero-cta"><a class="btn btn-donate" href="dona.html">Apoyar este programa</a><a class="btn btn-line" href="voluntariado.html">Ser voluntario</a></div>
+    <p class="pdoc"><a href="{DOC_VOL_ES}" target="_blank" rel="noopener">Info voluntariado (PDF) ↓</a></p>
   </div>
   <figure class="phero-photo"><img src="img/{p["img"]}.jpg" alt="Programa {e(p["name"])} de Fundación Maisha"><span class="hand">{e(p["hand"])}</span></figure>
 </div></section>
@@ -792,6 +801,14 @@ def build_voluntariado():
 .steps h3{font-size:1.15rem}
 .steps p{color:var(--muted);font-size:.97rem}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
+.vdocs{margin-top:30px;padding-top:24px;border-top:1px solid rgba(8,19,38,.1);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vdocs-t{grid-column:1/-1;font:600 1rem var(--display);color:var(--navy)}
+.vdoc{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--navy);box-shadow:0 4px 14px rgba(8,19,38,.06);transition:transform .2s,box-shadow .2s;min-width:0}
+.vdoc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,19,38,.1)}
+.vdoc-i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--orange);color:#081326;display:grid;place-items:center;font:700 .78rem var(--display)}
+.vdoc b{display:block;font:600 .98rem var(--display)}
+.vdoc small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+@media (max-width:860px){.vdocs{grid-template-columns:1fr}}
 .vform{padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
 .vform > *{min-width:0}
 .vform img{width:100%;height:auto;border-radius:var(--r);align-self:start}
@@ -804,7 +821,7 @@ def build_voluntariado():
     <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Voluntariado</span></nav>
     <h1 class="h1">Involúcrate y sé <em>voluntario</em></h1>
     <p class="lead">En Maisha trabajamos por el bienestar de mujeres embarazadas en contextos vulnerables en Kenia. Junto a voluntarios y socios entregamos herramientas, cuidado y espacios seguros para proteger la dignidad de cada mujer.</p>
-    <div class="phero-cta"><a class="btn btn-donate" href="#postular">Postular</a><a class="btn btn-line" href="#boletin">Boletín voluntarios</a></div>
+    <div class="phero-cta"><a class="btn btn-donate" href="#postular">Postular</a><a class="btn btn-line" href="{DOC_VOL_ES}" target="_blank" rel="noopener">Folleto del voluntario</a></div>
   </div>
   <figure class="phero-photo"><img src="img/voluntaria.jpg" alt="Voluntaria de Maisha junto a madres del taller de costura"><span class="hand">Voluntaria 2025</span></figure>
 </div></section>
@@ -826,10 +843,16 @@ def build_voluntariado():
   <div class="vsteps-panel">
     <div class="vs-head"><p class="eyebrow">Cómo postular</p><h2 class="h2">Tres pasos para llegar a <em>Kibera</em></h2></div>
     <ol class="vsteps">
-      <li><span class="vs-n">01</span><h3>Lee el boletín</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="#boletin">Descargar boletín →</a></li>
+      <li><span class="vs-n">01</span><h3>Lee el folleto</h3><p>Ahí está la información de cada programa y los requisitos para viajar a Kenia.</p><a class="link" href="{DOC_VOL_ES}" target="_blank" rel="noopener">Descargar folleto (PDF) →</a></li>
       <li><span class="vs-n">02</span><h3>Completa el formulario</h3><p>Cuéntanos quién eres y en qué programa te gustaría participar.</p><a class="link" href="#postular">Ir al formulario →</a></li>
       <li><span class="vs-n">03</span><h3>Conversemos</h3><p>Nuestra coordinación de voluntariado te contactará para los siguientes pasos.</p><span class="vs-hand">¡Karibu!</span></li>
     </ol>
+    <div class="vdocs">
+      <p class="vdocs-t">Documentos para voluntarios</p>
+      <a class="vdoc" href="{DOC_VOL_ES}" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Folleto del voluntario</b><small>Español · programas, requisitos y viaje</small></span></a>
+      <a class="vdoc" href="{DOC_VOL_EN}" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Volunteer booklet</b><small>English · programs and requirements</small></span></a>
+      <a class="vdoc" href="{DOC_BOLETIN}" target="_blank" rel="noopener"><span class="vdoc-i">PDF</span><span><b>Boletín de bienvenida</b><small>English · welcome booklet</small></span></a>
+    </div>
   </div>
 </div></section>
 
