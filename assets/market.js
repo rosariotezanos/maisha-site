@@ -32,6 +32,11 @@ function tile(p) {
   </article>`;
 }
 
+// Orden de la tienda: el de la tienda original de Maisha. Los productos nuevos (no listados) van primero.
+const ORDER = ["Tote Bag Nairobi", "Collet Watamu", "Tote Bag Wambui", "Estuche Wambui", "Corazón Sagrado Baby", "Corazón Sagrado Big", "Corazón Sagrado Llavero", "Porta chupetes Baby", "Babero Baby", "Babero Big", "Elefante L", "Elefante M", "Elefante S", "Rinoceronte S", "Jirafa L", "Kesi Petite", "Kesi Medium", "Kesi Big", "Lanyard Masai Mara", "Lanyard Mini Masai Mini", "Estrellita Nyota", "Simio", "Joyero", "Necessaire"];
+const rank = (p) => { const i = ORDER.indexOf(p.name); return i < 0 ? -1 : i; };
+const ordered = (list) => list.slice().sort((a, b) => rank(a) - rank(b));
+
 function render(s) {
   const cs = s.categories || [];
   cats.innerHTML = cs.length ? [`<button type="button" data-cat="" aria-pressed="${!s.activeCategoryId}">Todos</button>`]
@@ -40,7 +45,7 @@ function render(s) {
   if (!s.products) { status.textContent = ""; grid.innerHTML = Array.from({ length: 8 }, () => '<div class="product sk"><div class="ph"></div><i></i><i></i></div>').join(""); return; }
   status.textContent = s.products.length ? "" : "No hay productos en esta categoría por ahora.";
   grid.classList.toggle("dim", s.loading);
-  grid.innerHTML = s.products.map(tile).join("");
+  grid.innerHTML = ordered(s.products).map(tile).join("");
   more.hidden = !s.hasMore;
   more.disabled = s.loadingMore;
 }
