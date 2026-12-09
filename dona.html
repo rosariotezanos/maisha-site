@@ -20,7 +20,9 @@
 .method{display:grid;gap:6px;padding:18px;border:1px solid var(--line);border-radius:16px}
 .method h3{font-size:1.02rem}
 .method p{font-size:.93rem;color:var(--muted)}
-.bank{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;font-size:.93rem;margin-top:6px}
+.bank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;font-size:.93rem;margin-top:6px}
+.bank b{overflow-wrap:break-word;min-width:0}
+.dona-grid>*,.dcard,.method{min-width:0}
 .bank span{color:var(--muted)}
 .bank b{font-weight:600;font-variant-numeric:tabular-nums}
 .copy{font:600 .78rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35em .8em;cursor:pointer}
@@ -32,7 +34,7 @@
 .what b{display:block;font:700 1.6rem var(--display);color:var(--orange-ink)}
 .what p{color:var(--muted);font-size:.95rem;margin-top:4px}
 @media (max-width:960px){.dona-grid{grid-template-columns:1fr}.what{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.amounts{grid-template-columns:1fr 1fr}.what{grid-template-columns:1fr}.dcard{padding:22px}}
+@media (max-width:480px){.amounts{grid-template-columns:1fr 1fr}.what{grid-template-columns:1fr}.dcard{padding:22px}.method{padding:16px}.bank{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.bank span{grid-column:1/-1;font-size:.8rem;margin-top:8px}.bank span:first-child{margin-top:0}}
 </style>
 <header class="site">
   <div class="wrap">
@@ -110,7 +112,7 @@
             <span>Banco</span><b>BCI · Cuenta corriente</b><span></span>
             <span>N° cuenta</span><b>28988957</b><button class="copy" type="button" data-copy="28988957">Copiar</button>
             <span>RUT</span><b>65.142.454-2</b><button class="copy" type="button" data-copy="65.142.454-2">Copiar</button>
-            <span>Email</span><b>donaciones@fundacionmaisha.com</b><button class="copy" type="button" data-copy="donaciones@fundacionmaisha.com">Copiar</button>
+            <span>Email</span><b>donaciones@<wbr>fundacionmaisha.com</b><button class="copy" type="button" data-copy="donaciones@fundacionmaisha.com">Copiar</button>
           </div>
         </div>
         <div class="method"><h3>Tarjeta de crédito o débito</h3><p>Visa, Mastercard y Redcompra a través de Webpay.</p><a class="btn btn-navy btn-sm" href="#unico" style="justify-self:start;margin-top:6px">Pagar con tarjeta</a></div>

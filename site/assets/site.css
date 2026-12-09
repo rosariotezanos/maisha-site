@@ -456,3 +456,6 @@ html{background:var(--navy)}
 .pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
 .pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
 @media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
+
+/* Nada se sale por el costado en celular (animaciones de entrada y decoraciones) */
+html,body{overflow-x:clip}
