@@ -268,7 +268,8 @@ if __name__ == '__main__':
 
 # ---------------------------------------------------------------- UN SOLO CÓDIGO (todas las páginas adentro)
 SPA_OUT = os.path.join(W.SITE, 'wix-un-codigo')
-SPA_PAGES = list(PAGES.keys()) + ['market']
+SPA_PAGES = list(PAGES.keys())
+STORE_URL = WIX + '/market'   # página de la tienda (Wix Stores)
 ANCHOR_VIEW = {'historia': 'historia', 'equipo': 'equipo', 'medios': 'equipo'}
 
 SPA_JS = '''<script>(function(){
@@ -283,6 +284,8 @@ SPA_JS = '''<script>(function(){
     var mm=document.getElementById('mobile-menu'); if(mm){mm.hidden=true;}
   }
   document.addEventListener('click',function(e){
+    var st=e.target.closest&&e.target.closest('[data-store]');
+    if(st){e.preventDefault();e.stopPropagation();try{window.top.location.href=st.href;}catch(err){window.open(st.href,'_blank','noopener');}return;}
     var a=e.target.closest&&e.target.closest('[data-go]'); if(!a) return;
     e.preventDefault(); e.stopPropagation(); show(a.getAttribute('data-go'), a.getAttribute('data-anchor'));
   },true);
@@ -309,7 +312,7 @@ def build_spa():
             t = st.string or ''
             if t and t not in seen:
                 seen.add(t); styles.append(t)
-    for n in ['dona', 'market']:
+    for n in ['dona']:
         doc = src(n)
         for sc in doc.find_all('script'):
             t = sc.string or ''
@@ -324,13 +327,16 @@ def build_spa():
         v = BeautifulSoup(f'<div class="view" data-page="{name}">' + '\n'.join(parts) + '</div>', 'html.parser')
         main.append(v)
     # el carrito de la tienda (fuera de main en la página original)
-    drawer = src('market').select_one('#drawer')
-    if drawer: base.find('body').append(BeautifulSoup(str(drawer), 'html.parser'))
+
     # links de Wix -> navegación interna
     for a in base.find_all('a', attrs={'data-wix': True}):
         h = a.get('href', '')
         page = h.replace(WIX, '').strip('/') or 'index'
-        a['href'] = '#'; a['data-go'] = page; del a['data-wix']
+        del a['data-wix']
+        if page == 'market':
+            a['href'] = STORE_URL; a['data-store'] = '1'
+        else:
+            a['href'] = '#'; a['data-go'] = page
     # anclas internas originales de Nosotros (kibera, memorias, somos)
     for a in base.select('a[data-go="nosotros"]'):
         txt = a.get_text(' ', strip=True).lower()
