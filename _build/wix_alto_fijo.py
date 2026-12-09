@@ -106,12 +106,14 @@ SOCIO = '''<section class="sec" style="padding-top:20px"><div class="wrap"><div 
 </div></div></section>'''
 
 DDHH = '''<section class="sec" style="padding-top:20px"><div class="wrap">
-  <div class="head"><p class="eyebrow">El proyecto 2025</p><h2 class="h2">Derechos Humanos y Ciudadanía, paso a paso</h2></div>
-  <ol class="steps">
-    <li><h3>Mayo 2025 · Inicio</h3><p>Comenzamos el proyecto gracias al fondo PAEE de la Embajada de Chile en Kenia.</p></li>
-    <li><h3>Formación</h3><p>278 jóvenes de los slums de Nairobi se formaron en Derechos Humanos y Educación Cívica junto a la Escuela de Derecho de la Universidad de Strathmore.</p></li>
-    <li><h3>Octubre 2025 · Graduación</h3><p>El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.</p></li>
-  </ol>
+  <div class="vsteps-panel">
+    <div class="vs-head"><p class="eyebrow">El proyecto 2025</p><h2 class="h2">Derechos Humanos y Ciudadanía, <em>paso a paso</em></h2></div>
+    <ol class="vsteps">
+      <li><span class="vs-n">01</span><span class="vs-date">Mayo 2025</span><h3>Inicio</h3><p>Comenzamos el proyecto gracias al fondo PAEE de la Embajada de Chile en Kenia.</p></li>
+      <li><span class="vs-n">02</span><span class="vs-date">2025</span><h3>Formación</h3><p>278 jóvenes de los slums de Nairobi se formaron en Derechos Humanos y Educación Cívica junto a la Escuela de Derecho de la Universidad de Strathmore.</p></li>
+      <li><span class="vs-n">03</span><span class="vs-date">Octubre 2025</span><h3>Graduación</h3><p>El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.</p><span class="vs-hand">¡Hongera!</span></li>
+    </ol>
+  </div>
 </div></section>'''
 
 CIERRE = '''<section class="cierre"><div class="kanga" aria-hidden="true"></div><div class="wrap cierre-in">
@@ -144,7 +146,7 @@ PAGES = {
     'programa-salud': ('Salud', 'programa-salud', lambda: [sec('programa-salud', i) for i in range(6)]),
     'programa-educacion': ('Educación Sexual', 'programa-educacion', lambda: [sec('programa-educacion', i) for i in (0, 1, 2, 3, 4, 6)]),
     'programa-sustentabilidad': ('Sustentabilidad', 'programa-sustentabilidad', lambda: [sec('programa-sustentabilidad', i) for i in range(6)]),
-    'programa-derechos': ('Derechos Humanos', 'programa-derechos', lambda: [sec('programa-derechos', i) for i in range(3)] + [DDHH] + [sec('programa-derechos', i) for i in (3, 4)]),
+    'programa-derechos': ('Derechos Humanos', 'programa-derechos', lambda: [sec('programa-derechos', 0), DDHH, sec('programa-derechos', 2)] + [sec('programa-derechos', i) for i in (3, 4)]),
 }
 
 # Reparte el espacio sobrante entre las secciones (en vez de dejarlo todo al final)
@@ -371,7 +373,7 @@ ANCHOR_VIEW = {'historia': 'historia', 'equipo': 'equipo', 'medios': 'equipo'}
 SPA_JS = '''<script>(function(){
   var views=[].slice.call(document.querySelectorAll('main.fijo > .view'));
   var topA=document.getElementById('maisha-top');
-  if(!topA){topA=document.createElement('div');topA.id='maisha-top';topA.tabIndex=-1;topA.setAttribute('aria-hidden','true');topA.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;outline:none;';document.body.insertBefore(topA,document.body.firstChild);}
+  if(!topA){topA=document.createElement('div');topA.id='maisha-top';topA.tabIndex=-1;topA.setAttribute('aria-hidden','true');topA.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;outline:none;scroll-margin-top:72px;';document.body.insertBefore(topA,document.body.firstChild);}
   function toTop(){
     try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(err){}
     try{topA.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});}catch(err){topA.scrollIntoView(true);}

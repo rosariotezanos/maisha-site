@@ -435,3 +435,7 @@ html{background:var(--navy)}
 
 @media (max-width:750px){.vw-grid{grid-template-columns:1fr;gap:28px}.vw-badge{right:12px;bottom:12px}}
 @media (min-width:751px) and (max-width:1000px){.vw-grid{gap:32px}.vw-badge{right:10px}}
+
+.vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
+/* cifras: con pocas cifras no se estiran a todo el ancho */
+.pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
