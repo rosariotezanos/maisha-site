@@ -439,3 +439,20 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: "Cómo acompañamos" y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:"";position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}

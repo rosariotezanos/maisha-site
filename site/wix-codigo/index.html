@@ -21,7 +21,7 @@ textarea{width:100%;height:70px;margin-top:12px;border:1px solid #E3E7EE;border-
 <li>Estira el elemento al ancho completo y dale la altura de la pantalla (unos 900 px).</li>
 </ol>
 <section class="it">
-  <div class="top"><div><h2>Inicio</h2><p>URL de la página en Wix: <code>(página de inicio)</code> · 57 KB</p></div>
+  <div class="top"><div><h2>Inicio</h2><p>URL de la página en Wix: <code>(página de inicio)</code> · 58 KB</p></div>
   <button type="button" data-i="index">Copiar código</button></div>
   <textarea id="c-index" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Fundación Maisha&lt;/title&gt;
@@ -467,6 +467,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .hero{padding-top:0;position:relative}
@@ -775,7 +792,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Nosotros</h2><p>URL de la página en Wix: <code>nosotros</code> · 71 KB</p></div>
+  <div class="top"><div><h2>Nosotros</h2><p>URL de la página en Wix: <code>nosotros</code> · 73 KB</p></div>
   <button type="button" data-i="nosotros">Copiar código</button></div>
   <textarea id="c-nosotros" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Nosotros · Fundación Maisha&lt;/title&gt;
@@ -1221,6 +1238,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .sec[id]{scroll-margin-top:170px}
@@ -1555,7 +1589,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 44 KB</p></div>
+  <div class="top"><div><h2>Voluntariado</h2><p>URL de la página en Wix: <code>voluntariado</code> · 45 KB</p></div>
   <button type="button" data-i="voluntariado">Copiar código</button></div>
   <textarea id="c-voluntariado" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Voluntariado · Fundación Maisha&lt;/title&gt;
@@ -2001,6 +2035,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
@@ -2196,7 +2247,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 46 KB</p></div>
+  <div class="top"><div><h2>Dona</h2><p>URL de la página en Wix: <code>dona</code> · 48 KB</p></div>
   <button type="button" data-i="dona">Copiar código</button></div>
   <textarea id="c-dona" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Dona · Fundación Maisha&lt;/title&gt;
@@ -2642,6 +2693,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .dona-top{padding-top:120px}
@@ -2870,7 +2938,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Maisha Market</h2><p>URL de la página en Wix: <code>market</code> · 50 KB</p></div>
+  <div class="top"><div><h2>Maisha Market</h2><p>URL de la página en Wix: <code>market</code> · 52 KB</p></div>
   <button type="button" data-i="market">Copiar código</button></div>
   <textarea id="c-market" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;The Maisha Market&lt;/title&gt;
@@ -3316,6 +3384,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .mk-hero{padding-top:120px}
@@ -3575,7 +3660,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Acogida</h2><p>URL de la página en Wix: <code>programa-acogida</code> · 48 KB</p></div>
+  <div class="top"><div><h2>Acogida</h2><p>URL de la página en Wix: <code>programa-acogida</code> · 50 KB</p></div>
   <button type="button" data-i="programa-acogida">Copiar código</button></div>
   <textarea id="c-programa-acogida" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Acogida · Fundación Maisha&lt;/title&gt;
@@ -4021,6 +4106,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -4064,14 +4166,15 @@ html{background:var(--navy)}
   &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img src=&quot;https://maisha-site.vercel.app/img/acogida-hero.jpg&quot; width=&quot;1400&quot; height=&quot;933&quot; alt=&quot;Programa Acogida de Fundación Maisha&quot;&gt;&lt;span class=&quot;hand&quot;&gt;Karibu, mamá&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
 
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;prog-block&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo &lt;em&gt;acompañamos&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Acompañamiento 24/7&lt;/h3&gt;&lt;p&gt;Apoyo telefónico permanente, visitas domiciliarias y un hogar temporal para madres que no cuentan con una red de apoyo.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Necesidades básicas&lt;/h3&gt;&lt;p&gt;Entregamos insumos, alimentación y cuidado a cada mujer y a su recién nacido.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Comunidad&lt;/h3&gt;&lt;p&gt;Organizamos encuentros de madres con la comunidad local y con la red de voluntarios Maisha en terreno.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
-  &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Acogida en cifras&lt;/h2&gt;
+  &lt;div class=&quot;pb-impact&quot;&gt;
+  &lt;div class=&quot;pb-ihead&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h3 class=&quot;h3&quot;&gt;Acogida en cifras&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;22&quot; cy=&quot;7.5&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;435&lt;/b&gt;&lt;strong&gt;Mujeres&lt;/strong&gt;&lt;p&gt;han recibido acompañamiento durante su embarazo y postparto.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M15 7h-4a3 3 0 0 0-3 3.3C9.4 27 21 38.6 37.7 40a3 3 0 0 0 3.3-3v-4l-8-3.2-3.6 3.6A24 24 0 0 1 18.6 22.6l3.6-3.6L19 11z&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M29 6.5A12.5 12.5 0 0 1 41.5 19M29 13a6 6 0 0 1 6 6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;232&lt;/b&gt;&lt;strong&gt;Con apoyo telefónico&lt;/strong&gt;&lt;p&gt;han recibido asistencia de nuestro equipo local en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M7 22 24 8l17 14v17a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M24 36c-5.6-3.7-8.6-6.6-8.6-10a4.3 4.3 0 0 1 8.6-1.4 4.3 4.3 0 0 1 8.6 1.4c0 3.4-3 6.3-8.6 10z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;133&lt;/b&gt;&lt;strong&gt;Madres indoor&lt;/strong&gt;&lt;p&gt;han vivido temporalmente en el centro de acogida Maisha.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M5 26 18 15l13 11v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M18 37c-3.6-2.4-5.6-4.3-5.6-6.5a2.8 2.8 0 0 1 5.6-.9 2.8 2.8 0 0 1 5.6.9c0 2.2-2 4.1-5.6 6.5z&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M37 5a6.5 6.5 0 0 0-6.5 6.5c0 5 6.5 11.5 6.5 11.5s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 37 5z&quot;/&gt;&lt;circle cx=&quot;37&quot; cy=&quot;11.5&quot; r=&quot;2.4&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;b&gt;48&lt;/b&gt;&lt;strong&gt;Madres outdoor&lt;/strong&gt;&lt;p&gt;acompañadas y visitadas regularmente en su casa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M7 19h34v7H7zM10 26h28v16H10zM24 19v23&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M24 19c-2.7-6.3-11.5-8-11-2.3.3 3 6 2.3 11 2.3zM24 19c2.7-6.3 11.5-8 11-2.3-.3 3-6 2.3-11 2.3z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;136&lt;/b&gt;&lt;strong&gt;Toto Care Box&lt;/strong&gt;&lt;p&gt;donadas, con un ajuar completo para los primeros meses.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M24 41C12 33.4 6 27.3 6 19.6A9.6 9.6 0 0 1 24 15a9.6 9.6 0 0 1 18 4.6C42 27.3 36 33.4 24 41z&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M12 25h6.5l3-5 4 9 3-4H36&quot;/&gt;&lt;/svg&gt;&lt;b&gt;100%&lt;/b&gt;&lt;strong&gt;Continuó su embarazo&lt;/strong&gt;&lt;p&gt;de las madres acompañadas por el programa.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot; hidden&gt;&lt;/section&gt;
 
 &lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap quote&quot;&gt;
   &lt;img src=&quot;https://maisha-site.vercel.app/img/testimonios/jacinta-fernandez.jpg&quot; width=&quot;386&quot; height=&quot;560&quot; alt=&quot;Jacinta Fernández&quot; loading=&quot;lazy&quot;&gt;
@@ -4209,7 +4312,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Salud</h2><p>URL de la página en Wix: <code>programa-salud</code> · 48 KB</p></div>
+  <div class="top"><div><h2>Salud</h2><p>URL de la página en Wix: <code>programa-salud</code> · 49 KB</p></div>
   <button type="button" data-i="programa-salud">Copiar código</button></div>
   <textarea id="c-programa-salud" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Salud · Fundación Maisha&lt;/title&gt;
@@ -4655,6 +4758,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -4698,14 +4818,15 @@ html{background:var(--navy)}
   &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img src=&quot;https://maisha-site.vercel.app/img/salud-hero.jpg&quot; width=&quot;1400&quot; height=&quot;933&quot; alt=&quot;Programa Salud de Fundación Maisha&quot;&gt;&lt;span class=&quot;hand&quot;&gt;Partos dignos&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
 
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;prog-block&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo &lt;em&gt;acompañamos&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Control y parto&lt;/h3&gt;&lt;p&gt;Ofrecemos controles prenatales, atención del parto y consejería en lactancia materna.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Seguimiento en casa&lt;/h3&gt;&lt;p&gt;Acompañamos a madres y recién nacidos con visitas domiciliarias continuas.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Capacidades locales&lt;/h3&gt;&lt;p&gt;Educamos y capacitamos al personal de salud local para potenciar habilidades en la propia comunidad.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
-  &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Salud en cifras&lt;/h2&gt;
+  &lt;div class=&quot;pb-impact&quot;&gt;
+  &lt;div class=&quot;pb-ihead&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h3 class=&quot;h3&quot;&gt;Salud en cifras&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;f&quot; d=&quot;M24 5s-12 13.5-12 22a12 12 0 0 0 24 0C36 18.5 24 5 24 5z&quot;/&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M18.5 28a5.5 5.5 0 0 0 5.5 5.5&quot;/&gt;&lt;/svg&gt;&lt;b&gt;100%&lt;/b&gt;&lt;strong&gt;Lactancia materna&lt;/strong&gt;&lt;p&gt;exclusiva durante los primeros meses.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6M19 24v5a10 10 0 0 0 20 0v-4&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;39&quot; cy=&quot;21&quot; r=&quot;5&quot;/&gt;&lt;/svg&gt;&lt;b&gt;895&lt;/b&gt;&lt;strong&gt;Controles prenatales&lt;/strong&gt;&lt;p&gt;a Madres Maisha, y 5.244 a madres de otras comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;24&quot; cy=&quot;14&quot; r=&quot;7&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M14 30a10 10 0 0 1 20 0v6a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M21 13.5h.01M27 13.5h.01M22 17.5c1.2.8 2.8.8 4 0&quot;/&gt;&lt;/svg&gt;&lt;b&gt;463&lt;/b&gt;&lt;strong&gt;Partos atendidos&lt;/strong&gt;&lt;p&gt;120 de Madres Maisha y 343 de madres de otras comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect class=&quot;l&quot; x=&quot;5&quot; y=&quot;6&quot; width=&quot;38&quot; height=&quot;27&quot; rx=&quot;3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M18 42h12M24 33v9&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M20 14a6 6 0 1 1 1.5 11.8c-2.8.6-5-1.4-5-4 0-1.7 1-2.6 1-4.3 0-1.6.9-3 2.5-3.5z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;276&lt;/b&gt;&lt;strong&gt;Ecografías&lt;/strong&gt;&lt;p&gt;obstétricas realizadas a Madres Maisha.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;123&lt;/b&gt;&lt;strong&gt;Madres capacitadas&lt;/strong&gt;&lt;p&gt;en prevención y cuidado de ellas y sus recién nacidos.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;327&lt;/b&gt;&lt;strong&gt;Personal de salud&lt;/strong&gt;&lt;p&gt;local capacitado.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot; hidden&gt;&lt;/section&gt;
 
 &lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap quote&quot;&gt;
   &lt;img src=&quot;https://maisha-site.vercel.app/img/testimonios/mitchel-auma.jpg&quot; width=&quot;430&quot; height=&quot;737&quot; alt=&quot;Mitchel Auma&quot; loading=&quot;lazy&quot;&gt;
@@ -4843,7 +4964,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Educación Sexual</h2><p>URL de la página en Wix: <code>programa-educacion</code> · 49 KB</p></div>
+  <div class="top"><div><h2>Educación Sexual</h2><p>URL de la página en Wix: <code>programa-educacion</code> · 51 KB</p></div>
   <button type="button" data-i="programa-educacion">Copiar código</button></div>
   <textarea id="c-programa-educacion" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Educación Sexual · Fundación Maisha&lt;/title&gt;
@@ -5289,6 +5410,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -5332,14 +5470,15 @@ html{background:var(--navy)}
   &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img src=&quot;https://maisha-site.vercel.app/img/educacion-hero.jpg&quot; width=&quot;1400&quot; height=&quot;1050&quot; alt=&quot;Programa Educación Sexual de Fundación Maisha&quot;&gt;&lt;span class=&quot;hand&quot;&gt;Menstruación sin reglas&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
 
-&lt;section class=&quot;sec tinted&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;prog-block&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo &lt;em&gt;acompañamos&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Junto a Teen STAR&lt;/h3&gt;&lt;p&gt;El programa internacional capacita a nuestros voluntarios en cambios corporales, ciclo menstrual, cerebro adolescente, planificación familiar, autoestima, emociones y relaciones.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Toma de decisiones&lt;/h3&gt;&lt;p&gt;Desarrollamos habilidades para decidir desde la libertad y la responsabilidad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Monitores locales&lt;/h3&gt;&lt;p&gt;Capacitamos a monitores de la comunidad de Kibera para que el programa se replique de forma continua en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
-  &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Educación Sexual en cifras&lt;/h2&gt;
+  &lt;div class=&quot;pb-impact&quot;&gt;
+  &lt;div class=&quot;pb-ihead&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h3 class=&quot;h3&quot;&gt;Educación Sexual en cifras&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;3.640&lt;/b&gt;&lt;strong&gt;Beneficiarios&lt;/strong&gt;&lt;p&gt;directos del programa educativo en colegios y comunidades.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;22&quot; cy=&quot;7.5&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M20 13.6c-2.6 2.4-3.9 6.5-3.9 11 0 3.9 1.2 7.2 3.4 9.7V44M24.5 13.6c1.6 1.6 1.7 3.7 1.2 6 6.3 1.5 10 5.3 10 9.6 0 4.4-3.6 7.5-8.8 7.8V44&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M30.4 32.6c-3.3-2.2-5-3.9-5-5.9a2.5 2.5 0 0 1 5-.8 2.5 2.5 0 0 1 5 .8c0 2-1.7 3.7-5 5.9z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;108&lt;/b&gt;&lt;strong&gt;Madres Maisha&lt;/strong&gt;&lt;p&gt;se han beneficiado del programa en sexualidad y afectividad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M6 42V22l18-10 18 10v20M6 42h36M20 42v-9h8v9&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M24 12V4&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M24 4h9l-2.5 3 2.5 3h-9z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;74&lt;/b&gt;&lt;strong&gt;Comunidades y escuelas&lt;/strong&gt;&lt;p&gt;donde se ha implementado el programa en Kenia.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;63&lt;/b&gt;&lt;strong&gt;Voluntarios y monitores&lt;/strong&gt;&lt;p&gt;capacitados para aplicar el programa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;f&quot; d=&quot;M18 6h12a6 6 0 0 1 6 6v3.5l5 2.5v12l-5 2.5V36a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6v-3.5L7 30V18l5-2.5V12a6 6 0 0 1 6-6z&quot;/&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M20 16h.01M28 16h.01M24 22h.01M20 28h.01M28 28h.01M24 34h.01&quot;/&gt;&lt;/svg&gt;&lt;b&gt;14.899&lt;/b&gt;&lt;strong&gt;Toallas reutilizables&lt;/strong&gt;&lt;p&gt;entregadas a niñas y adolescentes por Menstruación Sin Reglas.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;3.916&lt;/b&gt;&lt;strong&gt;Beneficiarias&lt;/strong&gt;&lt;p&gt;de la campaña educativa: 3.841 en Kenia y 75 en Chile.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot; hidden&gt;&lt;/section&gt;
 &lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;panel extra&quot;&gt;
   &lt;img src=&quot;https://maisha-site.vercel.app/img/educacion-toallas.jpg&quot; width=&quot;1080&quot; height=&quot;1080&quot; alt=&quot;Toallas higiénicas reutilizables de tela&quot; loading=&quot;lazy&quot;&gt;
   &lt;div&gt;&lt;p class=&quot;eyebrow&quot;&gt;Iniciativa&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Menstruación Sin Reglas&lt;/h2&gt;&lt;p class=&quot;hand&quot; style=&quot;margin-top:10px&quot;&gt;Informada · Ecológica · Accesible&lt;/p&gt;&lt;p class=&quot;lead&quot; style=&quot;margin-top:16px;font-size:1.05rem&quot;&gt;En Kenia la menstruación es uno de los principales motivos de ausentismo escolar, y en Chile es un problema para mujeres en situación de calle, privadas de libertad o en campamentos. Por eso recaudamos fondos para entregar toallas higiénicas reutilizables a niñas y jóvenes en Kenia y Chile. Cada entrega va acompañada de un taller sobre el ciclo menstrual y la higiene femenina.&lt;/p&gt;&lt;/div&gt;
@@ -5480,7 +5619,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 47 KB</p></div>
+  <div class="top"><div><h2>Sustentabilidad</h2><p>URL de la página en Wix: <code>programa-sustentabilidad</code> · 48 KB</p></div>
   <button type="button" data-i="programa-sustentabilidad">Copiar código</button></div>
   <textarea id="c-programa-sustentabilidad" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Sustentabilidad · Fundación Maisha&lt;/title&gt;
@@ -5926,6 +6065,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -5969,14 +6125,15 @@ html{background:var(--navy)}
   &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img src=&quot;https://maisha-site.vercel.app/img/sustentabilidad-hero.jpg&quot; width=&quot;1400&quot; height=&quot;933&quot; alt=&quot;Programa Sustentabilidad de Fundación Maisha&quot;&gt;&lt;span class=&quot;hand&quot;&gt;Hecho por mamás Maisha&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
 
-&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;prog-block&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo &lt;em&gt;acompañamos&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Oficios&lt;/h3&gt;&lt;p&gt;Capacitaciones en costura, computación, y finanzas y emprendimiento.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Ingresos propios&lt;/h3&gt;&lt;p&gt;Estrategias de ahorro y actividades generadoras de ingresos, como la confección para The Maisha Market.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Desarrollo personal&lt;/h3&gt;&lt;p&gt;Instancias recreativas y de aprendizaje que amplían horizontes y fortalecen la confianza.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
-  &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Sustentabilidad en cifras&lt;/h2&gt;
+  &lt;div class=&quot;pb-impact&quot;&gt;
+  &lt;div class=&quot;pb-ihead&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h3 class=&quot;h3&quot;&gt;Sustentabilidad en cifras&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle class=&quot;l&quot; cx=&quot;11&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;circle class=&quot;l&quot; cx=&quot;37&quot; cy=&quot;18&quot; r=&quot;4.3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M3 38v-2.5a8 8 0 0 1 12.5-6.6M45 38v-2.5a8 8 0 0 0-12.5-6.6M14 42v-3.5a10 10 0 0 1 20 0V42&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;24&quot; cy=&quot;16&quot; r=&quot;5.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;144&lt;/b&gt;&lt;strong&gt;Beneficiarias directas&lt;/strong&gt;&lt;p&gt;han participado de nuestros programas de sustentabilidad.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect class=&quot;l&quot; x=&quot;6&quot; y=&quot;9&quot; width=&quot;36&quot; height=&quot;33&quot; rx=&quot;3&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M6 18h36M15 5v8M33 5v8&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M14 29l3 3 5-6M27 29l3 3 5-6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;803&lt;/b&gt;&lt;strong&gt;Sesiones&lt;/strong&gt;&lt;p&gt;impartidas para fortalecer el aprendizaje.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M14 6h20M14 42h20&quot;/&gt;&lt;rect class=&quot;f&quot; x=&quot;17&quot; y=&quot;9&quot; width=&quot;14&quot; height=&quot;30&quot; rx=&quot;3&quot;/&gt;&lt;path class=&quot;fs-w&quot; d=&quot;M17 15l14 5M17 22l14 5M17 29l14 5&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M31 13c6 0 10 3 10 8s-5 7-5 12&quot;/&gt;&lt;/svg&gt;&lt;b&gt;50&lt;/b&gt;&lt;strong&gt;Mujeres&lt;/strong&gt;&lt;p&gt;capacitadas en costura y finanzas con el Fondo Chile en 2025.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot; hidden&gt;&lt;/section&gt;
 
 &lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap quote&quot;&gt;
   &lt;img src=&quot;https://maisha-site.vercel.app/img/testimonios/seline-atieno.jpg&quot; width=&quot;351&quot; height=&quot;604&quot; alt=&quot;Seline Atieno&quot; loading=&quot;lazy&quot;&gt;
@@ -6114,7 +6271,7 @@ html{background:#fff}
 main &gt; section:last-child{padding-bottom:72px}
 &lt;/style&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
 </section><section class="it">
-  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 46 KB</p></div>
+  <div class="top"><div><h2>Derechos Humanos</h2><p>URL de la página en Wix: <code>programa-derechos</code> · 47 KB</p></div>
   <button type="button" data-i="programa-derechos">Copiar código</button></div>
   <textarea id="c-programa-derechos" readonly spellcheck="false">&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;&lt;style&gt;:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;title&gt;Derechos Humanos · Fundación Maisha&lt;/title&gt;
@@ -6560,6 +6717,23 @@ html{background:var(--navy)}
 .vs-date{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--orange-ink)}
 /* cifras: con pocas cifras no se estiran a todo el ancho */
 .pimpact .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Programas: &quot;Cómo acompañamos&quot; y las cifras en un mismo bloque */
+.prog-block{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);padding:56px 52px 52px;background:linear-gradient(160deg,var(--orange-soft) 0%,#FBF4EA 40%,var(--sand) 100%)}
+.prog-block::before{content:&quot;&quot;;position:absolute;left:0;right:0;top:0;height:10px;background-color:var(--orange);background-image:linear-gradient(45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,rgba(255,255,255,.95) 42% 58%,transparent 58%);background-size:10px 10px}
+.prog-block .head{margin-bottom:34px}
+.prog-block .does{position:relative}
+.prog-block .does::before{content:&quot;&quot;;position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed rgba(178,95,8,.4);z-index:0}
+.prog-block .does .card{position:relative;z-index:1;background:#fff;border:0;box-shadow:0 14px 34px -24px rgba(8,19,38,.35)}
+.prog-block .does .card i{background:var(--orange);color:var(--ink)}
+.pb-impact{margin-top:44px;padding-top:40px;border-top:1px solid rgba(178,95,8,.22)}
+.pb-ihead .h3{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin:8px 0 0;color:var(--ink)}
+.pb-impact .stats{margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
+.pb-impact .stat b{color:var(--ink);font-size:clamp(1.9rem,3vw,2.5rem)}
+.pb-impact .stat strong{color:var(--orange-ink);font-size:.76rem}
+.pb-impact .stat p{color:var(--muted);font-size:.9rem;line-height:1.4}
+.pb-impact .stat-ico{width:34px;height:34px;padding:11px;margin-bottom:14px;background:#fff}
+@media (max-width:860px){.prog-block{padding:40px 22px 30px}.prog-block .does::before{display:none}}
 &lt;/style&gt;
 &lt;style&gt;
 .does{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -6603,14 +6777,15 @@ html{background:var(--navy)}
   &lt;figure class=&quot;phero-photo&quot;&gt;&lt;img src=&quot;https://maisha-site.vercel.app/img/derechos-hero.jpg&quot; width=&quot;1400&quot; height=&quot;1050&quot; alt=&quot;Programa Derechos Humanos de Fundación Maisha&quot;&gt;&lt;span class=&quot;hand&quot;&gt;Dignidad&lt;/span&gt;&lt;/figure&gt;
 &lt;/div&gt;&lt;/section&gt;
 
-&lt;section class=&quot;sec tinted&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo acompañamos&lt;/h2&gt;&lt;/div&gt;
+&lt;section class=&quot;sec&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;prog-block&quot;&gt;
+  &lt;div class=&quot;head&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Qué hacemos&lt;/p&gt;&lt;h2 class=&quot;h2&quot;&gt;Cómo &lt;em&gt;acompañamos&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;does&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;1&lt;/i&gt;&lt;h3&gt;Derechos Humanos y Ciudadanía&lt;/h3&gt;&lt;p&gt;En 2025, con el fondo PAEE de la Cancillería de Chile, ejecutamos el primer proyecto del programa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;2&lt;/i&gt;&lt;h3&gt;Junto a Strathmore&lt;/h3&gt;&lt;p&gt;Formamos a jóvenes en Derechos Humanos y Educación Cívica con la Escuela de Derecho de la Universidad de Strathmore.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;i aria-hidden=&quot;true&quot;&gt;3&lt;/i&gt;&lt;h3&gt;Graduación&lt;/h3&gt;&lt;p&gt;El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;pimpact&quot;&gt;
-  &lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:12px&quot;&gt;Derechos Humanos en cifras&lt;/h2&gt;
+  &lt;div class=&quot;pb-impact&quot;&gt;
+  &lt;div class=&quot;pb-ihead&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Impacto&lt;/p&gt;&lt;h3 class=&quot;h3&quot;&gt;Derechos Humanos en cifras&lt;/h3&gt;&lt;/div&gt;
   &lt;div class=&quot;stats&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M3 17 24 8l21 9-21 9z&quot;/&gt;&lt;path class=&quot;l&quot; d=&quot;M11 21.5V31c0 3.3 5.8 6.5 13 6.5s13-3.2 13-6.5v-9.5&quot;/&gt;&lt;path class=&quot;fs&quot; d=&quot;M43 18v12&quot;/&gt;&lt;circle class=&quot;f&quot; cx=&quot;43&quot; cy=&quot;32&quot; r=&quot;2.6&quot;/&gt;&lt;/svg&gt;&lt;b&gt;278&lt;/b&gt;&lt;strong&gt;Jóvenes&lt;/strong&gt;&lt;p&gt;de slums de Nairobi capacitados en Derechos Humanos y Educación Cívica.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;svg class=&quot;ico stat-ico&quot; viewBox=&quot;-4 -4 56 56&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;l&quot; d=&quot;M10 44V5&quot;/&gt;&lt;path class=&quot;f&quot; d=&quot;M10 6h26l-5 7 5 7H10z&quot;/&gt;&lt;/svg&gt;&lt;b&gt;2025&lt;/b&gt;&lt;strong&gt;Primer proyecto&lt;/strong&gt;&lt;p&gt;del nuevo y quinto programa Maisha.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec&quot; hidden&gt;&lt;/section&gt;
 
 
 &lt;section class=&quot;sec&quot; style=&quot;padding-top:20px&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;

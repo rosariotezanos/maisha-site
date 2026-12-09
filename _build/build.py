@@ -724,11 +724,13 @@ def build_program(p):
     does = ''.join(f'<div class="card"><i aria-hidden="true">{i+1}</i><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(p["does"]))
     st, note = stats_html(p.get("stats", []), p.get("stats_note"))
     impact = ''
+    impact_in = ''
     if p.get("stats"):
-        impact = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="pimpact">
-  <p class="eyebrow">Impacto</p><h2 class="h2" style="margin-top:12px">{e(p["name"])} en cifras</h2>
+        impact_in = f'''<div class="pb-impact">
+  <div class="pb-ihead"><p class="eyebrow">Impacto</p><h3 class="h3">{e(p["name"])} en cifras</h3></div>
   <div class="stats">{st}</div>{note}
-</div></div></section>'''
+</div>'''
+        impact = '<section class="sec" hidden></section>'
     elif note:
         impact = f'<section class="sec tight"><div class="wrap">{note}</div></section>'
     extra = ''
@@ -755,10 +757,11 @@ def build_program(p):
   <figure class="phero-photo"><img src="img/{p["img"]}.jpg" alt="Programa {e(p["name"])} de Fundación Maisha"><span class="hand">{e(p["hand"])}</span></figure>
 </div></section>
 
-<section class="sec{tint}"><div class="wrap">
-  <div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo acompañamos</h2></div>
+<section class="sec"><div class="wrap"><div class="prog-block">
+  <div class="head"><p class="eyebrow">Qué hacemos</p><h2 class="h2">Cómo <em>acompañamos</em></h2></div>
   <div class="does">{does}</div>
-</div></section>
+  {impact_in}
+</div></div></section>
 {impact}
 {extra}
 {quote_html(p.get("quote"))}

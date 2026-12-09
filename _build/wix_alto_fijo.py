@@ -146,7 +146,7 @@ PAGES = {
     'programa-salud': ('Salud', 'programa-salud', lambda: [sec('programa-salud', i) for i in range(6)]),
     'programa-educacion': ('Educación Sexual', 'programa-educacion', lambda: [sec('programa-educacion', i) for i in (0, 1, 2, 3, 4, 6)]),
     'programa-sustentabilidad': ('Sustentabilidad', 'programa-sustentabilidad', lambda: [sec('programa-sustentabilidad', i) for i in range(6)]),
-    'programa-derechos': ('Derechos Humanos', 'programa-derechos', lambda: [sec('programa-derechos', 0), DDHH, sec('programa-derechos', 2)] + [sec('programa-derechos', i) for i in (3, 4)]),
+    'programa-derechos': ('Derechos Humanos', 'programa-derechos', lambda: [sec('programa-derechos', i) for i in (0, 1, 3, 4)]),
 }
 
 # Reparte el espacio sobrante entre las secciones (en vez de dejarlo todo al final)
