@@ -269,7 +269,7 @@ if __name__ == '__main__':
 # ---------------------------------------------------------------- UN SOLO CÓDIGO (todas las páginas adentro)
 SPA_OUT = os.path.join(W.SITE, 'wix-un-codigo')
 SPA_PAGES = list(PAGES.keys())
-STORE_URL = WIX + '/market'   # página de la tienda (Wix Stores)
+STORE_URL = WIX + '/category/all-products'   # página de la tienda (Wix Stores)
 ANCHOR_VIEW = {'historia': 'historia', 'equipo': 'equipo', 'medios': 'equipo'}
 
 SPA_JS = '''<script>(function(){
