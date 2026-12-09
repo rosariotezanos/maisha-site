@@ -459,3 +459,27 @@ html{background:var(--navy)}
 
 /* Nada se sale por el costado en celular (animaciones de entrada y decoraciones) */
 html,body{overflow-x:clip}
+
+/* Carrito (Wix Stores), disponible en todas las páginas */
+.drawer{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;background:rgba(11,24,48,.45)}
+.drawer[hidden]{display:none}
+.drawer aside{width:min(420px,100%);height:100%;background:var(--paper);display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:-20px 0 40px rgba(0,0,0,.2);outline:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:static;background:none;box-shadow:none;padding:0}
+.drawer h2{font:700 var(--step-2,1.6rem) var(--display)}
+.drawer .x{border:0;background:var(--sand);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+.drawer .lines{flex:1;overflow:auto;display:grid;gap:16px;align-content:start}
+.drawer .line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start}
+.drawer .line img,.drawer .ph-img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--sand);display:block}
+.drawer .line b{display:block;font:600 .95rem var(--display)}
+.drawer .line span{display:block;font-size:.82rem;color:var(--muted)}
+.drawer .line .warn{color:var(--orange-ink)}
+.drawer .line strong{font:600 .95rem var(--display);font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.qty button[disabled]{opacity:.4;cursor:not-allowed}
+.qty .rm{width:auto;height:auto;border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.8rem;margin-left:6px}
+.drawer .total{display:flex;justify-content:space-between;font:700 1.1rem var(--display);padding:16px 0 4px;border-top:1px solid var(--line);margin-top:12px}
+.drawer .small-note{color:var(--muted);font-size:.82rem;margin-bottom:14px}
+.drawer .cart-foot .btn{width:100%;justify-content:center}
+.drawer .empty{color:var(--muted);text-align:center;padding:40px 0;display:grid;gap:14px;justify-items:center}
+.cart-err{color:#b3261e;font-size:.9rem;margin-bottom:10px}

@@ -16,13 +16,6 @@
       try{navigator.clipboard.writeText(t).then(done,function(){done();});}catch(err){done();}
     });
   });
-  // Cart badge (shared with the Market page)
-  window.maishaCart={
-    read:function(){try{return JSON.parse(localStorage.getItem('maisha-cart')||'[]');}catch(e){return [];}},
-    write:function(c){try{localStorage.setItem('maisha-cart',JSON.stringify(c));}catch(e){} window.maishaCart.badge(c);},
-    badge:function(c){var n=(c||window.maishaCart.read()).reduce(function(a,i){return a+i.q;},0);document.querySelectorAll('[data-cart-count]').forEach(function(el){el.textContent=n;el.hidden=!n;});}
-  };
-  window.maishaCart.badge();
 })();
 
 // Aparición suave de textos y tarjetas al hacer scroll + conteo de cifras
