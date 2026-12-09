@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Códigos para Wix (editor Harmony): todas las páginas con la MISMA altura.
+
+- Sin menú, sin pie de página y sin botones de navegación.
+- El contenido se reparte entre páginas para que todas midan parecido.
+- La altura queda fija por tamaño de pantalla (computador / tablet / celular);
+  el espacio que sobra lo absorbe un bloque de cierre al final de cada página.
+Salida: site/wix-alto-fijo/index.html
+Uso: python3 _build/wix_alto_fijo.py [--medir]
+"""
+import html, os, re, sys
+from bs4 import BeautifulSoup
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wix_codigo as W
+import wix_sin_botones as SB
+
+OUT = os.path.join(W.SITE, 'wix-alto-fijo')
+MEASURE = '--medir' in sys.argv
+
+# Altura única por tamaño de pantalla (px). Breakpoints de Wix: ≥1001 / 751–1000 / ≤750
+H = {'desktop': 4050, 'tablet': 5450, 'mobile': 6100}
+
+SRC = {}
+
+
+def src(name):
+    if name not in SRC:
+        SRC[name] = BeautifulSoup(SB.strip(W.page_code(name), name), 'html.parser')
+    return SRC[name]
+
+
+def sec(name, i):
+    main = src(name).find('main')
+    return str([c for c in main.children if getattr(c, 'name', None)][i])
+
+
+def hero(eyebrow, title, lead, img, hand):
+    return f'''<section class="phero"><div class="wrap phero-grid">
+  <div><p class="eyebrow" style="margin-bottom:14px">{eyebrow}</p><h1 class="h1">{title}</h1><p class="lead">{lead}</p></div>
+  <figure class="phero-photo"><img src="{W.BASE}img/{img}.jpg" alt=""><span class="hand">{hand}</span></figure>
+</div></section>'''
+
+
+def quote(text, who, role, img=None):
+    if not img:
+        return f'''<section class="sec"><div class="wrap qsolo"><blockquote><p>{html.escape(text)}</p><cite><strong>{html.escape(who)}</strong>{html.escape(role)}</cite></blockquote></div></section>'''
+    return f'''<section class="sec"><div class="wrap quote">
+  <img src="{W.BASE}img/{img}.jpg" alt="{html.escape(who)}" loading="lazy">
+  <blockquote><p>{html.escape(text)}</p><cite><strong>{html.escape(who)}</strong>{html.escape(role)}</cite></blockquote>
+</div></section>'''
+
+
+def gallery_first(name, i, n):
+    h = BeautifulSoup(sec(name, i), 'html.parser')
+    for img in h.select('.gallery img')[n:]:
+        img.decompose()
+    return str(h)
+
+
+SOCIO = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="panel give">
+  <div><p class="eyebrow">Hazte socio</p><h2 class="h2" style="margin-top:10px">Un aporte mensual, todo el año</h2>
+  <p class="lead" style="margin-top:12px;font-size:1.05rem">Los socios nos permiten planificar y acompañar a cada madre de principio a fin. Elige el monto que te acomode y escríbenos para inscribirte.</p></div>
+  <div class="bank"><span>Aporte</span><b>$10.000 · $25.000 · $100.000 al mes</b><span></span>
+  <span>Inscripción</span><b>donaciones@fundacionmaisha.com</b><button class="copy" type="button" data-copy="donaciones@fundacionmaisha.com">Copiar</button>
+  <span>Desde el extranjero</span><b>PayPal, en moneda internacional</b><span></span></div>
+</div></div></section>'''
+
+DDHH = '''<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="head"><p class="eyebrow">El proyecto 2025</p><h2 class="h2">Derechos Humanos y Ciudadanía, paso a paso</h2></div>
+  <ol class="steps">
+    <li><h3>Mayo 2025 · Inicio</h3><p>Comenzamos el proyecto gracias al fondo PAEE de la Embajada de Chile en Kenia.</p></li>
+    <li><h3>Formación</h3><p>278 jóvenes de los slums de Nairobi se formaron en Derechos Humanos y Educación Cívica junto a la Escuela de Derecho de la Universidad de Strathmore.</p></li>
+    <li><h3>Octubre 2025 · Graduación</h3><p>El ciclo cerró con una ceremonia de graduación en la Strathmore Law Clinic.</p></li>
+  </ol>
+</div></section>'''
+
+CIERRE = '''<section class="cierre"><div class="kanga" aria-hidden="true"></div><div class="wrap cierre-in">
+  <span class="cierre-mark" aria-hidden="true"></span>
+  <p class="cierre-t">Maisha significa <b>vida</b></p>
+  <p class="cierre-s">Fundación chilena que acompaña a mujeres embarazadas, madres y jóvenes en Kibera, Nairobi.</p>
+  <p class="cierre-c">contacto@fundacionmaisha.com · Santiago, Chile · Nairobi, Kenia</p>
+</div></section>'''
+
+PAGES = {
+    'index': ('Inicio', '(página de inicio)', lambda: [sec('index', i) for i in (0, 1, 2, 3, 6)]),
+    'nosotros': ('Nosotros', 'nosotros', lambda: [sec('nosotros', 0), sec('nosotros', 1), sec('nosotros', 4), sec('nosotros', 6), sec('index', 7)]),
+    'historia': ('Historia', 'historia', lambda: [
+        hero('Nuestra historia', 'Maisha nació en el corazón de <em>Kibera</em>',
+             'Desde 2009, cuando Mama Domitila empezó a acompañar a mujeres embarazadas en su población, hasta hoy.',
+             'historia-2009', 'Desde 2009'),
+        sec('nosotros', 2), sec('index', 4)]),
+    'equipo': ('Equipo', 'equipo', lambda: [
+        hero('Equipo', 'Las personas detrás de <em>Maisha</em>',
+             'Un equipo entre Chile y Kenia: directorio, coordinación en terreno y asesores de cada programa.',
+             'historia-equipo', 'Chile ♥ Kenia'),
+        sec('nosotros', 5), sec('nosotros', 3)]),
+    'voluntariado': ('Voluntariado', 'voluntariado', lambda: [sec('voluntariado', i) for i in range(3)] + [gallery_first('voluntariado', 3, 3), sec('voluntariado', 4)] + [
+        quote('Nosotros no le vamos a cambiar el mundo a nadie; las únicas que pueden hacerlo son ellas. Pero sí creo profundamente que podemos empoderarlas, apoyarlas, entregarles cariño, risas y ser parte de su red, de su familia extendida.',
+              'Antonia Robert', 'Voluntaria Maisha · Memoria 2025'), sec('voluntariado', 5)]),
+    'dona': ('Dona', 'dona', lambda: [sec('dona', 0), SOCIO, sec('dona', 1), sec('index', 3),
+                                      quote('Gracias por encargarse de mis gastos del hospital. Tuve una cesárea y agradecí mucho que me ayudaran con todos los gastos. ¡Gracias a Dios estoy viva!',
+                                            'Mitchel Auma', 'Madre Maisha, mamá de Velt · Memoria 2025', 'testimonios/mitchel-auma')]),
+    'programa-acogida': ('Acogida', 'programa-acogida', lambda: [sec('programa-acogida', i) for i in range(4)] + [gallery_first('programa-acogida', 4, 3), sec('programa-acogida', 5)]),
+    'programa-salud': ('Salud', 'programa-salud', lambda: [sec('programa-salud', i) for i in range(6)]),
+    'programa-educacion': ('Educación Sexual', 'programa-educacion', lambda: [sec('programa-educacion', i) for i in (0, 1, 2, 3, 4, 6)]),
+    'programa-sustentabilidad': ('Sustentabilidad', 'programa-sustentabilidad', lambda: [sec('programa-sustentabilidad', i) for i in range(6)]),
+    'programa-derechos': ('Derechos Humanos', 'programa-derechos', lambda: [sec('programa-derechos', i) for i in range(3)] + [DDHH] + [sec('programa-derechos', i) for i in (3, 4)]),
+}
+
+# Reparte el espacio sobrante entre las secciones (en vez de dejarlo todo al final)
+FIT_JS = '''<script>(function(){
+  var m=document.querySelector('main.fijo'); if(!m) return;
+  var secs=[].slice.call(m.children).filter(function(e){return !e.classList.contains('cierre');});
+  var base=secs.map(function(s){return parseFloat(getComputedStyle(s).paddingBottom)||0;});
+  function fit(){
+    secs.forEach(function(s,i){s.style.paddingBottom=base[i]+'px';});
+    var c=m.querySelector('.cierre'), natural=0;
+    secs.forEach(function(s){natural+=s.offsetHeight;});
+    natural+=parseFloat(getComputedStyle(c).minHeight)||0;
+    var extra=m.clientHeight-natural;
+    if(extra>0){var per=Math.floor(extra*0.8/secs.length);secs.forEach(function(s,i){s.style.paddingBottom=(base[i]+per)+'px';});}
+  }
+  fit(); window.addEventListener('load',fit); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){var t,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(fit,60);});ro.observe(document.body);secs.forEach(function(s){ro.observe(s.firstElementChild||s);});}
+  [].forEach.call(m.querySelectorAll('img'),function(i){if(!i.complete)i.addEventListener('load',function(){setTimeout(fit,30);});});
+})();</script>'''
+
+FIX_CSS = '''
+html,body{margin:0;background:#fff}
+main.fijo{display:flex;flex-direction:column;overflow:hidden}
+main.fijo > section{flex:0 0 auto}
+main.fijo > .cierre{flex:1 1 auto;min-height:230px;display:flex;flex-direction:column;background:var(--sand)}
+.cierre-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-block:28px;text-align:center}
+.cierre-in p{margin:0}
+.cierre-t{font:600 1.35rem var(--display);color:var(--ink)}
+.cierre-s{max-width:46ch;color:var(--muted);font-size:1rem}
+.cierre-c{font-size:.9rem;color:var(--muted);letter-spacing:.02em}
+@media (min-width:601px){main.fijo .ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:750px){
+ main.fijo .values{grid-template-columns:1fr 1fr;gap:12px}
+ main.fijo .value{padding:18px 16px 20px}
+ main.fijo .value p{font-size:.88rem}
+ main.fijo .vgrid{grid-template-columns:1fr 1fr;gap:14px}
+ main.fijo .vbody > span:last-child{display:none}
+ main.fijo .vbody b{font-size:.98rem}
+ main.fijo .what{grid-template-columns:1fr 1fr;gap:12px}
+ main.fijo .what div{padding:12px 14px 16px}
+ main.fijo .what b{font-size:1.2rem}
+ main.fijo .what p{font-size:.85rem}
+ main.fijo .qa{padding:20px 18px 22px}
+ main.fijo .qa p{font-size:.92rem}
+ main.fijo .kib-photos{display:none}
+ main.fijo .extra img{display:none}
+}
+.cierre-in b{color:var(--orange-ink);font-weight:600}
+.cierre-mark{display:block;width:150px;aspect-ratio:628/88;background:var(--orange);-webkit-mask:url(__BASE__img/logo-maisha.png) center/contain no-repeat;mask:url(__BASE__img/logo-maisha.png) center/contain no-repeat}
+@media (min-width:1001px){main.fijo .prog-grid{grid-template-columns:repeat(5,minmax(0,1fr))}main.fijo .prog p{display:block}}
+main.fijo .tl img{max-width:440px;justify-self:center}
+.qsolo{max-width:900px}
+.qsolo blockquote{margin:0;text-align:center}
+.qsolo blockquote p{font:600 clamp(1.25rem,2.1vw,1.65rem)/1.4 var(--display);text-wrap:pretty}
+.qsolo blockquote p::before{content:"\201C";display:block;font:700 4rem/0.7 var(--display);color:var(--orange);margin-bottom:12px}
+.qsolo cite{display:block;margin-top:18px;font-style:normal;color:var(--muted)}
+.qsolo cite strong{display:block;color:var(--ink)}
+/* Sección final antes del cierre: sin margen extra */
+main.fijo > section.sec:nth-last-child(2){padding-bottom:64px}
+'''
+
+
+def heights_css():
+    if MEASURE:
+        return ''
+    return (f'@media (min-width:1001px){{main.fijo{{height:{H["desktop"]}px}}}}'
+            f'@media (min-width:751px) and (max-width:1000px){{main.fijo{{height:{H["tablet"]}px}}}}'
+            f'@media (max-width:750px){{main.fijo{{height:{H["mobile"]}px}}}}')
+
+
+def build_page(name):
+    label, url, parts = PAGES[name]
+    # base: documento del Inicio (trae todo el CSS del sitio); se suman los <style> de todas las páginas
+    base = BeautifulSoup(SB.strip(W.page_code('index'), 'index'), 'html.parser')
+    styles, seen = [], set()
+    for n in ['index', 'nosotros', 'voluntariado', 'dona', 'programa-acogida', 'programa-educacion']:
+        for st in src(n).find_all('style'):
+            t = st.string or ''
+            if t and t not in seen:
+                seen.add(t); styles.append(t)
+    for st in base.find_all('style'):
+        st.decompose()
+    main = base.find('main')
+    main.clear()
+    main['class'] = 'fijo'
+    main.append(BeautifulSoup('\n'.join(parts()) + CIERRE, 'html.parser'))
+    css = '\n'.join(styles) + FIX_CSS.replace('__BASE__', W.BASE) + heights_css()
+    head_style = base.new_tag('style'); head_style.string = css
+    (base.find('head') or base).append(head_style)
+    base.find('body').append(BeautifulSoup(FIT_JS if not MEASURE else '', 'html.parser'))
+    title = base.find('title')
+    if title: title.string = f'{label} · Fundación Maisha'
+    out = str(base)
+    from PIL import Image
+    def dims(mm):
+        rel = mm.group(1)
+        try:
+            with Image.open(os.path.join(W.ROOT, rel)) as im: w, h = im.size
+        except Exception:
+            return mm.group(0)
+        return f'<img src="{W.BASE}{rel}" width="{w}" height="{h}"'
+    out = re.sub(r'<img src="' + re.escape(W.BASE) + r'(img/[^"]+)"(?![^>]*\bwidth=)', dims, out)
+    return out
+
+
+def build():
+    os.makedirs(OUT, exist_ok=True)
+    items = []
+    for name, (label, url, _) in PAGES.items():
+        code = build_page(name)
+        if MEASURE:
+            open(os.path.join(OUT, f'_m_{name}.html'), 'w', encoding='utf-8').write(code)
+        items.append(f'''<section class="it">
+  <div class="top"><div><h2>{html.escape(label)}</h2><p>URL de la página en Wix: <code>{html.escape(url)}</code> · {len(code)//1024} KB</p></div>
+  <button type="button" data-i="{name}">Copiar código</button></div>
+  <textarea id="c-{name}" readonly spellcheck="false">{html.escape(code)}</textarea>
+</section>''')
+    tpl = open(os.path.join(W.OUT, 'index.html'), encoding='utf-8').read()
+    page = (tpl[:tpl.index('<h1>')] + '<h1>Código para Wix · todas las páginas con la misma altura</h1>'
+            f'<p class="lead">Sin menú, sin pie de página y sin botones. Altura del elemento y de la sección en <b>todas</b> las páginas: '
+            f'<b>{H["desktop"]:,} px</b> en computador, <b>{H["tablet"]:,} px</b> en tablet y <b>{H["mobile"]:,} px</b> en celular.</p>'.replace(',', '.')
+            + ''.join(items) + tpl[tpl.index('</main><script>'):])
+    if not MEASURE:
+        open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+
+
+if __name__ == '__main__':
+    build(); print('ok')
