@@ -327,8 +327,14 @@ def filler_block(kind, n):
 
 def add_fillers(view_html, page_index):
     soup = BeautifulSoup(view_html, 'html.parser')
+    for g in soup.select('.gallery'):              # filas completas de 3 fotos
+        imgs = g.find_all('img')
+        keep = max(3, len(imgs) // 3 * 3)
+        for im in imgs[keep:]: im.decompose()
     secs = [c for c in soup.children if getattr(c, 'name', None) == 'section']
     kinds = ['q', 's', 'p', 'k', 'q', 's', 'p', 'q']
+    if soup.select_one('.gallery') or soup.select_one('.rp-skip'):
+        kinds = ['q', 's', 'k', 'q', 's', 'q', 'k', 's']   # la página ya tiene galería: sin franjas de fotos sueltas
     for j, sct in enumerate(secs):
         if j == 0 and 'hero' in (sct.get('class') or []):
             continue
