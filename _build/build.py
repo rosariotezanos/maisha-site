@@ -752,7 +752,7 @@ def build_program(p):
     gallery = ''.join(f'<img src="img/{g}.jpg" alt="" loading="lazy">' for g in p["gallery"])
     others = ''.join(f'<a class="other" href="programa-{o["slug"]}.html"><span class="oico">{icon(o["slug"])}</span><div><b>{e(o["name"])}</b><span>{e(o["stage"])}</span></div></a>'
                      for o in PROGRAMS if o["slug"] != p["slug"])
-    variant = {'acogida': 'ph-wide', 'educacion': 'ph-rev', 'sustentabilidad': 'ph-wide', 'derechos': 'ph-rev'}.get(p["slug"], '')
+    variant = ''  # todas las cabeceras iguales: texto a la izquierda, foto a la derecha
     tint = ' tinted' if variant == 'ph-rev' else ''
     body = f'''
 <section class="phero {variant}"><div class="wrap phero-grid">
