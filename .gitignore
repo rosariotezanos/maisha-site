@@ -1,3 +1,8 @@
 .DS_Store
 __pycache__/
 *.zip
+
+# Fotos de productos sin fondo (pesadas; se entregan aparte, no van al repositorio)
+productos/png-sin-fondo/
+productos/mejores-10/
+productos/*.zip
